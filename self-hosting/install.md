@@ -45,7 +45,7 @@ Windows runs Docker through the Windows Subsystem for Linux (WSL), which gives y
 
 Open the Start menu, search for **Ubuntu** and launch it. Run everything below in that terminal. It has to be a WSL 2 distribution: WSL 1 does not run Docker.
 
-The installation goes into the Linux file system. Do not put it on a Windows drive (`/mnt/c`): from Linux those are slow and by default keep no Linux file permissions, so the installation's secrets cannot be kept private there.
+The installation goes into the Linux file system, to `/opt/heisenware`. Do not name a folder on a Windows drive (`/mnt/c`) with `--dir`: from Linux those are slow and by default keep no Linux file permissions, so the installation's secrets cannot be kept private there. The installer warns about such a folder before it asks whether to go on.
 {% endtab %}
 
 {% tab title="macOS" %}
@@ -56,7 +56,7 @@ Only an Intel Mac runs the platform's images natively; on Apple Silicon Docker h
 3. Launch Docker Desktop and grant the system permissions it asks for.
 4. Run everything below in **Terminal** (`/Applications/Utilities`). macOS ships bash 3.2; install a newer one (`brew install bash`) and make sure it comes first in `PATH`.
 
-The installation goes to `/Users/Shared/heisenware`, a folder Docker Desktop shares with its containers. A folder of your own belongs under `/Users` too: Docker Desktop shares only some folders.
+The installation goes to `/Users/Shared/heisenware`, a folder Docker Desktop shares with its containers. A folder you name with `--dir` belongs under `/Users` too: Docker Desktop shares only some folders, and from a folder it does not share the platform cannot read its certificate and does not start. The installer warns about such a folder before it asks whether to go on.
 {% endtab %}
 {% endtabs %}
 
@@ -85,7 +85,7 @@ tar -xzf heisenware-onprem-<version>.tar.gz
 cd heisenware-onprem-<version>
 ```
 
-The folder holds `install.sh`, `start.sh`, `stop.sh`, `docker-compose.yml`, the images in `docker-images.tar.gz`, and a `README.md` with the essentials of this page.
+The folder holds `install.sh`, `start.sh`, `stop.sh`, `docker-compose.yml`, the images in `docker-images.tar.gz` with their list in `images.txt`, and a `README.md` with the essentials of this page.
 {% endstep %}
 
 {% step %}
@@ -95,9 +95,9 @@ The folder holds `install.sh`, `start.sh`, `stop.sh`, `docker-compose.yml`, the 
 ./install.sh
 ```
 
-The installer first looks at the machine. It stops and says what to do where Docker, its Compose plugin or `openssl` is missing or `bash` is too old, and it warns about an ARM processor, a Docker with less than 8 GB of memory and a port another program holds. Then it says where it will install and asks once whether to go on.
+The installer first looks at the machine. It stops and says what to do where Docker, its Compose plugin or `openssl` is missing or `bash` is too old, and it warns about an ARM processor, a Docker with less than 8 GB of memory, a port another program holds and a folder in the wrong place. Then it says where it will install and asks once whether to go on. Until you answer `y`, nothing is changed.
 
-On Linux it asks once to create `/opt/heisenware` with `sudo` and gives that folder to you; everything else runs as you. It then loads the Docker images (a few minutes), creates this machine's own TLS certificate (see [Certificates](#certificates)) and the installation's secrets (see [The `.env` file](#the-env-file)), and starts the platform.
+The installation goes into a folder of its own, not into the package's (see [Where the installation lives](#where-the-installation-lives)). On Linux and under WSL 2 only root may create `/opt/heisenware`: the installer asks once to create it with `sudo` and gives the folder to you. Everything else runs as you, so start the installer without `sudo`. It then loads the Docker images (a few minutes), creates this machine's own TLS certificate (see [Certificates](#certificates)) and the installation's secrets (see [The `.env` file](#the-env-file)), and starts the platform.
 
 It is done when it prints:
 
@@ -144,7 +144,9 @@ cd /opt/heisenware
 
 The package's folder is not needed after the install and may be deleted, together with the `.tar.gz`.
 
-To install somewhere else, name the folder: `./install.sh --dir <folder>`. Every other command of the installer takes `--dir` as well.
+To install somewhere else, name the folder: `./install.sh --dir <folder>`. Where `/opt/heisenware` cannot be created because the machine has no `sudo`, the installer asks for exactly that: a folder you own. The package's own folder is refused, since it never becomes the installation.
+
+The installer does not remember a folder you named. Run in the installation's folder, its commands work on that installation (`./install.sh backup`). From anywhere else, a new package's folder included, name the folder again: every command of the installer takes `--dir`, and an update without it looks in the folder of the table above (see [An installation in another folder](#an-installation-in-another-folder)).
 
 ### The `.env` file
 
@@ -162,6 +164,8 @@ Values you may want to set yourself:
 | `HW_FILES_MAX_MB` | the largest file a workspace's file store takes, in MB. Default 250. |
 | `HW_LOG_DRIVER` | the Docker log driver every container logs through (see [Logs](#logs)). |
 | `HW_SUPPORT_*` | a [remote support](remote-support.md) session. |
+
+`./start.sh keys` lists every key with what it does and its default, `./start.sh keys email` only the keys with that word in their name.
 
 After editing `.env`, run `./start.sh`: it recreates only the containers whose configuration changed. `docker compose restart` never re-reads `.env`.
 
@@ -184,7 +188,7 @@ To install your own certificate, let the installer take it: it checks that both 
 ./install.sh certs fullchain.pem privkey.pem
 ```
 
-A wrong pair stops the ingress and with it every port, which is why nothing is copied unproven. If you put the files in place by hand instead, keep the two names above and restart the proxy: `docker restart heisenware-ingress-1`.
+A wrong pair stops the ingress and with it every port, which is why nothing is copied unproven. If you put the files in place by hand instead, keep the two names above and restart the ingress: `docker compose restart ingress`.
 
 ## Start and stop
 
@@ -226,7 +230,11 @@ Without a mail relay in `.env` the installation sends no email, also not the one
 ./start.sh password-link <account> <email>
 ```
 
-On that link the member sets a new password. It works once, and whoever opens it sets the password, so give it to that member alone. The present password stays good until the link is used.
+`<account>` is the name of the account, `<email>` the address of one of its members. The platform has to be running. The command sends nothing and changes nothing: it prints the link, or says in one line why there is none, for example that the address belongs to a user of the account's Apps, who is no member.
+
+On that link the member sets a new password. It works once, within 30 days, and whoever opens it sets the password, so give it to that member alone. The present password stays good until a new one is set. A newer link for the same member ends it, and so does the member logging in with the present password.
+
+Where the installation does not know the account's address yet, because nobody has logged in to it, the link is printed without one: put `https://<name or address of this machine>` in front of it.
 
 ## Update
 
@@ -240,6 +248,8 @@ cd heisenware-onprem-<new version>
 
 It finds the installation, checks the package and the disk, asks before it stops the platform, writes a full backup into the installation's `backup/`, loads the new images and starts the new version. Afterwards the new package's folder may be deleted.
 
+An installation in a folder you named with `--dir` is updated with that folder named again: `./install.sh --dir <folder>`.
+
 The images of the version before stay on the machine, so that you can [roll back](#roll-back) without its package. Once the new version runs, the update asks once whether to remove the images of versions older than that.
 
 Before it stops anything, the update asks the disk for the room it will take, per file system:
@@ -252,18 +262,22 @@ On top comes a margin of a tenth, at least 2 GB. With too little room the update
 {% hint style="info" %}
 #### A newer Postgres
 
-A version with a newer Postgres moves each workspace's database at its first start, about half a minute per GB. A workspace is without its database until its own has moved. The old data stays in the workspace's volume beside the new. `docker compose logs docker` says how each move went.
+A version with a newer Postgres moves each workspace's database at its first start, two workspaces at a time, about half a minute per GB. A workspace is without its database until its own has moved. The old data stays in the workspace's volume beside the new, so Docker's disk needs room for each database a second time. A move that fails leaves that workspace on its old data and is tried again at the next start. `docker compose logs docker` says how each move went.
 {% endhint %}
 
 ### An installation in another folder
 
-An installation made before the installation folder existed lives elsewhere, often in the folder of the package it came from. While it runs, the new installer finds it and offers to move it into `/opt/heisenware` (on a Mac `/Users/Shared/heisenware`): after the backup, its `.env`, `certs/`, `backup/` and `docker-compose.yml` are copied there. The old folder keeps its files, with a note, `INSTALLATION-MOVED.txt`, that says where the installation went.
+An installation made before the installation folder existed lives where its installer was run, often the folder its package was downloaded to or unpacked in. While it runs, the new installer finds it and offers to move it into `/opt/heisenware` (on a Mac `/Users/Shared/heisenware`): after the backup, its `.env`, `certs/`, `backup/` and `docker-compose.yml` are copied there. The room check before the stop counts what is copied, the earlier backups above all.
 
-To update it where it is instead, name its folder:
+The old folder keeps its files. Its `docker-compose.yml` is renamed to `docker-compose.yml.moved`, so that the old version is not started there again on the same data, and a note, `INSTALLATION-MOVED.txt`, says where the installation went.
+
+To update it where it is instead, name its folder, at this update and at every later one:
 
 ```bash
 ./install.sh --dir <its folder>
 ```
+
+Leave the platform running for such an update. Once its containers are gone, after `./stop.sh` or `docker compose down`, nothing on the machine says where the installation lives: the installer finds its data without its folder, changes nothing and names the ways on. Start the installation in its folder (`./start.sh`, before v93 `docker compose up -d`) and run the installer again, or name the folder with `--dir`.
 
 Coming from v92, the installer also moves your secrets out of the old `docker-compose.yml` into `.env`: see [Upgrading from v92](upgrading-from-v92.md).
 
@@ -275,7 +289,9 @@ Every update makes a backup first. To make one at any time:
 ./install.sh backup
 ```
 
-A backup is one timestamped `.tar.gz` in `backup/`, readable by its owner only. It holds every volume of this installation, the platform's own and each workspace's, plus the `docker-compose.yml` and the `.env` of that moment: data, version and secrets roll back together.
+A backup is one timestamped `.tar.gz` in `backup/`, readable by its owner only. It holds the data volumes of this installation, the platform's own and each workspace's, plus the `docker-compose.yml`, the `.env`, `start.sh` and `stop.sh` of that moment: data, version and secrets roll back together. The logs the broker and the ingress keep in volumes of their own are left out.
+
+A backup you start yourself copies the volumes while the platform runs. The one an update makes is taken after the stop. For a backup of databases at rest, run `./stop.sh` first and `./start.sh` afterwards.
 
 To restore one, hand the archive to the installer, then start:
 
@@ -290,7 +306,14 @@ Backups and restores, the one an update makes included, run in a small helper im
 
 ### Roll back
 
-To go back to the version before an update, restore the backup that update wrote, as above. It brings back the data, `.env` and the compose file of that version, and needs neither its package nor internet access: its images are still on the machine.
+To go back to the version before an update, restore the backup that update wrote, then start:
+
+```bash
+./install.sh backup/heisenware-backup-<time of the update>.tar.gz
+./start.sh
+```
+
+It brings back the data, `.env`, the compose file and the `start.sh` and `stop.sh` of that version, and needs neither its package nor internet access: its images are still on the machine. What was written after the update is not in that backup.
 
 A backup of an even older version may need images that are gone. The restore then names the package they come from: unpack it, load its images with `docker load -i <the unpacked package>/docker-images.tar.gz`, then run `./start.sh`.
 
@@ -320,6 +343,13 @@ docker logs -f <container_name> # one container
 ```
 
 Every container of the platform, the workspace containers included, keeps its log in rotating files on the host: Docker's `local` driver, at most five compressed files of 20 MB each. A container's log goes with the container, for example on `./stop.sh` or an update.
+
+Two logs live in volumes of their own and outlive their containers:
+
+* **The ingress's request log** names the address every request came from: what you need to spot an attack and tune a firewall. The ingress's container log names none. The file is `access.log` for today and `access-<date>.log` for an earlier day (UTC). No line is kept longer than seven days, and the files hold about 1 GB at most: the oldest go first. To follow it: `docker compose exec ingress tail -f /var/log/ingress/access.log`.
+* **The broker's logs** name every client that logs in, a person by their email address. Each of them rotates at 20 MB and keeps five files.
+
+Neither goes into a [backup](#back-up-and-restore).
 
 To send the logs to your own system instead, name the driver in `.env` and give it its settings in the host's Docker configuration:
 

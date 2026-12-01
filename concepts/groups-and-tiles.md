@@ -41,6 +41,6 @@ Two reasons to group anyway: a band of several widgets that must stay on screen 
 
 ## The size of a tile
 
-Nothing stores the tile's size: it is the bounding box of its children. Make the card bigger and every tile follows. The space between tiles is the group's own spacing, and the group itself is placed on the page like any other widget, per screen.
+Nothing stores the tile's size: it is the bounding box of its children. Make the card bigger and every tile follows. The space between tiles is the group's own spacing, and the group itself is placed on the page like any other widget, per screen. Where the group is narrower than a tile with its spacing, it scales the tile down until both fit, so nothing reaches past the group's edge.
 
 **Dissolving** a group returns the children to where they sat, visible and in order. Deleting a group deletes its children; deleting the last child takes the group with it.

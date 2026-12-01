@@ -52,9 +52,10 @@ For a session: `/permissions`. For good, in `.claude/settings.json` of the proje
 {
   "permissions": {
     "allow": ["mcp__heisenware__*"],
-    "deny": [
+    "ask": [
+      "mcp__heisenware__build_agent",
+      "mcp__heisenware__delete_app",
       "mcp__heisenware__deploy_app",
-      "mcp__heisenware__delete_entity",
       "mcp__heisenware__end_registration",
       "mcp__heisenware__reshape_data_model"
     ]
@@ -62,7 +63,7 @@ For a session: `/permissions`. For good, in `.claude/settings.json` of the proje
 }
 ```
 
-Deny rules win over allow rules, so those four stay behind a question while everything else runs. They are the tools that need your explicit `confirm: true` anyway, which Claude has to ask you for.
+Ask rules win over allow rules, so Claude Code asks you before every call of those five while everything else runs. They are the tools that cannot be undone and need your explicit `confirm: true` anyway, which Claude has to ask you for. Do not put them under `deny`: a deny rule blocks a tool, and Claude could not run it at all, not even with your go.
 
 ## Scripts and CI
 
@@ -95,6 +96,6 @@ and start a new session. Without a scope, `remove` takes the entry from whicheve
 | `No tool runs on a refused line: …` | The platform refused the local MCP server's login, for example while it restarted. The next call logs in once more and gets through once the platform answers again. A refusal that stays means the integration was deactivated, deleted, or its password changed: rebuild the package and register the fresh line. |
 | `layout_lint` / `screenshot` answer with an install instruction | Your machine lacks a Chromium: `npx playwright-core install --with-deps chromium`, with `sudo` on Linux. Run it yourself; do not let Claude work around missing libraries. |
 | `… is not available on a read-only connection` | The connection may only read: a read-only integration, `--read-only`, or _Only look_ chosen when you signed in. |
-| `… is irreversible and needs confirm: true` | Claude asked for a deploy, a deletion of a whole App, an end of a registration or a reshape of the data model. Tell it to go ahead on exactly that call, or do it in the UI yourself. |
+| `… is irreversible and needs confirm: true` | Claude asked for a deploy, a deletion of a whole App, an end of a registration, a reshape of the data model or a native agent build. Tell it to go ahead on exactly that call, or do it in the UI yourself. |
 | Slow or timing out at start | `MCP_TIMEOUT=60000 claude` gives the first `npx` start a minute. |
 | You want to see what happens | `claude --debug mcp` prints the connection log. |

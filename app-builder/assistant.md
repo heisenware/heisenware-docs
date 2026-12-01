@@ -50,12 +50,13 @@ What a rollback cannot undo, the assistant does not do on its own.
 
 ## What it asks you first
 
-Four things need your explicit go, and they arrive as a card in the feed with **Approve** and **Reject**:
+Five things need your explicit go, and they arrive as a card in the feed with **Approve** and **Reject**:
 
 * deleting a whole App, which takes its versions with it;
 * deploying, because that is what users then run;
 * ending a registration on an agent, which stops the listeners of everyone who shares it;
-* reshaping the data model or running SQL that loses data, because there is no bin.
+* reshaping the data model or running SQL that loses data, because there is no bin;
+* building a native agent, because the build gets an account of its own that no rollback withdraws.
 
 The card names the step and shows what it would do. Nothing runs until you approve, and a rejection means the assistant leaves that step undone and goes on.
 

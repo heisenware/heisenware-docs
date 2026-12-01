@@ -6,7 +6,12 @@ The native agent is a package the platform compiles for one host. It installs as
 
 * **A service**: the operating system keeps it alive. It starts with the machine and restarts after a failure.
 * **Outbound only**: it dials the platform over MQTTS on port 8883 and downloads updates over HTTPS on port 443, both to the same host. No inbound rule, no port forwarding, no VPN. It verifies the platform's certificate, and it takes a build only when the platform signed it.
-* **Built for its target**: Windows, macOS, Linux, Alpine and ARM 64 (industrial PCs and the ctrlX CORE). A Linux or ARM 64 build is wrapped either as a Debian package or as an app for ctrlX OS, see [Running on a ctrlX CORE](#running-on-a-ctrlx-core).
+* **Built for its target**: Windows, Linux and ARM 64 (industrial PCs and the ctrlX CORE), as a package that installs there:
+  * **Windows installer**: Windows 10 or Windows Server 2016 and newer.
+  * **Debian package** (Linux and ARM 64): Debian 12 or Raspberry Pi OS, a Linux with glibc, dpkg and systemd.
+  * **ctrlX OS app** (Linux and ARM 64): ctrlX OS on a ctrlX CORE or COREvirtual, or any Linux with snapd, see [Running on a ctrlX CORE](#running-on-a-ctrlx-core).
+
+  No package installs on macOS or on Alpine Linux, so there is no native agent for them.
 
 ## Installing a native agent
 
@@ -17,8 +22,8 @@ The native agent is a package the platform compiles for one host. It installs as
 In the App Manager's [Agents panel](README.md), click **Build agent**.
 
 * **Connectors**: what this agent carries, S7 and SQL for example. The dialog says what each one can do on the host.
-* **Target OS**: the operating system of the machine it will run on.
-* **Package** (Linux and ARM 64 only): a Debian package for a host with systemd, or a **ctrlX OS app** (`.snap`) for a ctrlX CORE.
+* **Target OS**: the operating system of the machine it will run on: Windows, Linux or ARM 64.
+* **Package**: what the build comes as. Linux and ARM 64 offer a choice, a Debian package for a host with systemd or a **ctrlX OS app** (`.snap`) for a ctrlX CORE, and the form says under the field where each one installs. Windows offers one, so there is no field: the line under **Target OS** names the Windows installer and where it installs.
 * **Note**: what this build is for. It shows with the build and in every rollout of it.
 * **Fleet name** (optional): a [fleet name](#fleets-one-build-for-many-hosts) if the same build goes onto several hosts, `milling` for example. Lowercase letters and digits only. Each installation then joins the fleet under its own id, `milling-native-agent-abc12`.
 

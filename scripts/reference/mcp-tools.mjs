@@ -15,8 +15,10 @@
  * - `visibleTools(readOnly)` says what a read-only connection is served;
  * - `servedOn(def, 'shared')` says what the hosted address serves instead
  *   of a local-path tool, `servedTo(def, 'user')` what the Ask surface
- *   gets;
- * - `restorable()` says where an irreversible tool needs no go.
+ *   gets.
+ *
+ * `destructive` is the whole fact of the go: a tool whose work a rollback
+ * restores (delete_executor, delete_widget, delete_page) does not carry it.
  *
  * `mcp/dist` is a build output, not checked in: run `npm run build` in
  * heisenware-cloud/mcp first. The script refuses a missing build and
@@ -82,14 +84,14 @@ const GROUPS = [
     tools: [
       'list_apps', 'create_app', 'set_app_identity', 'describe_app', 'check_migration',
       'checkpoint', 'list_checkpoints', 'rollback', 'export_app', 'import_app',
-      'list_app_texts', 'translate_app', 'deploy_app', 'delete_entity'
+      'list_app_texts', 'translate_app', 'deploy_app', 'delete_app'
     ]
   },
   {
     title: 'The flow',
     lead: 'Executors on the Flowboard, their addresses, their triggers and the wires between them.',
     tools: [
-      'create_executor', 'get_executor', 'set_address', 'set_dynamic_address', 'set_loop',
+      'create_executor', 'get_executor', 'delete_executor', 'set_address', 'set_dynamic_address', 'set_loop',
       'set_input_default', 'add_trigger_source', 'connect', 'disconnect', 'connect_trigger',
       'disconnect_trigger', 'add_extension', 'update_extension', 'delete_extension',
       'set_comment', 'create_section', 'update_section', 'delete_section',
@@ -112,7 +114,8 @@ const GROUPS = [
     tools: [
       'add_page', 'update_page', 'delete_page', 'reorder_pages', 'move_page',
       'pin_page_props', 'unpin_page_props',
-      'list_widget_types', 'get_widget_manifest', 'create_widget', 'get_widget_props',
+      'list_widget_types', 'get_widget_manifest', 'create_widget', 'copy_widget',
+      'delete_widget', 'get_widget_props',
       'set_widget_props', 'set_widget_geometry', 'restack_widget',
       'pin_widget_props', 'unpin_widget_props', 'group_widgets', 'ungroup_widgets',
       'set_group_bindings', 'set_widget_value_scope',
@@ -255,10 +258,7 @@ const table = rows => [
 function markers (def, api) {
   const flags = []
   if (def.mutating) flags.push('`write`')
-  if (def.destructive) {
-    const partly = api.restorable(def.name, { className: 'Executor' }) !== api.restorable(def.name, { className: 'Application' })
-    flags.push(partly ? '`go`\\*' : '`go`')
-  }
+  if (def.destructive) flags.push('`go`')
   if (def.localFiles && api.servedOn(def, 'shared') !== def) flags.push('`files`')
   if (api.servedTo(def, 'user') !== undefined) flags.push('`ask`')
   return flags.join(' ')
@@ -283,8 +283,8 @@ function render (api) {
       "workspace's MCP address serves the same tool with the workspace's shared files instead.",
     '* `ask`: an App user gets this tool too, through [Ask](../app-manager/ask.md).',
     '',
-    '`go`\\* marks a tool that needs the go only for what a rollback cannot restore: `delete_entity` ' +
-      'needs it for a whole App, not for an executor, a widget or a page.'
+    'A tool whose work a rollback restores needs no go: `delete_executor`, `delete_widget` and ' +
+      '`delete_page` do not, `delete_app` does.'
   )
 
   for (const group of GROUPS) {

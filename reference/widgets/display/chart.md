@@ -9,7 +9,9 @@ description: >-
 
 <figure><img src="../../../.gitbook/assets/widget-chart-bar.png" alt="Bar chart comparing the output of three lines per weekday" width="948"><figcaption></figcaption></figure>
 
-A chart draws rows of data as lines, areas, bars, points or bubbles: over time, or across categories such as lines, shifts or products. One chart holds several series, stacked panes and more than one value axis. Constant lines mark targets and limits, and they can come from your logic, so a limit changes with the product. Users hover for exact values, and zoom and pan through long time ranges; aggregation keeps a dense series readable.
+A chart draws rows of data as lines, areas, bars, points or bubbles: over time, or across categories such as lines, shifts or products. One chart holds several series, stacked panes and more than one value axis. Constant lines mark targets and limits on a value axis and points such as a shift change on the argument axis, and they can come from your logic, so a limit changes with the product. A line your logic sends goes onto the argument axis when it says `"axis": "argument"`, otherwise onto a value axis. An axis label takes a named format or a pattern of your own: `HH:mm` shows a 24-hour time in every language. Users hover for exact values, and zoom and pan through long time ranges; aggregation keeps a dense series readable.
+
+**Zooming into a stretch.** By default a zoom acts on both axes. With **Zoom along** on **Horizontal** (**Vertical** in a rotated plot) it stretches the arguments alone, the time for example, and with **Adjust on zoom** each value axis fits the points in view, so the section of a fast curve fills the height. **Zoom by dragging a window** lets a user draw the window to zoom into with the mouse; Shift and a drag then pans. On a touch screen pinch zooms and a drag pans, as before. Once zoomed or panned, a button above the chart brings the start view back.
 
 **Good for:** sensor trends against limits, output and OEE comparisons, energy and consumption over time.
 
@@ -50,7 +52,7 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 
 </details>
 
-**`constantLines`** (from an output, `Array<object>`): Allows to define constant lines for indicating e.g. max, min, ave and the like.
+**`constantLines`** (from an output, `Array<object>`): Constant lines: marks at fixed values of a value axis (a maximum, a minimum, an average) and at fixed arguments of the argument axis (a point in time). Each item is one line, on the axis its `axis` names; added to the lines configured in the settings.
 
 <details>
 
@@ -64,6 +66,12 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
     "color": "#dc2828",
     "dashStyle": "dash",
     "labelHorizontalAlignment": "right"
+  },
+  {
+    "axis": "argument",
+    "value": "2026-08-12T10:05:00Z",
+    "label": "shift change",
+    "dashStyle": "dot"
   }
 ]
 ```
@@ -128,10 +136,20 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Display mode**: Layout of labels that would overlap: one row, staggered across two rows, or rotated; horizontal axes only. Choices: Standard, Stagger, Rotate.
   * **Indent from axis**: Gap between the axis line and its labels in px. Range 4 to 40.
   * **Position**: Draws the labels inside the plot area or outside it. Choices: Inside, Outside.
-  * **Format**: Date or number format of the label text; auto shows the value as is. Choices: Auto, Millisecond, Second, Minute, Hour, Day, Day of week, Month, Month and day, Month and year, Quarter, Quarter and year, Year, Short time, Long time, Short date, Long date, Short date short time, Long date long time, Thousands, Millions, Billions, Trillions, Currency, Decimal, Exponential, Fixed point, Large number, Percent.
+  * **Format**: How the label text is shown: a named format (shortTime, fixedPoint) or a pattern (HH:mm, dd.MM.yyyy, #,##0.0); auto shows the value as is. A pattern shapes the tooltip's argument too.
   * **Size**: Font size of the labels in px. Range 6 to 48. *Set per screen.*
   * **Weight**: Font weight of the labels, 100 (thin) to 900 (black). Range 100 to 900.
   * **Color**: Color of the labels; auto keeps the theme's.
+* **Constant lines**: Marker lines drawn up the plot at fixed arguments, such as a point in time; a line outside the arguments shown is not drawn.
+  * **Value**: Argument the line is drawn at, as the argument type reads it: a number, a date and time (2026-08-12T15:30:00Z) or a category.
+  * **Label**: Text shown next to the line; empty shows no label.
+  * **Width**: Thickness of the line in px. Range 1 to 16.
+  * **Dash style**: Stroke pattern of the line. Choices: Solid, Dash, Long dash, Dot.
+  * **Color**: Color of the line and its label text.
+  * **Display behind series**: Draws the line under the series instead of on top.
+  * **Label position**: Where the label sits relative to the plot area. Choices: Inside the plot, Outside, above or below the plot.
+  * **Label horizontal alignment (inside only)**: Puts the label left or right of the line when it sits inside the plot. Choices: Left of the line, Right of the line.
+  * **Label vertical alignment**: End of the line the label sits at. Choices: Top, Bottom.
 * **Grid & ticks**: Grid lines and tick marks of the argument axis.
   * **Major grid visible**: Draws a grid line at every major tick.
   * **Major grid color**: Color of the major grid lines; auto keeps the theme's.
@@ -167,7 +185,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
       * **Display mode**: Layout of labels that would overlap: one row, staggered across two rows, or rotated; horizontal axes only. Choices: Standard, Stagger, Rotate.
       * **Indent from axis**: Gap between the axis line and its labels in px. Range 4 to 40.
       * **Position**: Draws the labels inside the plot area or outside it. Choices: Inside, Outside.
-      * **Format**: Date or number format of the label text; auto shows the value as is. Choices: Auto, Day, Month, Quarter, Year, Billions, Currency, Decimal, Exponential, FixedPoint, Large number, Long date, Long time, Millions, Millisecond, Month and day, Month and year, Percent, Quarter and year, Short date, Short time, Thousands, Trillions, Day of week, Hour, Long date and time, Minute, Second, Short date and time.
+      * **Format**: How the label text is shown: a named format (fixedPoint, percent) or a pattern (#,##0.0, HH:mm); auto shows the value as is.
       * **Size**: Font size of the labels in px. Range 6 to 48.
       * **Weight**: Font weight of the labels, 100 (thin) to 900 (black). Range 100 to 900.
       * **Color**: Color of the labels; auto keeps the theme's.
@@ -212,11 +230,13 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 <summary>Look &amp; feel</summary>
 
-* **Zoom and pan**: disabled: fixed view; enabled: wheel and pinch zoom, drag pans; selectable: a lock button above the chart turns zoom on and off. Choices: Disabled, Enabled, Selectable. *Set per screen.*
+* **Zoom and pan**: disabled: fixed view; enabled: wheel and pinch zoom, drag pans (Shift+drag while Zoom by dragging a window is on); selectable: a lock button above the chart turns zoom on and off. Once zoomed or panned, a reset button above the chart brings the start view back. Choices: Disabled, Enabled, Selectable. *Set per screen.*
+* **Zoom along**: The axes zoom and pan act on: both; argument - the argument axis alone (horizontal, vertical in a rotated plot); value - the value axes alone. Zoomed along the argument axis alone, each value axis fits the points in view while Adjust on zoom is on. Choices: Both axes, Horizontal, Vertical. *Set per screen.*
+* **Zoom by dragging a window**: While zoom and pan is on, a mouse drag draws a window and zooms into it along the axes Zoom along names; Shift+drag pans. Mouse only: on touch, pinch zooms and a drag pans. *Set per screen.*
 * **Scale to fit constant lines**: Extends every value axis to include its constant lines, with 8 % padding so labels never clip.
 * **Synchronize value axes**: Twin axes in one pane share tick positions (grid lines coincide); a range may stretch beyond its data to match. Off: each axis keeps its own range and ticks.
 * **Show tooltips**: Shows a value popup when hovering a point.
-* **Adjust on zoom**: Rescales the value axes to the points visible after a zoom.
+* **Adjust on zoom**: Fits each value axis to the points in view after a zoom or pan along the argument axis; a value axis zoomed itself keeps its range, and so does a start or end value set on it.
 * **Auto hide point markers**: Hides point markers when points get too dense.
 * **Enable crosshair**: Follows the cursor with crosshair lines and axis value labels. *Set per screen.*
 * **Negatives as zeroes**: Plots negative values as zero.

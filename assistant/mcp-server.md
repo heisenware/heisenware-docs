@@ -117,7 +117,7 @@ By the MCP address the same tools work with the workspace's shared files instead
 
 ## Visual verification
 
-`layout_lint` and `screenshot` render your App in a headless browser on your machine, signed in as the integration, so a screenshot shows the widgets with their live values. `use_app` clicks and types in it like a member. A package built by the App Manager knows your platform's address; all that is missing on your machine is a Chromium:
+`layout_lint` and `screenshot` render your App in a headless browser on your machine, signed in as the integration, so a screenshot shows the widgets with their live values. `use_app` clicks and types in it like a member, presses a button inside a widget by its label, such as a form's submit button, and says so when a click pressed nothing. A package built by the App Manager knows your platform's address; all that is missing on your machine is a Chromium:
 
 ```bash
 npx playwright-core install --with-deps chromium

@@ -96,5 +96,7 @@ Click **Test**, then work in the grid as a user would: add a row, edit a cell, d
 
 * **Fewer columns on the phone**: how many columns a grid shows and its font sizes are pinned per screen. See [Screens and layouts](../concepts/screens-and-layouts.md).
 * **Only the rows that matter**: put a filter into `getTableData`'s `options`, fed by a widget, and make that input hot.
+* **Your words before a delete**: the grid asks before it deletes a row. Put the question in your users' words under **Data editing** > **Delete confirmation text**, *Delete this maintenance task?*, and give it a title if you like.
+* **A key that is typed once**: a column whose value names the row, such as a task number, gets **Insert only** as its **Editing**. Users type it when they add a row, and afterwards nobody can change it.
 * **Who changed what**: with an audit log on, [`getAuditLog`](../reference/functions/storage/relational-database.md#getauditlog) answers the history of a row. Pass `$USER` as `actorId` on every write so the log names the person.
 

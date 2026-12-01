@@ -30,7 +30,7 @@ Every tool tells the assistant what it does, but building a good App follows rul
 * **In the open**: it says what it is about to do, does it, and points at what it changed. The App Builder follows along: every write to a page and every look at one brings your canvas to that page and screen. A **Stop** ends a run, and what was done is kept.
 * **A checkpoint first, a rollback as undo**: before a build of several steps it saves a [checkpoint](../app-builder/test-and-deploy.md#versions-and-checkpoints). Inside an App it then changes and deletes freely, because a rollback brings the records back: pages, widgets, executors with their extensions, sections, variables, endpoints, the theme. If a result disappoints, ask for the rollback.
 * **It tests what it built**: it starts the App inside the Builder (**Test**, never a deployment), checks the layout as numbers first (widgets that overlap, text that is cut, surfaces nobody can see), takes screenshots and looks at them, and then uses the App the way a user does: clicks the button, types the value, reads what the widgets show. Done means it saw the result in the App, not that the backend answered.
-* **It asks for your go** for what a rollback cannot undo: deleting a whole App, deploying, ending a registration on an agent, and reshaping the data model or running SQL that loses data. A card names the one call and waits for **Approve** or **Reject**. Deleting an executor, a widget or a page asks nothing: a rollback restores it.
+* **It asks for your go** for what a rollback cannot undo: deleting a whole App, deploying, ending a registration on an agent, reshaping the data model or running SQL that loses data, and building a native agent. A card names the one call and waits for **Approve** or **Reject**. Deleting an executor, a widget or a page asks nothing: a rollback restores it.
 * **It hands platform defects back to you**: when the platform contradicts its own law or tools, the assistant reports it instead of quietly working around it. The card shows the whole report, and **Inform Heisenware** files it with us. Nothing is sent unless you click. On a self-hosted installation nothing is sent home at all: the card copies the report for you to mail.
 
 ## What it reads
@@ -44,7 +44,7 @@ Every tool tells the assistant what it does, but building a good App follows rul
 ## What it cannot do
 
 * **It cannot deploy on its own.** A release always needs your go, and [Deploy](../app-builder/test-and-deploy.md#deployment) stays your decision.
-* **It cannot build or install agents.** It reads the fleet and tells you what is wrong with an agent, but creating, updating or restarting one happens in the [Agents](../app-manager/agents/README.md) panel or on the host, by you. The same holds for an [add-on](../developers/custom-add-ons.md) of your own.
+* **It cannot install agents.** It reads the fleet and tells you what is wrong with an agent. It can build a native agent, with your go, and hand you its installer, but installing, updating or restarting one happens in the [Agents](../app-manager/agents/README.md) panel or on the host, by you. The same holds for an [add-on](../developers/custom-add-ons.md) of your own.
 * **It cannot change what your plan allows.** At the App quota it refuses to create another App and names the limit; [Plan & Billing](../app-manager/plan-and-billing.md) is yours.
 
 ## What leaves the platform

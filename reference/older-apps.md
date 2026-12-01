@@ -96,6 +96,9 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
   **Now:** An import drops them: one App speaks one language (`props.locale`), another language is a translated copy.
   *The records cannot show this one: check it yourself.*
 
+* **Was:** A map and a form's Location fields loaded Google Maps at once.
+  **Now:** They load it after the user agrees: until then a map is an offer in its place and a Location field a plain text box with the offer beside it, and the browser keeps the choice per App. An App whose consent is covered otherwise (a works agreement, its own banner) loads at once: `set_app_identity` `thirdPartyConsent: 'covered'`, on the member's word only.
+
 ## Databases
 
 * **Was:** `autoUpsertRow` and `autoAddRows` made the table as they wrote.

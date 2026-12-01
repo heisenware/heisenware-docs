@@ -73,9 +73,9 @@ docker compose logs -f supportAgent
 ## What you control
 
 * **Expiry.** `HW_SUPPORT_EXPIRES_AT` (ISO 8601, UTC): the agent disconnects by itself at that time.
-* **Read-only.** `HW_SUPPORT_READ_ONLY=true`: Heisenware can look (Apps, executors, logs, screenshots) but change nothing.
-* **Live values.** `HW_SUPPORT_VALUE_READS=false`: no values of your running Apps, screenshots without them.
-* **Irreversible operations.** Deleting a whole App, deploying one, ending a registration and reshaping the data model need an explicit confirmation on Heisenware's side, per call. Deleting an executor, a widget or a page does not: a rollback brings those back.
+* **Read-only.** `HW_SUPPORT_READ_ONLY=true`: Heisenware can look at how your Apps are built and what runs (Apps, executors, containers, agents), but reads no values (no data, no logs, no screenshots) and changes nothing.
+* **Live values.** `HW_SUPPORT_VALUE_READS=false`: no values of your running Apps (no data, no logs, no screenshots); a tool that runs something answers only whether it worked.
+* **Irreversible operations.** Deleting a whole App, deploying one, ending a registration, reshaping the data model and building a native agent need an explicit confirmation on Heisenware's side, per call. Deleting an executor, a widget or a page does not: a rollback brings those back.
 * **Audit.** Every call is one line in the container log: `docker compose logs supportAgent`.
 
 ## Switch it off

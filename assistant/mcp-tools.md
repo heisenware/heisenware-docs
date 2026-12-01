@@ -18,7 +18,7 @@ Reading live values, data, logs and screenshots is one family, and an installati
 <!-- generated -->
 <!-- Generated from heisenware-cloud/mcp (src/catalog.ts, built to dist/). Regenerate with scripts/reference/mcp-tools.mjs; edit outside this block only. -->
 
-The server serves 124 tools. A read-only connection serves the 41 that only read; the others are not offered at all.
+The server serves 127 tools. A read-only connection serves the 41 that only read; the others are not offered at all.
 
 The last column:
 
@@ -27,7 +27,7 @@ The last column:
 * `files`: hands paths on the machine the server runs on. The local MCP server does that; the workspace's MCP address serves the same tool with the workspace's shared files instead.
 * `ask`: an App user gets this tool too, through [Ask](../app-manager/ask.md).
 
-`go`\* marks a tool that needs the go only for what a rollback cannot restore: `delete_entity` needs it for a whole App, not for an executor, a widget or a page.
+A tool whose work a rollback restores needs no go: `delete_executor`, `delete_widget` and `delete_page` do not, `delete_app` does.
 
 ## The platform
 
@@ -36,7 +36,7 @@ What is there to build with, and what the machines are doing.
 | Tool | What it does | Marks |
 | --- | --- | --- |
 | `get_platform_law` | The platform law: the rulebook for building Heisenware apps, in sections. | `ask` |
-| `get_deployment_info` | Where the platform runs (SaaS cloud / on-prem) and every agent on the bus - the platform's own services included - with status and class names. The native agents as a fleet: list_agents. |  |
+| `get_deployment_info` | Where the platform runs, the account's plan, and every agent on the bus - the platform's own services included - with status and class names. runsIn is one of four: 'heisenware-cloud' (Heisenware's cloud), 'own-server' (a server of the account's own… |  |
 | `list_capabilities` | Every online agent with its classes, function names and live instances. The catalog of backend functionality available for executors; the platform's control classes (Agent, Agents, Rollouts, Compiler) are left out, list_agents reads them. |  |
 | `describe_class` | Full signatures of one class: functions with parameter names, types and descriptions (from JSDoc); a function-typed parameter carries `payload` - the values the backend hands that function… |  |
 | `get_connector_guide` | A connector's domain guide - what its JSDoc cannot carry: what the technology is, the member's words, its domain model, how the connector maps it, gathering the data right, recipes… |  |
@@ -56,7 +56,7 @@ A native agent is compiled for one machine and installed there. These tools say 
 | `list_builds` | Every fleet and single agent this platform has built, with each build's target, packaging, connectors, platform version, size and when it was built, and which build is the fleet's current one. |  |
 | `get_build_requirements` | The Requirements for IT of one build, as the build wrote them: the one outbound connection and its ports, DNS, that no proxy is supported and nothing inbound is opened, the TLS anchor baked in, the host's system, service, paths and disk… |  |
 | `build_agent` | Builds a native agent: issues the account it logs in with and compiles an executable for one machine, bundling the connectors named. | `write` `go` |
-| `get_installer` | How a build reaches its host: a download link, the lines to run in a shell there (wget, tar, dpkg - a .deb), or the sentence for a packaging no shell installs… | `write` |
+| `get_installer` | How a build reaches its host: a download link, the lines to run in a shell there (wget, tar, dpkg - a .deb), or the sentence for a packaging no shell installs or for a build that does not install where it was compiled for… | `write` |
 
 ## Apps, versions and releases
 
@@ -77,7 +77,7 @@ An App as a whole: what it is, what it was, and what its users run.
 | `list_app_texts` | Every text people read in an app, as ONE table to translate: the app's name and description, page labels and titles, and the widget props the manifests declare as text (button labels and hover texts, column captions, form labels and help texts… |  |
 | `translate_app` | Makes an app in another language, or refreshes one (#1667): exports the reference app's current build as a bundle, writes your translations into it by id (from list_app_texts; an unknown id refuses the whole call… | `write` |
 | `deploy_app` | Deploys the app - the builder's Deploy button: tags the current state as a new version, asks the platform to bring the production backend up for it and waits for it, up to 45 s. | `write` `go` |
-| `delete_entity` | Deletes an executor, widget or whole App. A rollback restores an executor or widget. A whole App takes its versions along - irreversible, it needs the user's explicit go. | `write` `go`\* |
+| `delete_app` | Deletes a whole App: every page, widget, executor, variable and endpoint of it, its theme, its versions and its release. No rollback restores it - irreversible, it needs the user's explicit go. | `write` `go` |
 
 ## The flow
 
@@ -87,6 +87,7 @@ Executors on the Flowboard, their addresses, their triggers and the wires betwee
 | --- | --- | --- |
 | `create_executor` | Creates an executor: the node that calls one backend function. static: agent+className+functionName. member (an instance function): additionally instanceName, the instance whose method runs… | `write` |
 | `get_executor` | One executor's configuration: inputs with positional argIndex and JSDoc meta (a dynamic address part is listed among them as type agentAddress / instanceAddress without argIndex - wired by connect targetItemId)… |  |
+| `delete_executor` | Deletes an executor INCLUDING its pipeline nodes, its links to and from other executors, its widget links and its endpoint definitions; its polls and event subscriptions end, and it leaves its section (the frame stays). | `write` |
 | `set_address` | Writes the STATIC address of an executor: the agent it runs on and the instance: for instance functions the target, for a constructor / destructor the name it creates or disposes (the design value of its instance input)… | `write` |
 | `set_dynamic_address` | Makes one part of an executor's address DYNAMIC: the part resolves from a VALUE at call time instead of the static address. agent: one agent name, a LIST of agents, or a glob ('*'… | `write` |
 | `set_loop` | Arms one-by-one iteration on an executor's trigger: when the argument at argIndex receives an ARRAY, the call unrolls sequentially per element (delayMs pacing before each call) and the results collect into an array. | `write` |
@@ -98,14 +99,14 @@ Executors on the Flowboard, their addresses, their triggers and the wires betwee
 | `disconnect_trigger` | Removes the impulse edge drawn by connect_trigger. | `write` |
 | `add_extension` | Adds a node to an output item's post-processing pipeline: modifier (transforms: ONE JavaScript expression over x, or jsonata), filter (ONE boolean expression over x - a gate: what passes goes on as it is, children and edges get the payload… | `write` |
 | `update_extension` | Edits an existing pipeline node in place: expression, language, recorder settings, variable publication, comment. Pass publishToVariable: null to detach a variable, comment: null to remove the caption. | `write` |
-| `delete_extension` | Removes a pipeline node (modifier, filter, recorder, errorHandler) from an executor, INCLUDING its children and its links. Self-cleanup of nodes you added needs no approval; a member's node needs the user's explicit go. | `write` |
+| `delete_extension` | Removes a pipeline node (modifier, filter, recorder, errorHandler) from an executor, INCLUDING its children and its links. A rollback restores it. | `write` |
 | `set_comment` | Updates the note rendered on an executor's node - the why of this node in this flow (null removes it) - the post-hoc edit of create_executor's comment. The hover text is the function's own documentation and has no setter. | `write` |
 | `create_section` | Frames executors into a titled section on the Flowboard - purely visual organization: no effect on business logic, excluded from released versions. | `write` |
 | `update_section` | Changes an existing section: title, color, members. A stage that grows after its frame exists gets its late executors HERE (addExecutorIds) - a node wired into a section from outside is the same smell as a crossing wire. | `write` |
-| `delete_section` | Removes a section frame - the inverse of create_section: its members (executors, annotations) stay on the canvas where the frame showed them, in absolute coordinates again. | `write` |
+| `delete_section` | Removes a section frame - the inverse of create_section: its members (executors, annotations) stay on the canvas where the frame showed them, in absolute coordinates again. Purely visual; a rollback restores the frame. | `write` |
 | `create_annotation` | Places a documentation card on the Flowboard - purely visual, excluded from releases. text is MARKDOWN: headings, lists, GFM tables, links, images by shared path (!\[\]\(/shared/uploads/x.png)) and \`\`\`mermaid fences, which the board draws as diagrams… | `write` |
 | `update_annotation` | Rewrites an existing annotation: text (markdown or HTML, replaces the whole note), color (null clears the tint), position, dimensions. Ids come from describe_app. | `write` |
-| `delete_annotation` | Removes a documentation card from the Flowboard - the inverse of create_annotation. A card inside a section frame leaves the frame first; the frame stays. | `write` |
+| `delete_annotation` | Removes a documentation card from the Flowboard - the inverse of create_annotation. A card inside a section frame leaves the frame first; the frame stays. Purely visual and never released; a rollback restores it. | `write` |
 | `create_subflow` | Publishes a section's inner graph as a callable subflow - the Flowboard's function definition. | `write` |
 | `call_subflow` | Creates a CALLER of a subflow blueprint - wire it like any executor: feed its inputs, fire its trigger, consume its output. | `write` |
 | `set_subflow_timeout` | Sets how long every call of a published subflow waits for its return - on the blueprint, callers follow. timeoutMs omitted returns to the default. | `write` |
@@ -118,10 +119,10 @@ An App's own values, the doors other callers use, and backend subscriptions.
 | --- | --- | --- |
 | `define_variable` | Declares an app variable: named state, referenced as $name in expressions and templated inputs. isSecret: true makes it a secret - the engine masks every read. | `write` |
 | `update_variable` | Updates a variable's defaultValue, description or isSecret by name (or variableId). Type-exact like define_variable; the result echoes storedType. | `write` |
-| `delete_variable` | Removes a variable by name (or variableId). Returns danglingReferences - $name references in expressions and static inputs are NOT rewritten; fix any listed usage. | `write` |
+| `delete_variable` | Removes a variable by name (or variableId). Returns danglingReferences - $name references in expressions and static inputs are NOT rewritten; fix any listed usage. A rollback restores the definition. | `write` |
 | `define_endpoint` | Publishes an executor as a named action in the app's public contract. The description is what a caller - an AI among them - learns of it: say what it does and what it changes. | `write` |
 | `update_endpoint` | Updates an endpoint's description or whether it requires approval, or renames it (by current name). | `write` |
-| `delete_endpoint` | Removes one endpoint definition by name (the app itself is untouched). | `write` |
+| `delete_endpoint` | Removes one endpoint definition by name (the app itself is untouched). A rollback restores it. | `write` |
 | `get_app_contract` | What an app offers to be run and read: every endpoint with its inputs in position order (name, valueType, description, optional, default), whether it has an output, and requiresApproval… | `ask` |
 | `trigger_endpoint` | Calls an endpoint through its PUBLIC facade with positional args, exactly as an external caller will - the probe for the endpoint's contract: null leaves an input to the app (its wired value or default)… | `write` `ask` |
 | `tap_event` | A handler (an input of type event or callback) hands its values over as output items beside the return - an event executor's return carries only what the function answered. tap_event returns the value item for argument N of the executor's handler… | `write` |
@@ -145,6 +146,8 @@ What users see: pages, the widgets on them, and the links that carry values.
 | `list_widget_types` | All widget types with label, category and description - the catalog for choosing frontend elements; drawable: true marks the ones create_report draws as charts. | `ask` |
 | `get_widget_manifest` | One widget's complete contract: defaults, accepts (bindable properties with value schemas and demo examples), propsSchema (JSON Schema of everything set_widget_props may write - types, enums, nested shapes such as chart seriesData items… | `ask` |
 | `create_widget` | Places a widget on a page with authored geometry on one screen; the other screens derive automatically. The screen a widget is first placed on is its reference screen: its other screens derive from it. | `write` |
+| `copy_widget` | Copies a page widget, or a whole group with its children, onto a page of the same App: build a bar once, copy it onto every page that needs it. | `write` |
+| `delete_widget` | Deletes a widget on EVERY screen, with its executor links - to drop it from one screen only, hide it there (set_widget_props: visibility 'hidden' with that screen). | `write` |
 | `get_widget_props` | One widget's props as they are stored and as they render: the shared base, every enabled screen's pins with their values, and the resolved props per enabled screen (the base with that screen's pins applied). |  |
 | `set_widget_props` | Updates widget properties. | `write` |
 | `set_widget_geometry` | Places a widget in its container. A page widget: exact geometry on one screen (screen defaults to the app's reference screen, named in the answer; other screens derive). | `write` |
@@ -207,7 +210,7 @@ The workspace's shared files.
 | Tool | What it does | Marks |
 | --- | --- | --- |
 | `list_shared_files` | Files in the accessible zones of the shared volume (uploads, project, runtime-files, native-agents, themes, data-backups). project/ holds the team's project notes. |  |
-| `read_shared_file` | Reads a text file from the shared volume (accessible zones only). |  |
+| `read_shared_file` | Reads a text file from the shared volume (accessible zones only). Where value reads are off (policy) it reads project/, themes/ and native-agents/ only and refuses uploads/, runtime-files/ and data-backups/: they may hold workspace data. |  |
 | `write_shared_file` | Writes a text file to the shared volume - only uploads/ (assets) and project/ (team knowledge, e.g. project notes every member and session can read). | `write` |
 | `fetch_shared_file` | Copies a shared file into the local workspace and returns the local path - the way to read NON-TEXT formats (PDF, images): open the returned localPath with a file-reading tool, which renders them natively. | `files` |
 | `upload_shared_file` | Uploads a LOCAL file (a downloaded photo, a generated PDF - any bytes, max 15 MB) to the shared volume, only uploads/ (assets) and project/. The binary twin of write_shared_file: never route a picture through Http/base64/File executors. | `write` `files` |
@@ -226,7 +229,7 @@ Starting the App, probing one node, and the eyes.
 | `read_value` | Reads a live cached value from an executor item: null while it has none, a refusal for an itemId the executor does not have. |  |
 | `layout_lint` | Renders a page of a STARTED app headlessly and returns geometric FACTS as JSON: widget boxes (each with its widget id, type and zIndex; a box without an id is the player's own chrome - the drawer's burger, the bottom tabs bar - keep clear of it… | `write` |
 | `screenshot` | Renders a page of a STARTED app to a PNG. By default the first viewport only; covers { y, height, of } says which content rows the image shows (of = the whole page height). | `write` `ask` |
-| `use_app` | Uses a STARTED app the way a member does, in one headless player session: runs the steps in order - click a widget by id, type into a widget or pick in it (or in one named field of it), answer the open dialog, wait ms… | `write` |
+| `use_app` | Uses a STARTED app the way a member does, in one headless player session: runs the steps in order - click a widget by id or a button inside it, type into a widget or pick in it (or in one named field of it), answer the open dialog, wait ms… | `write` |
 
 ## Talking to you
 

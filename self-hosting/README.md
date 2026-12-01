@@ -13,6 +13,7 @@ Heisenware runs in Heisenware's cloud or on your own servers. It is the same pla
 | **Updates** | Heisenware deploys them | you run the installer when you want the new version |
 | **Plan** | a [plan](../app-manager/plan-and-billing.md) with a monthly bill | free for one App; a licence file for more, uploaded under **Plan & License** |
 | **The assistant and Ask** | included | with your own Anthropic key |
+| **App users with company accounts** (LDAP / Active Directory) | not offered | offered |
 | **Internet** | required | not required; the platform runs in a closed network |
 
 ## Heisenware cloud
@@ -29,7 +30,7 @@ Everything runs in the cloud: the Manager, the Builder, the broker, the database
 
 Your machines answer at addresses that exist only inside your network: `192.168.10.5`, an `opc.tcp://` server, a bare host name. Nothing in the cloud can route there. An [agent](../concepts/agents-and-where-code-runs.md) installed inside that network is the way in: it dials out to the platform over MQTTS on port 8883 and keeps that one connection open, so nothing has to be opened inbound.
 
-You build an agent in the App Manager's [Agents panel](../app-manager/agents/README.md): you choose the connectors, the target platform and a fleet name, and the platform builds it with the credentials of your workspace inside. It comes as a [native agent](../app-manager/agents/native-agent.md) for Windows, macOS, Linux, Alpine, ARM 64 and ctrlX OS, as a [Docker agent](../app-manager/agents/docker-agent.md) for gateways and servers you run with Docker, or as an [LXC agent](../app-manager/agents/lxc-agent.md) for INSYS icom routers.
+You build an agent in the App Manager's [Agents panel](../app-manager/agents/README.md): you choose the connectors, the target platform and a fleet name, and the platform builds it with the credentials of your workspace inside. It comes as a [native agent](../app-manager/agents/native-agent.md) for Windows, Linux, ARM 64 and ctrlX OS, as a [Docker agent](../app-manager/agents/docker-agent.md) for gateways and servers you run with Docker, or as an [LXC agent](../app-manager/agents/lxc-agent.md) for INSYS icom routers.
 
 ### Your own code
 
@@ -46,6 +47,7 @@ The whole platform runs on your hardware: a server in your data centre, a virtua
 * **No internet**: the installation runs closed. It needs outbound access only for the download, while [remote support](remote-support.md) is switched on, and for the assistant if you give it a key.
 * **Free, or a licence**: the download is free, and without a licence the installation runs on **Free** for as long as you like: one App in one workspace, with a small *powered by Heisenware* mark on the App. A licence file adds Apps and workspaces and removes the mark; an owner uploads it under **Plan & License**. When a licence ends, the installation falls back to Free: the first deployed App keeps running and the others stop. Nothing is deleted. See [Plan and billing](../app-manager/plan-and-billing.md#on-your-own-server).
 * **Sign-in**: email and password. Google sign-in is never offered on-premise, whatever the environment says.
+* **Company accounts**: the users of an App can sign in with their company account from your LDAP or Active Directory instead of an account of the App. Your IT provides a read-only service account and, for a certificate authority of its own, the root certificate; see [Signing in with a company account](../app-manager/users-and-access.md#signing-in-with-a-company-account).
 
 ### The assistant on your own key
 
@@ -67,7 +69,7 @@ When you self-host, you are the platform operator. A wrong configuration can cos
 
 ### Requirements
 
-* **Host**: x86-64 (amd64) Linux. The platform's images are built for amd64 only; an ARM host cannot run them.
+* **Host**: x86-64 (amd64) Linux. The platform's images are built for amd64 only; an ARM host, a newer Mac included, runs them emulated at best: slow, and for a look only.
 * **Docker**: Docker Engine with the Compose plugin. On Windows and macOS, Docker Desktop over WSL 2 works for a trial.
 * **Shell tools**: `bash` 4.4 or newer (the installer and the start script need it), `openssl` for the TLS certificate, `curl` only for [sending a backup](install.md#send-a-backup-to-heisenware) to Heisenware.
 * **Size**: 4 cores and 8 GB of memory carry the platform and its first workspace; plan about 1 GB of memory more per workspace. 50 GB of disk is a sensible floor: the package alone is about 3 GB, the images it loads take several more, and the images of the version before stay after an update.

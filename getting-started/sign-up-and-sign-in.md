@@ -61,10 +61,11 @@ An invitation to use an App is something else: it makes you an App user, not a m
 
 ## On your own server
 
-A [self-hosted](../self-hosting/README.md) installation differs in two ways:
+A [self-hosted](../self-hosting/README.md) installation differs in three ways:
 
-* **No Google**: the sign-in and sign-up screens offer email and password only, unless the installation was given a Google client of its own.
+* **No Google**: the sign-in and sign-up screens offer email and password only.
 * **Sign-up may be off**: then the sign-up page says so, and the way in is an invitation from a member of an existing account.
+* **No email without a mail relay**: an installation that was given none sends no email, also not the one **Forgot password?** promises. Whoever runs the server prints the link for you instead: see [A forgotten password without email](../self-hosting/install.md#a-forgotten-password-without-email).
 
 The account name is a name there, not an address: the installation has one address, the one your IT gave it.
 

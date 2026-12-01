@@ -51,9 +51,9 @@ Click a card to open the table's panel.
 
 ## Shaping a table
 
-To make a new table, use **New table** at the head of the Model tab. In a table's panel:
+To make a new table, use **New table** at the head of the Model tab. A name that a table already has is refused at the name, *A table orders exists already*, and nothing is saved. In a table's panel:
 
-* **Add a field**: enter its name and choose its type. A new field is added to every row, empty.
+* **Add a field**: enter its name and choose its type. A new field is added to every row, empty. A name the table already has as a column is refused, also `id`, `createdAt` and `updatedAt`: the platform keeps those columns, and neither removes them nor gives them another type.
 * **Change a type**: click the field's type and choose the new one. Before anything changes, the editor tells what the change does to the values: which values the new type cannot take, with the rows that hold them (correct them first), and which values it changes on the way (`12.5` as an integer is `12`).
 * **Relate to another table**: choose the sentence that is true, such as *A row of orders must have one row of customers*. A role (such as `payer`) names a second relation to the same table; a row of orders then carries its customer as `payer`.
 * **Keep an audit log**: every change of a row is kept, with who made it. Once on, it stays on.

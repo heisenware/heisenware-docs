@@ -139,6 +139,8 @@ Unless you define a primary key of your own, the function adds these fields:
 * `id`: the table's primary key. A UUID on PostgreSQL, an auto-incrementing integer on the other dialects.
 * `createdAt` and `updatedAt`: when the row was created and when it last changed.
 
+The platform keeps these columns: leave them out of `fields`. A declaration of them changes nothing, whatever type it names: the column stays as it is, and the connector's log names a declaration with another type. A key of your own is declared with `primaryKey: true`, such as `id: { type: string, primaryKey: true }`. `removeField` and `changeFieldType` refuse these columns.
+
 {% hint style="info" %}
 A connector running outside the platform, on a native agent, adds no `createdAt` and `updatedAt`. A table that has neither, because SQL made it, gets neither from a later definition.
 {% endhint %}

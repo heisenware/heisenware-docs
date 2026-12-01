@@ -30,7 +30,7 @@ Place an element by picking it in the toolbar and clicking the page. Then:
 
 * **Move and resize**: drag the element, or use the handles on its corners and edges. Snaplines appear by themselves; hold Shift while dragging to ignore them.
 * **Nudge**: the arrow keys move the selection 10 pixels, Shift and an arrow key 1 pixel.
-* **Copy**: Ctrl+C and Ctrl+V. **Delete** or Backspace removes the selection, Escape drops it.
+* **Copy**: Ctrl+C and Ctrl+V, also onto another page of the App: a bar built once goes onto every page that needs it. A copy keeps its settings, a group its children, but no links: link the copy anew. **Delete** or Backspace removes the selection, Escape drops it.
 * **Open the settings**: double-click the widget, or select it and click the pen.
 * **Link**: drag an executor's output, input or trigger from the Flowboard onto the widget. While you drag, every widget that takes that kind of item is marked. Dropping a picture from the [Files explorer](explorers/files.md) on the page places an image widget; dropping a file on a widget that takes one, such as a media view, links the file to it.
 

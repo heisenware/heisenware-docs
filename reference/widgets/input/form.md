@@ -15,6 +15,8 @@ A form collects structured input: text, numbers, dates, dropdowns, tags, switche
 
 **Validation.** Besides *Required*, each field takes rules with their own message: email address, pattern, text length, number range, number, or equal to another field (repeat a password). A submit button validates and sends the form data only when every field is valid.
 
+**Browser autofill.** A form asks the browser not to fill its text, password, number and text area fields with what it has saved, unless you switch **Browser autofill** on. That is a request: some browsers fill addresses anyway. A field can say otherwise, also with the kind of data it takes, such as *Email address* or *New password*, so the browser offers the right entry. A fill stays inside its form: it does not reach the fields of another form on the page.
+
 **Good for:** fault and quality reports, order entry, settings and recipes, checklists.
 
 <!-- generated -->
@@ -179,6 +181,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Required**: Marks the field required; validation fails while it is empty.
     * **Disabled**: Greys the editor out; members cannot change it.
     * **Read only**: Shows the value without letting members change it.
+    * **Browser autofill**: What the browser may fill this field with, whatever the form says: one kind of saved data (Email address, Phone number, New password), On for whatever fits, Off to ask it not to; empty follows the form. Acts on text, password, number and text area fields. Choices: Form's setting, Off, On, Full name, Name prefix (Dr.), Given name, Middle name, Family name, Name suffix (Jr.), Nickname, Job title, Organization, Email address, Phone number, Phone: country code, Phone: national number, Phone: area code, Phone: local number, Phone: local prefix, Phone: local suffix, Phone: extension, Messaging address, Web address, Photo (web address), Street address, several lines, Address line 1, Address line 2, Address line 3, Address level 4 (most local), Address level 3, City (address level 2), State or province (address level 1), Postal code, Country code, Country name, Preferred language, Birthday, Birthday: day, Birthday: month, Birthday: year, Gender, Username, Current password, New password, One-time code, Card holder, Card holder: given name, Card holder: middle name, Card holder: family name, Card number, Card expiry, Card expiry: month, Card expiry: year, Card security code, Card type, Transaction currency, Transaction amount.
     * **Editor type**: Kind of input shown for the field; a spacer leaves its cell empty. Choices: Text box, Select box, Number box, Check box, Password, Tag box, Date/Time select, Date range select, Color select, Location select, Radio group, Text area, Slider, Range slider, Switch, Calendar, Native agent, Spacer.
     * **Validation rules**: Rules the value must keep, checked in order; the first broken one shows its message. Required is the field's own setting.
       * **Rule**: What the rule checks. Choices: Email address, Pattern, Text length, Number range, Number, Compare with field.
@@ -269,6 +272,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Initially read-only**: Starts the form read-only until the readOnly input switches it.
 * **Initially disabled**: Starts the form disabled until the disabled input switches it.
 * **Trigger formData event on autofill**: Emits formData after an autofill and lets a linked formData apply while autoFill is linked; off, an autofill only fills the editors.
+* **Browser autofill**: Whether the browser may suggest and fill what it has saved (names, addresses, earlier entries) in the form's text, password, number and text area fields; a field can say otherwise. Off asks the browser not to fill; some browsers fill addresses anyway. A fill stays inside this form. Choices: Off, On.
 
 </details>
 

@@ -8,7 +8,7 @@ This connector requires [instance creation](README.md#instance-creation) before 
 
 * **Names**: MIP's dotted names come back in camelCase (`operation.act.status` reads as `operationActStatus`). Both spellings are accepted as input.
 * **Ids are text**: order, operation, workplace, person and badge numbers keep leading zeros. Store them as strings.
-* **`fields`**: it replaces the columns in `read`, `getOrder` and `getResources`, and it adds to the default columns in `getOrders`, `getWorkplaces` and `getPersons`.
+* **`fields`**: it replaces the columns in `read`, `getOrder` and `getResources`, and it adds to the default columns in `getOrders`, `getOperations`, `getWorkplaces` and `getPersons`.
 * **Filters**: `{ orderId: 'JR150702' }` for equality, `['field', 'in', ['V', 'L']]` for anything else, or a list of conditions joined by `'and'`. Operators are `=` `<>` `>` `>=` `<` `<=` `in` `between` `contains` `startswith` `endswith`, or MIP's own names (`EQUAL`, `GT`, `LIKE`, `EQUAL_OR_NULL`). MIP has no OR: read twice and merge.
 * **Silent gaps**: MIP answers a column it does not know with empty values and ignores a filter on a name that is no filter parameter, both without an error. `getReadableFields` and `getReadParameters` tell you the names that work. The rows a user may see are limited by the responsibility areas of the MIP user, also without an error.
 
@@ -403,6 +403,31 @@ fields: [orderId, orderArticle, orderScheduledStartTs]
 
 Returns the order object, or `null` when no order has that number. Operations are not joined: use `getOrders` for those.
 
+### `getOperations`
+
+Reads the work list of one workplace: the operations planned at it or running on it, with the facts that decide whether one can be booked now. It is the first read of a worker terminal, and it only reads.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>options</code></td><td><code>workplaceId</code></td><td>The workplace ID, as MIP stores it: leading zeros matter. Required: without it the list would be the whole plant's.</td><td>string</td></tr><tr><td></td><td><code>indicators</code></td><td>The production indicators to include: <code>V</code> prepared, <code>L</code> running, <code>U</code> interrupted, <code>F</code> interrupted by the shift change. Default all four.</td><td>array</td></tr><tr><td></td><td><code>fields</code></td><td>More fields to read, beside the ones every row carries.</td><td>array</td></tr></tbody></table>
+
+#### Example
+
+```yaml
+# options
+workplaceId: '4560'
+indicators: [V, U, F]
+fields: [operationActStatus]
+```
+
+#### Output
+
+Returns one object per operation, the earliest scheduled start first and those without one last; empty when the workplace has none or is unknown. A row keeps MIP's names: the order and the operation (`orderId`, `operationId`), the planned and the actual workplace, the scheduled start, the production indicator, MIP's gates (`operationActCanBeLoggedOn`, `operationActBlocked`, `operationRecordable`, `operationSplitIndicator`, `operationParallelProductionFlag`), and the planned and actual quantities in the primary unit with that unit.
+
+{% hint style="info" %}
+The rows are facts, not a verdict: no row says "bookable". MIP checks a booking when it is made. `operationActCanBeLoggedOn` reads `J` or `N`; the blocked, recordable and parallel-production gates are true or false.
+{% endhint %}
+
 ## Bookings
 
 A booking names the operation, the workplace, the person and the moment. The four operation bookings take the same `options`; `changeWorkplaceStatus` books a machine status instead.
@@ -410,7 +435,7 @@ A booking names the operation, the workplace, the person and the moment. The fou
 {% hint style="warning" %}
 #### The operation key
 
-`operationId` is the operation's full key: the order number and the operation number together, such as `CIOYM0010040`. Read it from the operation (`BOOperation`), never glue it together yourself. The bare operation number (`0040`) is not a key and the booking fails with it.
+`operationId` is the operation's full key: the order number and the operation number together, such as `CIOYM0010040`. Read it from the operation (`BOOperation`, or a row of `getOperations`), never glue it together yourself. The bare operation number (`0040`) is not a key and the booking fails with it.
 
 `orderId` is accepted here as the older spelling of that same key, on Hydra 8 only. In reads, `orderId` means the order number. Use `operationId` for bookings.
 {% endhint %}

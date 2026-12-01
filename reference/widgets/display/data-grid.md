@@ -11,6 +11,8 @@ A data grid shows rows as a table that users work with: they sort and filter by 
 
 **Dates** in edited rows leave as `2026-10-01` (a date), `08:30:00` (a time of day) or `2026-10-01T06:30:00Z` (date and time, in UTC), the same forms the form writes. A date stored as midnight UTC shows as that day everywhere.
 
+**A key column**, a personnel or machine number for example, gets **Insert only** as its **Editing** in **Columns**: it takes its value when a row is added, a new row is not saved without one, and from then on the value is locked. **Before a delete** the grid asks a question you can write yourself in **Data editing**, *Delete this task?* instead of the default question about a record.
+
 **Good for:** order and stock lists, master data maintenance, logs and reports.
 
 <!-- generated -->
@@ -150,12 +152,12 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Data field**: Key of the row field the column shows.
   * **Column name**: Header text of the column; empty derives it from the data field.
   * **Visibility**: visible shows the column, detail moves it into the expandable row detail, hidden hides it but keeps it in the column chooser, removed drops it. Choices: Visible, Detail, Hidden, Removed.
-  * **Editing**: optional lets members edit the value, required refuses to save without one, disabled locks the value, hidden leaves it out of the edit form and locks it in place. Choices: Optional, Required, Disabled, Hidden.
+  * **Editing**: optional lets members edit the value, required refuses to save without one, insertOnly takes the value when a row is added - the new row is not saved without one - and locks it from then on (a natural key), disabled locks the value, hidden leaves it out of the edit form and locks it in place. Choices: Optional, Required, Insert only, Disabled, Hidden.
   * **Width**: Width of the column in px; empty sizes it to its content (or evenly, with column auto width off).
   * **Pinned**: Pins the column to the left or right edge so it stays while the grid scrolls sideways; the row buttons follow to the right edge. Choices: Not pinned, Left, Right.
   * **Initial sort**: Sorts the rows by this column when the grid opens; members can still re-sort. Choices: None, Ascending, Descending.
   * **Footer summary**: Shows a total for this column in the footer, formatted like the column: sum, average, minimum, maximum or the count of values. Choices: None, Sum, Average, Minimum, Maximum, Count.
-  * **Editor widget**: Editor used for the value; also sets the column format (number, date) or preview (media). Choices: Text, Number, Slider, Date/Time, Date range, Calendar, Dropdown, Tags, Checkbox, Switch, Color, Media.
+  * **Editor widget**: Editor used for the value; also sets the column format (number, date) or preview (media). Choices: Text, Text area, Number, Slider, Date/Time, Date range, Calendar, Dropdown, Tags, Checkbox, Switch, Color, Media.
   * **Is clickable**: Shows the cell text as a link; a click emits onLinkClick with the row and __origin__ set to this data field. Only when Editor widget is Text.
   * **Minimum**: Lowest value the editor accepts; empty sets no limit. Only when Editor widget is Number.
   * **Maximum**: Highest value the editor accepts; empty sets no limit. Only when Editor widget is Number.
@@ -212,6 +214,8 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Allow adding**: Adds a toolbar button that inserts a row; saving it emits onInsert with the new row.
   * **Allow updating**: Lets members edit rows; saving emits onChange with the whole row and the changes applied.
   * **Allow deleting**: Adds a delete button to each row; deleting emits onDelete with the row's id (or index).
+  * **Delete confirmation text**: Question asked before a row is deleted; empty asks the default question in the app's language. Batch mode asks none: the row is marked and deleted with the save.
+  * **Delete confirmation title**: Heading of the delete confirmation; empty shows none.
 * **Data export**: Export buttons in the toolbar.
   * **Allow PDF export**: Adds a toolbar button that downloads the rows as a PDF; in multiple selection with rows selected, only those.
   * **Allow Excel export**: Adds a toolbar button that downloads the rows as an Excel file; in multiple selection with rows selected, only those.

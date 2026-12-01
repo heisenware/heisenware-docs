@@ -34,6 +34,8 @@ What a user has to do depends on the App's access mode, which you set in the App
 * **sign-up and a master password**: the password screen first, then the sign-in.
 * **invited users only**: sign-in only, for the people you invited.
 
+In these sign-in modes an App can let its users [sign in with their company account](../app-manager/users-and-access.md#signing-in-with-a-company-account) instead. The sign-in then asks for *Company email or username* and the password, and offers no **Forgot password?**, no sign-up and no Google button: the company directory keeps the accounts. A refusal says why: the login failed, the company account is not allowed to use this App, the company directory cannot be reached, or there were too many attempts.
+
 The sign-in screens speak the App's language from the first paint, and an email link, such as a password reset or an invitation, lands on the App.
 
 * **Forgot password?** answers the same whether or not the address has an account. One address gets at most one reset email a minute and five an hour per App; a request beyond that gets the same answer and sends nothing.

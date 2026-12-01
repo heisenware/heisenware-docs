@@ -43,6 +43,50 @@ Only the addresses you invite can get in. The App's page then shows an invite fi
 * **Programmatically**: the [`users` class](../reference/functions/utilities/users.md) makes an access link from a flow, so another App can hand one out.
 * **Ask**: only in this mode can an App be opened to [Ask](ask.md), where its users question the workspace's data with an AI. Switching to another mode ends Ask for the App; the Manager asks before it does.
 
+## Signing in with a company account
+
+In the three modes with a sign-in, the App's sign-in method decides who checks a user's password. **Users sign in with** sits under **Access Mode**:
+
+* **Email and password of this app**: the App's own accounts, as above.
+* **Their company account (LDAP / Active Directory)**: the company directory your IT already runs. Users sign in with their company email or username and their company password. The platform checks the password with the directory and never stores it.
+
+The choice applies at once and on its own: changing the access mode never changes it. It is offered on your own server and on-premise. In the Heisenware cloud the card says so in one line instead of the choice.
+
+### The workspace's directory
+
+A workspace has one company directory for all its Apps, and only the owners of the workspace set it up: **Set up the directory** while there is none, **Directory settings** once there is. The card of an App that uses it names the server and the base DN; other members read there that an owner changes the directory.
+
+| Field | What it takes |
+| --- | --- |
+| **Server address** | `ldaps://dc1.acme.example:636`, or an `ldap://` address with **StartTLS**. Use the name the server's certificate carries, not an IP address. LDAP without TLS is refused. |
+| **Base DN** | Where users are searched, with everything below it, such as `DC=acme,DC=example`. |
+| **Service account (bind DN)** | A read-only account the platform finds users with. |
+| **Service account password** | Stored encrypted on this server and never shown again. The field opens empty; left empty, the stored password stays. When the server, its port or the account changes, it is asked for again. |
+| **Login attributes** | What users type to sign in, comma-separated. On Active Directory: `mail`, `sAMAccountName`, `userPrincipalName`. |
+| **Email attribute** | The address that names the user in the App, their `$USER`. A user whose entry has none cannot sign in. |
+| **User filter (optional)** | An LDAP filter that only the users who may sign in match, such as a group: `(memberOf=CN=App Users,OU=Groups,DC=acme,DC=example)`. |
+| **CA certificate (optional)** | Your company's root certificate (PEM), when the server's certificate comes from your own authority. |
+
+**Test connection** tries the settings as they stand in the form, saved or not, and shows the certificate the server presents. **Test a login** looks up one user by what they would type, without a password, and says whether they would get in. Saving tests nothing, so test before you save. **Remove directory** deletes the settings and the stored password; it works only while no App signs in with the directory.
+
+{% hint style="info" %}
+#### What your IT provides
+
+* A read-only service account that may search the directory.
+* The directory server's name, reachable from the platform's server over LDAPS (port 636) or over LDAP with StartTLS (port 389).
+* The root certificate of your own certificate authority, if the directory's certificate comes from it.
+* Optionally a group whose members may use the Apps, for the user filter. On Active Directory a nested group needs the matching rule: `(memberOf:1.2.840.113556.1.4.1941:=<the group's DN>)`.
+{% endhint %}
+
+### What the users notice
+
+* **The sign-in** asks for *Company email or username* and the password. There is no **Forgot password?**, no sign-up and no Google button: the directory keeps the accounts and their passwords.
+* **Who gets in**: in the sign-up modes everyone the directory verifies and the user filter lets through; in the invite-only mode only the addresses you invite, with their company account.
+* **`$USER`** is the address of the Email attribute, also for someone who typed a username.
+* **The session** lasts three hours and then renews against the directory without the user noticing. Someone removed from the directory, or from the group of the user filter, loses access at the next renewal, within three hours. After 30 days the password is asked again. A directory that does not answer ends no open session, but a new sign-in then says that the company directory cannot be reached.
+* **Wrong passwords**: after five failed tries within half an hour, a login is held back for a while. The platform stops before your directory's own lockout could lock the company account.
+* **Logging out** ends the user's sessions of this App on every device.
+
 ## Inviting users
 
 Type the address and click **Invite**. What happens depends on what the address already has:
@@ -53,6 +97,8 @@ Type the address and click **Invite**. What happens depends on what the address 
 * **Already a user of this App**: nothing is sent, and the Manager offers to send them a password reset instead. Use it for someone who cannot get in.
 
 A row with **Invitation pending** has never been taken up. Its icon sends the invitation again.
+
+In an App whose users sign in with their company account, nobody sets a password. An invite registers the address and sends an email that says to sign in with the company account: the company email or username and its password. The Manager offers no password reset there, and no row shows **Invitation pending**.
 
 ## App users
 

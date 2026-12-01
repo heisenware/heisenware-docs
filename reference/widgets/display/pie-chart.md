@@ -7,7 +7,7 @@ description: >-
 
 <figure><img src="../../../.gitbook/assets/widget-pie-chart.png" alt="Doughnut chart of reject reasons on the early shift, with labels for fill level, label position, cap torque, foreign matter and other" width="608"><figcaption></figcaption></figure>
 
-A pie chart shows how a whole splits into parts: which reject reasons dominate, which lines use the most energy, which products fill the week. Draw it as a pie or a doughnut, with labels, a legend and tooltips. It takes rows of data; you pick the field that names a slice and the field that sizes it.
+A pie chart shows how a whole splits into parts: which reject reasons dominate, which lines use the most energy, which products fill the week. Draw it as a pie or a doughnut, with labels, a legend and tooltips. It takes rows of data; you pick the field that names a slice and the field that sizes it. Where your rows know their colours, a stop reason with the colour it has everywhere else for example, pick the field that colours each slice as well; a row without a colour takes the palette's.
 
 **Good for:** reject and downtime reasons, shares of output or energy, product mix.
 
@@ -20,7 +20,7 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 
 {% tabs %}
 {% tab title="Receives" %}
-**`data`** (from an output, `Array<object>`): The slices to plot. The argument and value fields are selected in the Data settings (auto-detected on first bind).
+**`data`** (from an output, `Array<object>`): The slices to plot. The argument and value fields are selected in the Data settings (auto-detected on first bind). A row may carry the color of its slice in the field props.colorField names; a row without one takes its palette color.
 
 <details>
 
@@ -30,11 +30,13 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 [
   {
     "material": "steel",
-    "share": 52
+    "share": 52,
+    "color": "#607d8b"
   },
   {
     "material": "aluminium",
-    "share": 31
+    "share": 31,
+    "color": "#b0bec5"
   },
   {
     "material": "plastic",
@@ -72,6 +74,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 * **Argument field**: Field that names the slices.
 * **Value field**: Field that sizes the slices.
+* **Color field**: Field that colors the slices: a CSS color (#ff8800, red) or a theme color name (accent, error). None, or a row without a color, takes the palette color.
 * **Unit**: Text appended to every slice label after the value, e.g. %; empty appends nothing.
 * **Display label infront of value**: Puts the slice name and a colon before the value in every slice label.
 
@@ -87,7 +90,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Show labels**: Shows a value label on every slice; slices with value 0 get none. *Set per screen.*
 * **Label position**: Placement of the slice labels: on the slice, aligned in columns beside the pie, or outside next to it. Choices: Inside, Columns, Outside. *Set per screen.*
 * **Inner margin**: Empty space between the pie and the widget edge in px.
-* **Palette**: Colors given to the slices in order; empty gives shades of the app accent color.
+* **Palette**: Colors given to the slices in order; empty gives shades of the app accent color. A slice whose row carries its own color (Color field) takes that one.
 
 </details>
 

@@ -39,14 +39,14 @@ Search by alias, name, host or tag, and filter by status and build state. **Set 
 **Build agent** opens the form:
 
 * **Connectors**: what this agent carries. Below the list the dialog says what each ticked connector can do on the host; those sentences also go into the requirements for IT.
-* **Target OS**: Windows, macOS, Linux, Alpine or ARM 64.
-* **Package**: only where the target offers a choice, which is Linux and ARM 64: a Debian package for a host with systemd, or a **ctrlX OS app** to install on a ctrlX CORE as a snap, see [Running on a ctrlX CORE](native-agent.md#running-on-a-ctrlx-core).
+* **Target OS**: Windows, Linux or ARM 64. A machine none of them fits, a Mac or an Alpine Linux, gets no native agent.
+* **Package**: only where the target offers a choice, which is Linux and ARM 64: a Debian package for a host with systemd, or a **ctrlX OS app** to install on a ctrlX CORE as a snap, see [Running on a ctrlX CORE](native-agent.md#running-on-a-ctrlx-core). The form says under the field where each one installs. Windows has one package and no field; the line under **Target OS** says what the build comes as: _Package: Windows installer. Installs on Windows 10 or Windows Server 2016 and newer._
 * **Note**: what this build is for. It shows with the build and in every rollout of it.
 * **Fleet name**: lowercase letters and digits, for one build on several hosts. Empty means a single agent.
 
 Compiling takes a minute or two and goes on when you close the dialog. The build appears under **Builds** as soon as it is ready, and its requirements sheet opens by itself.
 
-Every build has a number within its fleet, `b1`, `b2`, and so on. The newest is the fleet's **current** build: the one an update or a rollout installs unless you pick another. Under **Builds** you can **Make current** an older build, open the **Installer** of any build, read its **Requirements for IT**, or **Delete** builds you no longer need. **Rebuild** compiles a fleet again with its connectors on the platform's current version, after a platform update for example.
+Every build has a number within its fleet, `b1`, `b2`, and so on. The newest is the fleet's **current** build: the one an update or a rollout installs unless you pick another. Under **Builds** you can **Make current** an older build, open the **Installer** of any build, read its **Requirements for IT**, or **Delete** builds you no longer need. **Rebuild** compiles a fleet again with its connectors on the platform's current version, after a platform update for example. A fleet built earlier for macOS or Alpine stays listed with its builds, but it is not rebuilt for them: the form says why and builds once you pick a target on offer.
 
 The first build of a fleet is installed on every host by hand (see [native agent](native-agent.md)). Every build after that reaches the hosts remotely.
 

@@ -74,7 +74,7 @@ To keep it, add `export NODE_EXTRA_CA_CERTS=/opt/heisenware/certs/heisenware-ful
 The first time your AI client needs the workspace, your browser opens Heisenware's own page: it names the AI client, the workspace, your login and where the browser returns afterwards. You choose what it may do:
 
 * **Build apps**: everything you can do in this workspace: create and change Apps, run them, read their data.
-* **Only look**: read Apps and their data. It changes nothing; the platform's broker refuses every call that would.
+* **Only look**: read how Apps are built and what runs, never what they hold: no data, no logs, no screenshots. It changes nothing; the platform's broker refuses every call that would.
 
 The choice is yours, not your role's: every member who reaches the workspace may pick either. **Allow** connects the client; **Cancel** sends it back empty-handed.
 
@@ -85,7 +85,7 @@ Your AI client may ask you before every tool call. That is the client's own safe
 * **Claude** asks until you choose **Always allow**, on the question itself or for every tool at once in the connector's settings (Always allow, Needs approval or Blocked, per tool or per group). Owners of Claude Team and Enterprise organizations can set defaults.
 * **ChatGPT** asks before every change it makes in the workspace.
 
-The tools tell your client which of them only read and which cannot be undone, so the clients group them accordingly. A sensible setting: allow everything without asking, except `deploy_app`, `end_registration` and `reshape_data_model`, and `delete_entity` on a whole App. Those also need an explicit `confirm: true` on Heisenware's side, which your AI client has to ask you for.
+The tools tell your client which of them only read and which cannot be undone, so the clients group them accordingly. A sensible setting: allow everything without asking, except `build_agent`, `delete_app`, `deploy_app`, `end_registration` and `reshape_data_model`. Those five also need an explicit `confirm: true` on Heisenware's side, which your AI client has to ask you for.
 
 ## Connected AI clients
 

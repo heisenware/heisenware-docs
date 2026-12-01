@@ -7,7 +7,7 @@ description: >-
 
 <figure><img src="../../../.gitbook/assets/widget-timeline.png" alt="Timeline of filler, capper and labeler states over a shift, with bars for setup, running, fault and idle" width="1048"><figcaption></figcaption></figure>
 
-A timeline shows states over time, one track per machine or signal: when it was running, in setup, in fault or idle. Each state value gets its own color, and the legend explains them. Tracks can come from up to six data sources, so machines recorded apart still share one time axis. Users hover for exact times and can zoom into a stretch of the shift.
+A timeline shows states over time, one track per machine or signal: when it was running, in setup, in fault or idle. Each state value gets its own color, and the legend explains them. Tracks can come from up to six data sources, so machines recorded apart still share one time axis. Users hover for exact times and can zoom into a stretch of the shift: along the time axis by default, or into a window they drag with the mouse when **Zoom by dragging a window** is on. A button above the timeline brings the start view back.
 
 **Good for:** machine state histories, downtime analysis, shift and batch sequences.
 
@@ -245,7 +245,9 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 <summary>Look &amp; feel</summary>
 
 * **Timeline end boundary**: Where each track's last block ends: at the current time (live), or 2 % of the data span past the last data point (snapshot). Choices: Current time (live monitoring), Last point (historical snapshot).
-* **Zoom and pan**: disabled: fixed time axis; enabled: wheel zoom and drag pan always on; selectable: a lock button above the timeline turns them on and off. Choices: Disabled, Enabled, Selectable. *Set per screen.*
+* **Zoom and pan**: disabled: fixed view; enabled: wheel and pinch zoom, drag pans (Shift+drag while Zoom by dragging a window is on); selectable: a lock button above the timeline turns zoom on and off. Once zoomed or panned, a reset button above the timeline brings the start view back. Choices: Disabled, Enabled, Selectable. *Set per screen.*
+* **Zoom along**: The axes zoom and pan act on: both; argument - the time axis alone (horizontal, vertical in a rotated timeline); value - the track axis alone. Choices: Both axes, Horizontal, Vertical. *Set per screen.*
+* **Zoom by dragging a window**: While zoom and pan is on, a mouse drag draws a window and zooms into it along the axes Zoom along names; Shift+drag pans. Mouse only: on touch, pinch zooms and a drag pans. *Set per screen.*
 * **Rotate plot**: Draws the tracks as columns with time running upward; off, tracks are rows with time running left to right. *Set per screen.*
 * **Show vertical grid lines**: Draws grid lines at the ticks of the time axis.
 * **Show y-axis track labels**: Draws the axis line along the track names; the names themselves always show.

@@ -12,7 +12,7 @@ An agent is a program that offers classes to the platform. Some come with Heisen
 ## The kinds
 
 * **Internal agents** come with the platform: Connectors, Utility Functions, Templates and Media Server. Each workspace gets its own set, they run where the platform runs, and they need no installation.
-* **[Native agents](../app-manager/agents/native-agent.md)** are built in the App Manager for one host and installed there as a service: Windows, macOS, Linux, Alpine, ARM 64 and ctrlX OS.
+* **[Native agents](../app-manager/agents/native-agent.md)** are built in the App Manager for one host and installed there as a service: Windows, Linux, ARM 64 and ctrlX OS. A Mac or an Alpine Linux gets none: no package of the platform installs there.
 * **[Docker agents](../app-manager/agents/docker-agent.md)** and **[LXC agents](../app-manager/agents/lxc-agent.md)** carry the same connectors as a container: a Docker image for a gateway or a server you manage with Docker, an LXC packet for an INSYS icom router.
 * **[Add-ons](../developers/custom-add-ons.md)** are not agents of this kind: they are optional modules that bring new classes of their own, your own code for example, and run as their own container.
 
@@ -26,7 +26,7 @@ An agent installed inside that network is the vantage point. It dials out to the
 
 ## Deciding where a function runs
 
-1. **Where does the platform run?** A Heisenware cloud account, a server installation, or on-premise inside your own network. The assistant reads this with `get_deployment_info`.
+1. **Where does the platform run?** In the Heisenware cloud, on a server of your own with a public address, or inside your company's network. The assistant reads this with `get_deployment_info`, together with your plan; where the platform cannot tell, it asks you.
 2. **Is the address private or public?** Private: `192.168.x.x`, `10.x`, `172.16.x` to `172.31.x`, `opc.tcp://`, anything `.local`, a bare host name. Public: a name the internet resolves, an API over https.
 3. **A cloud platform and a private address need an agent** inside that network. A public address does not: the platform's own connectors reach it.
 4. **An on-premise platform reaches what its own network reaches.** For another network segment, the answer is an agent again.

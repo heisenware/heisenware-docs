@@ -268,6 +268,13 @@ Widget events run in the user's scope, while App start and polling run in the sh
 
 **Master password**: one password shared by everyone allowed into an App.
 
+**Sign-in method**: who checks a user who signs in to an App: the App's own email and password, or the workspace's *company directory*. It counts in the access modes with a sign-in.
+
+**Company directory**: the directory of accounts a company already runs (LDAP or Active Directory), which a workspace's Apps can let their users sign in with. A workspace has one; its owners set it up.
+*Also called:* directory, where the context leaves no doubt.
+
+**Company account**: a user's own account in the company directory: their company email or username and its password.
+
 **Plan**: what the account may use and what it costs, shown under Plan & billing.
 
 **Files**: the workspace's shared files (images, templates, uploads, agent builds, backups), managed in the Files explorer.
