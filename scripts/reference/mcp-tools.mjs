@@ -20,6 +20,14 @@
  * `destructive` is the whole fact of the go: a tool whose work a rollback
  * restores (delete_executor, delete_widget, delete_page) does not carry it.
  *
+ * The page names tools; it does not quote their descriptions. A
+ * description is written for the AI (internal names, the shape of the
+ * answer, what the tool refuses), it changes with nearly every release, and
+ * the AI client lists it in full anyway. What a reader decides by - which
+ * tools to allow, which to be asked about - is the name, the group and the
+ * marks, so that is what the page renders. A group's lead, written here,
+ * says what its tools are for.
+ *
  * `mcp/dist` is a build output, not checked in: run `npm run build` in
  * heisenware-cloud/mcp first. The script refuses a missing build and
  * warns when `src/catalog.ts` is newer than it. It never starts the
@@ -124,8 +132,8 @@ const GROUPS = [
   },
   {
     title: 'Navigation and theme',
-    lead: "The App's menu and its look.",
-    tools: ['pin_navigation_props', 'unpin_navigation_props', 'get_app_theme', 'set_app_theme']
+    lead: "The App's menu and its look, and the brand a public website shows.",
+    tools: ['pin_navigation_props', 'unpin_navigation_props', 'get_app_theme', 'set_app_theme', 'read_website']
   },
   {
     title: 'The data model',
@@ -190,64 +198,6 @@ function loadCatalog () {
  * Rendering
  * ------------------------------------------------------------------ */
 
-const oneLine = text => String(text ?? '').replace(/\s+/g, ' ').trim()
-
-/** Abbreviations that end no sentence. */
-const ABBR = /(?:\be\.g|\bi\.e|\betc|\bcf|\bvs|\.\.)\.$/
-
-/** The description's sentences, abbreviations kept whole. */
-function sentences (text) {
-  const parts = oneLine(text).split(/(?<=[.!?])\s+/)
-  const out = []
-  for (const part of parts) {
-    if (out.length > 0 && (ABBR.test(out.at(-1)) || !/^[A-Z(`'"]/.test(part))) {
-      out[out.length - 1] += ' ' + part
-    } else out.push(part)
-  }
-  return out
-}
-
-/** The first sentence or two of a tool's description, bounded. */
-function lead (text, budget = 240, hardCap = 260) {
-  const list = sentences(text)
-  let acc = list[0] ?? ''
-  for (let i = 1; i < list.length; i++) {
-    if ((acc + ' ' + list[i]).length > budget) break
-    acc += ' ' + list[i]
-  }
-  if (acc.length > hardCap) {
-    // cut at the last clause boundary of the sentence, else between words
-    const head = acc.slice(0, hardCap)
-    const clause = Math.max(head.lastIndexOf(', '), head.lastIndexOf('; '), head.lastIndexOf(' - '))
-    acc = clause > hardCap * 0.5
-      ? head.slice(0, clause)
-      : head.replace(/[\s,;:-]*\S*$/, '')
-    acc += '…'
-  }
-  return acc
-}
-
-/**
- * A table cell: Markdown's own characters out of the way. A description
- * may hold a fence (```mermaid) or an unpaired backtick, which would eat
- * the rest of the row, and a link or image (![](/shared/uploads/x.png)),
- * which the link check would then follow.
- */
-function cell (text) {
-  let out = String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\|/g, '\\|')
-    .replace(/\[/g, '\\[')
-    .replace(/\]/g, '\\]')
-    .replace(/`{2,}/g, run => '\\`'.repeat(run.length))
-    // no `](` left anywhere: it is what a link is found by
-    .replace(/\\\]\(/g, '\\]\\(')
-  if (((out.match(/(?<!\\)`/g) ?? []).length) % 2 === 1) out = out.replace(/(?<!\\)`/g, '\\`')
-  return out
-}
-
 const table = rows => [
   '| ' + rows[0].join(' | ') + ' |',
   '| ' + rows[0].map(() => '---').join(' | ') + ' |',
@@ -275,7 +225,7 @@ function render (api) {
     `The server serves ${total} tools. A read-only connection serves the ${reading} that only read; ` +
     'the others are not offered at all.',
     '',
-    'The last column:',
+    'The marks:',
     '',
     '* `write`: changes something, so a read-only connection does not offer it.',
     "* `go`: needs your explicit go, as `confirm: true` from your own AI client or the approval card of the built-in assistant.",
@@ -283,12 +233,14 @@ function render (api) {
       "workspace's MCP address serves the same tool with the workspace's shared files instead.",
     '* `ask`: an App user gets this tool too, through [Ask](../app-manager/ask.md).',
     '',
+    'A tool without `write` only reads.',
+    '',
     'A tool whose work a rollback restores needs no go: `delete_executor`, `delete_widget` and ' +
       '`delete_page` do not, `delete_app` does.'
   )
 
   for (const group of GROUPS) {
-    const rows = [['Tool', 'What it does', 'Marks']]
+    const rows = [['Tool', 'Marks']]
     for (const name of group.tools) {
       const def = byName.get(name)
       if (!def) {
@@ -300,7 +252,7 @@ function render (api) {
         continue
       }
       assigned.add(name)
-      rows.push([`\`${name}\``, cell(lead(def.description)), markers(def, api)])
+      rows.push([`\`${name}\``, markers(def, api)])
     }
     out.push('', `## ${group.title}`, '', group.lead, '', ...table(rows))
   }
@@ -308,8 +260,8 @@ function render (api) {
   const rest = api.TOOLS.filter(def => !assigned.has(def.name))
   if (rest.length > 0) {
     console.error(`mcp-tools: WARNING - not in any group: ${rest.map(d => d.name).join(', ')}`)
-    const rows = [['Tool', 'What it does', 'Marks']]
-    for (const def of rest) rows.push([`\`${def.name}\``, cell(lead(def.description)), markers(def, api)])
+    const rows = [['Tool', 'Marks']]
+    for (const def of rest) rows.push([`\`${def.name}\``, markers(def, api)])
     out.push('', '## Other', '', 'Tools this page has not sorted yet.', '', ...table(rows))
   }
 
@@ -319,7 +271,7 @@ function render (api) {
     const served = api.servedTo(def, 'user')
     if (served === undefined) continue
     const own = served.description !== def.description
-    const note = own ? cell(lead(served.description, 180, 200)) : 'The same tool.'
+    const note = own ? 'A form of its own.' : 'The same tool.'
     askRows.push([`\`${def.name}\``, served.approval ? `${note} Asks the user first.` : note])
   }
   out.push(
@@ -343,7 +295,7 @@ function page (existing, block) {
   const head = [
     '---',
     'description: >-',
-    '  Every tool the MCP server serves: what it does, what it changes and what needs your go',
+    '  Every tool the MCP server serves: what it changes and what needs your go',
     '---',
     '',
     '# MCP tools',
