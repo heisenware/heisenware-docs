@@ -4,12 +4,6 @@ The Waveshare Industrial HMI is an all-in-one touch display for industrial envir
 
 This page is field experience: how to get the built-in display working on Debian 13, and how to turn the device into a kiosk that runs for months without a keyboard.
 
-{% hint style="info" %}
-#### There is a script
-
-Heisenware has a provisioning script, `setup-kiosk.sh` with a `kiosk.conf`, that does the whole kiosk part below in one pass: host name, Wi-Fi, time zone, autologin, screen blanking, the kiosk script and the autostart. Ask support for it. The steps below are what it does, and what to fall back on when something goes wrong.
-{% endhint %}
-
 ## Display fix for Debian 13 (Trixie)
 
 If you install or upgrade to Debian 13 (Trixie) 64-bit on a Raspberry Pi 5 inside a Waveshare Industrial HMI enclosure, the built-in screen and touch interface may fail to initialize during boot. The internal display stays blank while the external HDMI ports keep a signal.

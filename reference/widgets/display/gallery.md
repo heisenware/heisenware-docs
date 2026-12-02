@@ -20,7 +20,7 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 
 {% tabs %}
 {% tab title="Receives" %}
-**`data`** (from an output, `Array<object | string> | object`): The files to look through, in their order: the value of a `files` field, what an upload widget that holds several delivers, or a list of rows that each keep a file - `[{ "id": 7, "photo": { ...entry }, "note": "Front" }]`, the field named by `props.fileField` (empty: the first field a row holds a file in), a row's caption by `props.captionField`. One file shows as a gallery of one. A picture shows as itself, any other file (a PDF) by its name and type. Read-only: nothing is written back.
+**`data`** (from an output, `Array<object | string> | object`): The files to look through, in their order: the value of a `files` field, what an upload widget that holds several delivers, or a list of rows that each keep a file - `[{ "id": 7, "photo": { ...entry }, "note": "Front" }]`, the field named by **File field** (empty: the first field a row holds a file in), a row's caption by **Caption field**. One file shows as a gallery of one. A picture shows as itself, any other file (a PDF) by its name and type. Read-only: nothing is written back.
 
 <details>
 

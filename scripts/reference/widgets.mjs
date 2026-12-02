@@ -14,6 +14,11 @@
  *   into every fold - right for one schema of the whole widget -, so
  *   they are listed once, under General, and left out of each tab's.
  *
+ * The manifest is the AI's contract: it names a setting by its prop
+ * (`props.colorField`), the word set_widget_props writes. A reader knows
+ * the setting by the label the App Builder shows, so every `props.<name>`
+ * a manifest text names is written as that label (inWords).
+ *
  * A page has one generated block between `<!-- generated -->` and
  * `<!-- /generated -->`. Everything outside it - the GIF, a sentence on
  * when to use the widget - is written by hand and kept on every run;
@@ -113,7 +118,7 @@ async function loadWidgets () {
         tabs.push({ title: tab.title, schema })
       }
     }
-    widgets.push({ folder, manifest, tabs, slug: slugify(manifest.label) })
+    widgets.push({ folder, manifest, tabs, labels: labelsOf(tabs), slug: slugify(manifest.label) })
   }
   return { widgets, schemaTypeText }
 }
@@ -123,6 +128,41 @@ const slugify = label => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace
 /* ------------------------------------------------------------------ *
  * Rendering
  * ------------------------------------------------------------------ */
+
+/** Every setting's label by its prop path ('series.valueField', lists without their []). */
+function labelsOf (tabs) {
+  const labels = new Map()
+  for (const tab of tabs) {
+    for (const row of settingRows(tab.schema)) {
+      const p = row.path.replace(/\[\]/g, '')
+      if (!labels.has(p)) labels.set(p, oneLine(row.name))
+    }
+  }
+  return labels
+}
+
+/** The label of a prop path, its groups' labels before it; null for a path no setting carries. */
+function labelOf (labels, propPath) {
+  const parts = propPath.split('.')
+  const names = parts.map((_, i) => labels.get(parts.slice(0, i + 1).join('.')))
+  return names.every(Boolean) ? names.join(' > ') : null
+}
+
+const PROP = /`?props\.([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*)`?/g
+
+/**
+ * A manifest text as a reader reads it: each `props.<name>` as the
+ * setting's label - bold in running Markdown, as the Settings list names
+ * it, plain in front matter. A path no setting carries stays as it is;
+ * --lint names it.
+ */
+function inWords (text, labels, { bold = true } = {}) {
+  return String(text ?? '').replace(PROP, (whole, propPath) => {
+    const label = labelOf(labels, propPath)
+    if (!label) return whole
+    return bold ? `**${label}**` : label
+  })
+}
 
 /** One line of running text. */
 const oneLine = text => String(text ?? '').replace(/\s*\n\s*/g, ' ').trim()
@@ -228,7 +268,7 @@ function settingsSection (widget) {
     const rows = settingRows(tab.schema)
     if (rows.length === 0) continue
     const items = rows.map(r => {
-      const bits = [sentence(r.schema.description)]
+      const bits = [sentence(inWords(r.schema.description, widget.labels))]
       const c = choices(r.schema)
       if (c && !r.group) bits.push(`Choices: ${c.join(', ')}.`)
       if (r.schema.minimum !== undefined && r.schema.maximum !== undefined) {
@@ -264,7 +304,7 @@ function propertiesSection (widget, schemaTypeText) {
   const entries = rows => rows.flatMap(({ kind, entry }) => {
     const hasValue = entry.valueSchema && Object.keys(entry.valueSchema).length > 0
     const type = hasValue || RECEIVES.includes(kind) ? `, \`${typeText(schemaTypeText, entry.valueSchema)}\`` : ''
-    const out = [`**\`${entry.property}\`** (${KIND[kind]}${type}): ${sentence(entry.description)}`, '']
+    const out = [`**\`${entry.property}\`** (${KIND[kind]}${type}): ${sentence(inWords(entry.description, widget.labels))}`, '']
     if (entry.example !== undefined) {
       out.push(...expandable('Example', ['```json', JSON.stringify(entry.example, null, 2), '```']))
     }
@@ -311,8 +351,8 @@ function generatedBlock (widget, schemaTypeText) {
 function page (widget, schemaTypeText, existing) {
   const head = [
     '---',
-    `description: >-`,
-    `  ${oneLine(widget.manifest.description)}`,
+    'description: >-',
+    `  ${oneLine(inWords(widget.manifest.description, widget.labels, { bold: false }))}`,
     '---',
     '',
     `# ${widget.manifest.label}`,
@@ -336,7 +376,7 @@ function categoryPage (category, widgets, existing) {
     '',
     '| Widget | What it does |',
     '|---|---|',
-    ...widgets.map(w => `| [${w.manifest.label}](${w.slug}.md) | ${sentence(w.manifest.description)} |`),
+    ...widgets.map(w => `| [${w.manifest.label}](${w.slug}.md) | ${sentence(inWords(w.manifest.description, w.labels, { bold: false }))} |`),
     '',
     END
   ].join('\n')
@@ -382,6 +422,13 @@ function lint (widgets) {
   const findings = []
   for (const w of widgets) {
     const where = `packages/widgets/${w.folder}`
+    // a prop a manifest text names that no setting carries keeps its internal name on the page
+    const texts = [w.manifest.description, ...Object.values(w.manifest.accepts ?? {}).flat().map(e => e.description)]
+    for (const text of texts) {
+      for (const [, propPath] of String(text ?? '').matchAll(PROP)) {
+        if (!labelOf(w.labels, propPath)) findings.push(`${where}/manifest.json  props.${propPath}: named in a text, no setting carries it`)
+      }
+    }
     for (const [kind, entries] of Object.entries(w.manifest.accepts ?? {})) {
       for (const e of entries) {
         const receives = RECEIVES.includes(kind)

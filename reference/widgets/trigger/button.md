@@ -186,7 +186,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Initially disabled**: Starts the button greyed out and unclickable until a bound enable, toggle or disabled value changes it.
 * **Requires confirmation**: Asks for confirmation in a dialog before the click fires; cancelling does nothing.
 * **Confirmation title**: Heading of the confirmation dialog; empty shows none. Only when Requires confirmation is on.
-* **Confirmation text**: Question shown in the confirmation dialog. Only when Requires confirmation is on.
+* **Confirmation text**: Question shown in the confirmation dialog; empty shows a neutral one in the app's language. Only when Requires confirmation is on.
 
 </details>
 

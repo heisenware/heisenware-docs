@@ -98,7 +98,7 @@ In Microsoft's [Teams Developer Portal](https://dev.teams.microsoft.com/tools/oa
 | Client ID, Client secret | issued by the workspace (the secret is hidden until you choose Show) |
 | Authorization endpoint, Token endpoint, Refresh endpoint | the workspace's MCP server |
 | Scope | `build` |
-| Enable Proof Key for Code Exchange (PKCE) | on, leave it as it is |
+| Enable Proof Key for Code Exchange (PKCE) | **on**. The portal has it off: switch it on, Heisenware refuses a sign-in without it |
 
 Save. The portal then shows an **OAuth client registration ID**.
 {% endstep %}
@@ -112,13 +112,19 @@ Paste that ID into the setup and save it.
 {% step %}
 #### Deploy the agent
 
-**Download the agent package**, a zip file Heisenware builds for this agent. In the [Microsoft 365 admin center](https://admin.microsoft.com), open Agents, All agents, **Upload custom agent**, choose the file, check the name and the icon, finish the deployment and choose the users or groups who build with Heisenware.
+**Download the agent package**, a zip file Heisenware builds for this agent. In the [Microsoft 365 admin center](https://admin.microsoft.com), open Agents, All agents, **Add agent**, choose the file, check the name and the icon, finish the deployment and choose the users or groups who build with Heisenware.
+
+The agent works one to two days after its first upload; until then Copilot says the Heisenware tools aren't available. A new Microsoft 365 needs more than a day before it runs custom agents at all.
+
+After a Heisenware update, download the package again and upload it the same way. Where the update changed Heisenware's tools, the package is a new agent: keep the old one until the new one works, then remove it.
 {% endstep %}
 
 {% step %}
 #### Sign in once
 
 Everyone chosen finds the agent among their agents in Microsoft 365 Copilot. The first time it needs Heisenware, each of them signs in on Heisenware's page and decides what it may do. Their connections show on the [AI clients](ai-clients.md#connected-ai-clients) page, where each can be ended.
+
+They sign in in the browser Copilot runs in: Copilot opens Heisenware's page in a window of its own, and a sign-in finished in another browser never reaches it.
 {% endstep %}
 {% endstepper %}
 

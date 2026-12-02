@@ -194,7 +194,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Alternate row color**: Shades every second row.
   * **Column auto width**: Sizes each column to its content; off, the columns share the width evenly. *Set per screen.*
   * **Wrap long text**: Wraps cell text onto several lines instead of cutting it off.
-  * **Empty text**: Text shown when there are no rows; empty keeps the theme's default.
+  * **Empty text**: Text shown when there are no rows; empty says it in the app's language (No data), a space shows none.
 * **Data display**: What members can do with the rows: select, sort, group, filter, search.
   * **Selection mode**: none, single (click selects one row) or multiple (checkboxes); a change emits onSelectionChange with the row or the rows. Choices: None, Single, Multiple.
   * **Allow column reordering**: Lets members drag column headers to reorder the columns. *Set per screen.*

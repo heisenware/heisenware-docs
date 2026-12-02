@@ -47,6 +47,9 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 * **Was:** `$USER` in a static value was replaced wherever the letters stood, object keys included, and stayed as it was without a user.
   **Now:** It is a token only (`$USER`, `${USER}`; `$USERS` stays text), in values only, and `null` without a user.
 
+* **Was:** A `$token` resolved in whatever value an input or an address part held, one that arrived at run time too: over a wire, from a widget, as a call's parameter or an endpoint's argument. Before v93-beta25 `set_dynamic_address` kept its value there.
+  **Now:** A `$token` resolves only in a value set at design time (`set_input_default`, `set_address`, `set_dynamic_address`); a value that arrives is taken as it came. Set the address part again with `set_dynamic_address`; where arriving text has to carry a variable, a modifier builds it (`$name` is a binding there).
+
 * **Was:** A trigger's "Delay by 0.1 s ... 2 s".
   **Now:** An import drops it: set the delay on the trigger source that should wait.
   *The records cannot show this one: check it yourself.*
@@ -57,6 +60,9 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 
 * **Was:** An error handler's payload was `{ message, cause }`, `cause` as the function threw it.
   **Now:** It is `{ message, cause, originalPayload }`, `cause` the reason as text: a modifier that read into it (`x.cause.code`) reads `x.originalPayload.cause`.
+
+* **Was:** A failure that came over the bus began with the call that failed, `[vrpc <agent>-<Class>-<function>]: <reason>`: in an executor's status `message` and in an error handler's `message` and `cause`.
+  **Now:** They hold the reason alone; the backend's log names the call (`get_container_log`). A modifier that cut off or matched the `[vrpc ...]: ` part reads the reason as it is.
 
 * **Was:** The tablet screens were 768x1024 and 1024x768.
   **Now:** They are 800x1280 and 1280x800; an import centres a v92 tablet layout on them.
@@ -131,6 +137,23 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 
 * **Was:** The workspace's database was Postgres 11: `EXTRACT(field FROM ...)` answered a floating-point number.
   **Now:** It is Postgres 18: `EXTRACT` answers an exact numeric, which `executeSql` answers as text and `read` as a number up to 15 digits. `date_part('field', ...)` answers the number.
+
+* **Was:** Text that is no number (`'1,5'` with a decimal comma, `'abc'`) written into a `number` field was stored as NaN: it read back null and made `sum` and `avg` over the column NaN.
+  **Now:** A row function refuses it: `'1,5' is not a valid number for price in table orders`. A modifier turns such text into a number (decimal point) before the write; a computed NaN is stored as null.
+  *The records cannot show this one: check it yourself.*
+
+* **Was:** Date text with day and month in numbers, not year first, written into a `date` or `dateonly` field was read month first: `01.10.2026` was stored as 10 January; `13.10.2026` was refused as `'Invalid date'`.
+  **Now:** A row function refuses such text and text that is no date: `'01.10.2026' is not a valid date for at in table orders: write ISO 8601, year first (2026-10-01T08:30:00+02:00)`. A modifier turns day-first text into ISO 8601 with the plant's offset before the write.
+  *The records cannot show this one: check it yourself.*
+
+* **Was:** A filter list mixing `and` and `or` on one level applied the last word to every link: `[a, 'and', b, 'or', c]` was `a OR b OR c`.
+  **Now:** It is refused: `Mixing 'and' and 'or' inside one group of a filter is not allowed: bracket the conditions, ...`. Bracket what each word joins: `[[a, 'and', b], 'or', c]`.
+
+* **Was:** In a filter over several tables a comparison of two columns joined the tables wherever it stood: in an `or` group it was ANDed onto the rest - `[['orders.customerId', '=', 'customers.id'], 'or', ['orders.total', '>', 100]]` read the joined rows with a total above 100. Under `!` the column was compared with the other column's name as text.
+  **Now:** A comparison of two columns joins only at the top of the filter or in an `and` group; in an `or` group or under `!` it filters, comparing the two columns. An `or` group joins a table when each of its conditions compares a column of it with one of a table named before it; a table nothing else links is refused: `Could not find a join condition to link table "customers": ...`. Put the join at the top: `[join, 'and', [a, 'or', b]]`.
+
+* **Was:** In a filter over several tables a key of a JSON column compared with a column (`['profiles.settings.ownerId', '=', 'users.id']`) was compared with the column's name as text: it answered no rows, or the read was refused with `Could not find a join condition` when it was the only link. A value naming a column was text also against a bare column and with `contains`, `startswith`, `endswith`.
+  **Now:** A value that names a column of the read's tables is that column, whatever the other side is. A JSON key compared with it is read as a number against a number column, against a text column the column is read as text, and it joins as two columns do; against any other column it is refused: `Cannot compare the JSON key ... with ..., a DATE column: ...`. A comparison whose value names a column takes `=`, `<>`, `>`, `>=`, `<`, `<=`: `Unsupported join operation: contains`.
 
 * **Was:** `onChange` heard the writes of the platform's row functions.
   **Now:** On PostgreSQL it calls once per row, for every write: a bulk insert and SQL included.
@@ -226,6 +249,16 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 
 * **Was:** The MIP connector of v92.
   **Now:** It changed throughout: rebuild each call from `describe_class Mip`.
+
+* **Was:** Mip `read` called whatever method `<Service>.<method>` named: `read('MDUnits.delete', ...)` deleted.
+  **Now:** `read`, `getReadParameters` and `getReadableFields` take a service's `list...` methods only and refuse any other: `create`, `update`, `delete` and `execute` call those, `rawServiceCall` answers as MIP sends it.
+
+* **Was:** Mip `getOrders` and `getPersons` left out a `fields` entry whose beginning none of their reads takes (`oderArticle`, `firstname`).
+  **Now:** They refuse it, naming the beginnings they take: `getOrders` `order`, `ordertype`, `operation`, `component`, `productionresource`; `getPersons` `person`.
+
+* **Was:** Mip `read` sent a filter on a field the service neither filters by nor returns to MIP, which ignored it and answered every row.
+  **Now:** `read` refuses it, naming the field and the service: `getReadParameters` and `getReadableFields` name what it takes. A filter on a field MIP returns but does not filter by is applied by the connector to the rows.
+  *The records cannot show this one: check it yourself.*
 
 * **Was:** The SensorThings connector.
   **Now:** It is gone.

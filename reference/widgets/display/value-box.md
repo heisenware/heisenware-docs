@@ -80,7 +80,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Horizontal alignment**: Horizontal position of the value inside the box. Choices: Left, Center, Right.
 * **Vertical alignment**: Vertical position of the value inside the box. Choices: Top, Middle, Bottom.
 * **Text color**: Color of the value text; empty or auto keeps the theme's, a bound textColor overrides it.
-* **Format**: Formats numbers and dates for display, with a number or a date format; empty shows the value as it is. Choices: Fixed point, Decimal, Currency, Percent, Large number, Thousands, Millions, Billions, Trillions, Exponential, Short date, Long date, Short time, Long time, Short date & time, Long date & time, Month & day, Month & year, Quarter & year, Day, Day of week, Month, Year, Quarter, Hour, Minute, Second, Millisecond.
+* **Format**: Formats numbers and dates for display, with a number or a date format; empty shows the value as it is. Choices: Fixed point, Decimal, Currency, Percent, Large number, Thousands, Millions, Billions, Trillions, Exponential, Short date, Long date, Short time, Long time, Short date & time, Long date & time, Month & day, Month & year, Quarter & year, Day, Day of week, Month, Year, Quarter, Hour, Minute, Second, Millisecond, None.
 * **Prefix**: Text put in front of the shown value; objects and images ignore it.
 * **Suffix**: Text put after the shown value; objects and images ignore it.
 * **Placeholder**: Text shown in gray italics while no value has arrived or after clear; empty by default. An empty string from the backend shows an empty box.

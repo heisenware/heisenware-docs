@@ -20,7 +20,7 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 
 {% tabs %}
 {% tab title="Receives" %}
-**`data`** (from an output, `Array<object>`): The slices to plot. The argument and value fields are selected in the Data settings (auto-detected on first bind). A row may carry the color of its slice in the field props.colorField names; a row without one takes its palette color.
+**`data`** (from an output, `Array<object>`): The slices to plot. The argument and value fields are selected in the Data settings (auto-detected on first bind). A row may carry the color of its slice in the field **Color field** names; a row without one takes its palette color.
 
 <details>
 
@@ -102,7 +102,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Title**: Title shown above the legend items; empty shows none.
 * **Vertical alignment**: Vertical placement of the legend block in the widget. Choices: Top, Bottom. *Set per screen.*
 * **Horizontal alignment**: Horizontal placement of the legend block in the widget. Choices: Right, Center, Left. *Set per screen.*
-* **Orientation**: Stacks legend items in a column or lays them in a row; empty picks a row when centered, else a column. Choices: Vertical, Horizontal. *Set per screen.*
+* **Orientation**: Stacks legend items in a column or lays them in a row. Choices: Vertical, Horizontal. *Set per screen.*
 * **Marker size**: Size of the color marker in every legend item in px. Range 10 to 40.
 
 </details>

@@ -178,9 +178,15 @@ certs/heisenware-fullchain.pem
 certs/heisenware-privkey.pem
 ```
 
-The first install generates a self-signed pair there, valid ten years, for this machine alone. It names `localhost`, `127.0.0.1`, `::1`, `heisenware.local`, the machine's host names (with its domain and without) and the IPv4 addresses it has at the install; Docker's own bridges and link-local addresses are left out. A browser still warns, since no authority signed it, but a client that checks names accepts it once it trusts the file, as Claude Code does with `NODE_EXTRA_CA_CERTS` (see [AI clients](../app-manager/ai-clients.md#claude-code-on-premise)).
+The first install generates a self-signed pair there for this machine alone, valid for 825 days. It names `localhost`, `127.0.0.1`, `::1`, `heisenware.local`, the machine's host names (with its domain and without) and the IPv4 addresses it has at the install; Docker's own bridges and link-local addresses are left out. It is made for a server and valid no longer than a Mac trusts a server's certificate. A browser still warns, since no authority signed it, but a client that checks names accepts it once it trusts the file (see [Trust the certificate](#trust-the-certificate)).
 
-A later update keeps the pair it finds, with one exception: a pair an earlier installer made for `heisenware.local` alone is made anew with the names above, and the installer says so in one line. If the new pair cannot be made, the old one stays. A certificate of your own is never touched.
+A later update keeps the pair it finds, but makes a pair an earlier installer made anew, with the names above, when
+
+* it names `heisenware.local` alone,
+* it was made valid for ten years, longer than a Mac trusts, or
+* it has 90 days left or fewer, or has ended.
+
+The installer says so in one line. If the new pair cannot be made, the old one stays. A certificate of your own is never touched. A new pair is a new certificate: a computer that trusted the old one needs the new one. [Native agents](../app-manager/agents/native-agent.md) take it by themselves.
 
 To install your own certificate, let the installer take it: it checks that both files parse, that the key carries no passphrase and that the two belong together before anything is copied, and restarts the ingress.
 
@@ -189,6 +195,17 @@ To install your own certificate, let the installer take it: it checks that both 
 ```
 
 A wrong pair stops the ingress and with it every port, which is why nothing is copied unproven. If you put the files in place by hand instead, keep the two names above and restart the ingress: `docker compose restart ingress`.
+
+#### Trust the certificate
+
+A client trusts the installation's own certificate once it is told to, by the file. On the installation's machine it is `certs/heisenware-fullchain.pem` in the installation's folder. On any other computer, take a copy from the App Manager: **AI clients**, under the MCP address, **Download the certificate** saves it as `heisenware.crt`. The file holds the certificate only, never its key.
+
+* **Node programs**, Claude Code among them: start them with `NODE_EXTRA_CA_CERTS=<the file>`, see [Claude Code on-premise](../app-manager/ai-clients.md#claude-code-on-premise).
+* **macOS**: open the file; Keychain Access adds it to the login keychain. Open it there, unfold **Trust** and set **When using this certificate** to **Always Trust**. Safari, Chrome and every app that asks macOS then trust it.
+* **Windows**: open the file, **Install Certificate**, **Current User**, then **Place all certificates in the following store** with **Trusted Root Certification Authorities**. Edge, Chrome and every app that asks Windows then trust it.
+* **Linux** (Debian, Ubuntu): copy it to `/usr/local/share/ca-certificates/` and run `sudo update-ca-certificates`. Programs that read the system's list, such as `curl`, then trust it; a browser keeps a list of its own and imports the file in its certificate settings.
+
+After an update that made the certificate anew, download it again and trust the new one the same way.
 
 ## Start and stop
 

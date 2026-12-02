@@ -20,7 +20,7 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 
 {% tabs %}
 {% tab title="Receives" %}
-**`cards`** (from an output, `Array<object>`): The cards to display, grouped into columns by their stage field (`props.stageKey`). At design time the first cards configure the board: stage, title and subtitle keys and the stages (rescan from the canvas menu to redo it).
+**`cards`** (from an output, `Array<object>`): The cards to display, grouped into columns by their stage field (**Stage key**). At design time the first cards configure the board: stage, title and subtitle keys and the stages (rescan from the canvas menu to redo it).
 
 <details>
 

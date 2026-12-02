@@ -127,9 +127,9 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Visible**: Draws the argument axis line.
 * **End on tick**: Ends the axis on a major tick instead of at the data edge.
 * **Inverted**: Reverses the axis direction.
-* **Tick interval unit**: Unit of the spacing between major ticks on a date-time axis; empty lets the chart choose. Choices: Millisecond, Second, Minute, Hour, Day, Week, Month, Quarter, Year.
+* **Tick interval unit**: Unit of the spacing between major ticks on a date-time axis; empty lets the chart choose. Choices: Millisecond, Second, Minute, Hour, Day, Week, Month, Quarter, Year, Automatic.
 * **Tick interval**: Number of units between major ticks; takes effect only with a tick interval unit.
-* **Aggregation unit**: Unit of the time bucket that series aggregation combines points into; empty sizes buckets by pixel width. Choices: Millisecond, Second, Minute, Hour, Day, Week, Month, Quarter, Year.
+* **Aggregation unit**: Unit of the time bucket that series aggregation combines points into; empty sizes buckets by pixel width. Choices: Millisecond, Second, Minute, Hour, Day, Week, Month, Quarter, Year, Automatic.
 * **Aggregation interval**: Number of units per aggregation bucket; takes effect only with an aggregation unit.
 * **Label**: Labels along the argument axis: layout, format and font.
   * **Visible**: Shows the argument labels along the axis. *Set per screen.*
@@ -220,9 +220,9 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Subtitle**: Smaller text under the legend title; empty shows none.
 * **Vertical alignment**: Vertical placement of the legend block in the widget. Choices: Top, Bottom. *Set per screen.*
 * **Horizontal alignment**: Horizontal placement of the legend block in the widget. Choices: Right, Center, Left. *Set per screen.*
-* **Item text position**: Side of the color marker the item text sits on; empty picks right for a column, bottom for a row. Choices: Top, Bottom, Left, Right.
+* **Item text position**: Side of the color marker the item text sits on. Choices: Top, Bottom, Left, Right.
 * **Position**: Draws the legend beside the plot area or overlaid inside it. Choices: Outside, Inside. *Set per screen.*
-* **Orientation**: Stacks legend items in a column or lays them in a row; empty picks a row when centered, else a column. Choices: Vertical, Horizontal. *Set per screen.*
+* **Orientation**: Stacks legend items in a column or lays them in a row. Choices: Vertical, Horizontal. *Set per screen.*
 
 </details>
 

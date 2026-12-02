@@ -10,9 +10,9 @@ Add-ons add whole new classes. Extensions are something else: the modifiers, fil
 
 ## Installing one
 
-The Functions explorer has a puzzle-piece button, **Install Extension**. It opens a small form:
+The Functions explorer has a puzzle-piece button, **Install add-on**. It opens a small form:
 
-* **Heisenware Extension**: the add-on to install. **Industrial Blockchain** and **RAG AI** are Heisenware's; **Custom Extension** asks for the **Full image name** of your own.
+* **Add-on**: the add-on to install. **Industrial Blockchain** is Heisenware's; **Custom add-on** asks for the **Full image name** of your own.
 * **Environment Variables**: one line per setting the image expects, written `NAME: value`, for credentials and endpoints.
 
 **Install** pulls the image and starts it. Installing the same image again replaces the running container, which is how you bring a new version in. **Remove** stops it and takes its classes out of the explorer.
@@ -29,7 +29,7 @@ On the Heisenware cloud only Heisenware's own images may be installed, because i
 
 ## Official add-ons
 
-<table><thead><tr><th width="220">Add-on</th><th>Description</th></tr></thead><tbody><tr><td><a href="industrial-blockchain.md">Industrial Blockchain</a></td><td>Writes data to a tamper-evident ledger, for audit trails and proof of origin. Installed, it also gives the <a href="../../../app-builder/flowboard/recorder.md">recorder</a> its <strong>Blockchain</strong> retention policy.</td></tr><tr><td>RAG AI</td><td>Retrieval-augmented AI over your own documents. Not documented here yet.</td></tr></tbody></table>
+<table><thead><tr><th width="220">Add-on</th><th>Description</th></tr></thead><tbody><tr><td><a href="industrial-blockchain.md">Industrial Blockchain</a></td><td>Writes data to a tamper-evident ledger, for audit trails and proof of origin. Installed, it also gives the <a href="../../../app-builder/flowboard/recorder.md">recorder</a> its <strong>Blockchain</strong> retention policy.</td></tr></tbody></table>
 
 ## Custom add-ons
 

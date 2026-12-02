@@ -234,9 +234,9 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Subtitle**: Line under the legend title; shown only with a title.
 * **Vertical alignment**: Puts the legend at the top or bottom of the chart. Choices: Top, Bottom. *Set per screen.*
 * **Horizontal alignment**: Puts the legend at the left, center or right of the chart. Choices: Right, Center, Left. *Set per screen.*
-* **Item text position**: Side of the color marker its text is on; empty picks it from the orientation. Choices: Top, Bottom, Left, Right.
+* **Item text position**: Side of the color marker its text is on. Choices: Top, Bottom, Left, Right.
 * **Position**: outside keeps the legend beside the plot, inside draws it over the plot area. Choices: Outside, Inside. *Set per screen.*
-* **Orientation**: Lays the entries out in a column or a row; empty picks it from the alignment. Choices: Vertical, Horizontal. *Set per screen.*
+* **Orientation**: Lays the entries out in a column or a row. Choices: Vertical, Horizontal. *Set per screen.*
 
 </details>
 

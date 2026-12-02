@@ -24,6 +24,8 @@ For example `https://acme.heisenware.cloud/acme.default/mcp`. Every AI client ta
 
 Opened in a browser, the address answers `405 Method not allowed`. That is expected: the server is stateless, takes every call as a POST request and has nothing to push, so it offers nothing to a browser's GET.
 
+On an on-premise installation the card also says that the installation runs on a self-signed TLS certificate, which AI clients refuse until they trust it, and offers it: **Download the certificate** saves it as `heisenware.crt`. How a computer trusts it: [Trust the certificate](../self-hosting/install.md#trust-the-certificate).
+
 ## Connect your AI client
 
 The card below lists the vendors by their logo: Anthropic, OpenAI, Microsoft, Google, Mistral Le Chat, and Other for any client. A vendor with several products shows each as a tab with the product's own mark. Pick the vendor, then your product, and the card gives the numbered steps in that product's own words, with the address, or the line to paste, right in the step that takes it. In short:
@@ -67,7 +69,7 @@ An on-premise installation serves the self-signed TLS certificate its installer 
 NODE_EXTRA_CA_CERTS=/opt/heisenware/certs/heisenware-fullchain.pem claude
 ```
 
-To keep it, add `export NODE_EXTRA_CA_CERTS=/opt/heisenware/certs/heisenware-fullchain.pem` to your shell profile. The file is `certs/heisenware-fullchain.pem` in the installation's folder: `/opt/heisenware` on Linux and WSL, `/Users/Shared/heisenware` on a Mac, where the path changes accordingly. On another computer, use a copy of it. With a certificate of your own from a publicly trusted authority ([Certificates](../self-hosting/install.md#certificates)), Claude Code needs none of this.
+To keep it, add `export NODE_EXTRA_CA_CERTS=/opt/heisenware/certs/heisenware-fullchain.pem` to your shell profile. The file is `certs/heisenware-fullchain.pem` in the installation's folder: `/opt/heisenware` on Linux and WSL, `/Users/Shared/heisenware` on a Mac, where the path changes accordingly. On another computer, use a copy: **Download the certificate** under the MCP address saves it as `heisenware.crt`, and its path takes the place of the one above. With a certificate of your own from a publicly trusted authority ([Certificates](../self-hosting/install.md#certificates)), Claude Code needs none of this.
 
 ## Sign in and allow
 

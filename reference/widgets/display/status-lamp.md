@@ -32,7 +32,7 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 
 </details>
 
-**`color`** (from an output, `string | Array<string>`): The direct color that should be applied to the lamp.
+**`color`** (from an output, `string | integer | Array<string | integer>`): A color the lamp shows instead of a mapped one, or an array of those, one lamp each; a number is read as 0xRRGGBB.
 
 <details>
 

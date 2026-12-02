@@ -251,7 +251,7 @@ An App user who asks in the App, or from their own AI client, is served 22 of th
 | --- | --- |
 | `get_platform_law` | A form of its own. |
 | `list_agents` | The same tool. |
-| `get_agent` | The same tool. |
+| `get_agent` | A form of its own. |
 | `get_agent_log` | The same tool. |
 | `list_containers` | The same tool. |
 | `get_container_log` | The same tool. |

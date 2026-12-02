@@ -104,9 +104,9 @@ The Database editor is the workspace's, not an App's: it opens from the Builder'
 
 **Function kinds**: *static function* (needs no instance), *constructor* (creates an instance), *destructor* (deletes one), *instance function* (acts on one instance), *subflow*.
 
-**Tools**: the everyday functions the Flowboard toolbar offers directly: echo, memory, trigger, combine.
+**Tools**: the class of everyday functions on Utility Functions; the Flowboard toolbar offers one of them directly, echo ("New Echo Executor").
 
-**Agent**: a program that offers classes to the platform. The *internal agents* come with Heisenware (Connectors, Utility Functions, Data Analysis). *Native agents*, *Docker agents* and *LXC agents* you install inside your own network, where they reach machines the platform can't.
+**Agent**: a program that offers classes to the platform. The *internal agents* come with Heisenware (Connectors, Utility Functions, Templates, Media Server). *Native agents*, *Docker agents* and *LXC agents* you install inside your own network, where they reach machines the platform can't.
 
 **Executor**: calls one function on the Flowboard and manages everything around the call: where it runs (address), what goes in (inputs), when it runs (trigger), and what comes out (outputs).
 *Also called:* executor node.
@@ -255,7 +255,7 @@ Widget events run in the user's scope, while App start and polling run in the sh
 
 **Connector**: a class that talks to an external system or protocol (OPC UA, S7, MQTT, databases, …).
 
-**Add-on**: an optional module that runs as its own container and brings new classes (RAG AI, your own code).
+**Add-on**: an optional module that runs as its own container and brings new classes (Industrial Blockchain, your own code).
 
 **Integration**: a login for something outside that connects to a workspace: an MQTT client, a VRPC client, a local MCP server or a Microsoft 365 Copilot agent.
 

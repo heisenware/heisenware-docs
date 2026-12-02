@@ -129,7 +129,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Title**: Title shown above the legend items; empty shows none.
 * **Vertical alignment**: Vertical placement of the legend block in the widget. Choices: Top, Bottom. *Set per screen.*
 * **Horizontal alignment**: Horizontal placement of the legend block in the widget. Choices: Right, Center, Left. *Set per screen.*
-* **Orientation**: Stacks legend items in a column or lays them in a row; empty picks a row when centered, else a column. Choices: Vertical, Horizontal. *Set per screen.*
+* **Orientation**: Stacks legend items in a column or lays them in a row. Choices: Vertical, Horizontal. *Set per screen.*
 * **Marker size**: Size of the color marker in every legend item in px. Range 10 to 40.
 
 </details>
