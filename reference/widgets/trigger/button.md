@@ -20,7 +20,7 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 
 {% tabs %}
 {% tab title="Receives" %}
-**`disable`** (from an output, `boolean`): When truthy, the button gets disabled. Falsy values are ignored.
+**`disable`** (from an output, `boolean`): Truthy disables the button. Falsy disables it only while `disabled` (the bound value, else the setting) is truthy; otherwise nothing changes.
 
 <details>
 
@@ -32,7 +32,7 @@ true
 
 </details>
 
-**`enable`** (from an output, `boolean`): When truthy, the button gets enabled. Falsy values are ignored.
+**`enable`** (from an output, `boolean`): Truthy enables the button. Falsy enables it only while `disabled` (the bound value, else the setting) is falsy; otherwise nothing changes.
 
 <details>
 
@@ -182,7 +182,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Type**: Color scheme: default accent, normal neutral, success green, danger red; transparent makes it an invisible click area. Choices: Default, Normal, Success, Danger, Transparent.
 * **Styling mode**: Contained fills the button with its color, outlined draws only a border, text shows the label alone; transparent ignores it. Choices: Text, Contained, Outlined.
 * **Color**: Custom button color; auto keeps the color the type gives.
-* **Hover text**: Tooltip shown while the pointer rests on the button; empty shows none.
+* **Hover text**: Tooltip shown while the pointer rests on the button; empty shows none. A button with an icon and no text has no other name: without a hover text a screen reader finds none.
 * **Initially disabled**: Starts the button greyed out and unclickable until a bound enable, toggle or disabled value changes it.
 * **Requires confirmation**: Asks for confirmation in a dialog before the click fires; cancelling does nothing.
 * **Confirmation title**: Heading of the confirmation dialog; empty shows none. Only when Requires confirmation is on.

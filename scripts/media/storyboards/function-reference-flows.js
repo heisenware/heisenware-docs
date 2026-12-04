@@ -12,9 +12,9 @@
 // instance pill can rename it).
 module.exports = {
   name: 'function-reference-flows',
-  description: 'Flowboard cards for email, file I/O, storage and event simulation (PNGs)',
+  description: 'Flowboard cards for file I/O, storage and event simulation (PNGs)',
   login: true,
-  // wide: the widest picture (the email flow) is close to 2000 px of board
+  // wide, so the cards of one picture fit on the board side by side
   viewport: { width: 2300, height: 1200 },
 
   async run ({ page, m, env }) {
@@ -99,12 +99,8 @@ module.exports = {
     await shot('events-stop-auto-trigger', ['3i2DSQzp9VE'])
     await shot('events-trigger-callback', ['vjze2mWXdXc'])
 
-    // --- email -----------------------------------------------------------
-    await shot('email-send-flow', ['hkja63RvZc8', 'BSTPDbgGkQg', 'nrmGsphwrRM', 'EkjBCvfI8uw'])
-
     // --- file I/O --------------------------------------------------------
     await shot('file-write-buffers-to-directory', ['gacXi1kXjOs'])
-    await shot('file-read-xlsx-from-upload', ['gRULS2gk3PY', 'GJzin9N0Nu4', '99ojaBTzCjo'])
 
     // --- relational database ---------------------------------------------
     await shot('database-upsert-row-for-user', ['z4Qwb3YuULY'])

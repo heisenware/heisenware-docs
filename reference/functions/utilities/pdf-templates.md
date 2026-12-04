@@ -16,7 +16,9 @@ Fills the template's placeholders with your values and renders the document.
 
 #### Output
 
-Returns the finished PDF as a base64-encoded string. The executor shows it as a page preview on its output, so you see the filled document while you build. When rendering fails, the function answers nothing and writes the reason to the log.
+Returns the finished PDF as a base64-encoded string. The executor shows it as a page preview on its output, so you see the filled document while you build.
+
+When the document cannot be drawn, `fillTemplate` fails: its [error handler](../../../app-builder/flowboard/error-handler.md) runs, its output does not fire, and the message says why. A value with a letter its placeholder's font does not have is drawn whole in Roboto. A value with characters Roboto lacks too, an emoji for instance, fails, and the message names the variable and the characters.
 
 From there the document goes on as a value: as the attachment of an [email](../connectors/email.md), into a [media view](../../widgets/display/media-view.md), or into the workspace's file store so that a table row keeps it and a user can download it. See [Files, data and dates](../../../concepts/files-data-and-dates.md).
 

@@ -148,7 +148,7 @@ true
 {% endtab %}
 
 {% tab title="Emits" %}
-**`formData`** (into an input, `object`): Writes the form data: at once for pickers, one second after the last keystroke for typed text, at once when a field is left or another field changes (carrying the typed text along). A hot input that should run once per entry belongs on `submitted`. Field paths nest by dots (`customer.name` -> `{ customer: { name } }`), a group's dataField prefixes its fields' paths. Keys without a field pass through an edit unchanged. Dates: a date `2026-10-01`, a time `08:30:00`, date and time `2026-10-01T06:30:00Z` (UTC). A linked formData fills the form; the form's own echo is ignored. A written formData is checked like typing: a required field it leaves empty shows its message at once - for a new entry write `clear`.
+**`formData`** (into an input, `object`): Writes the form data: at once for pickers, one second after the last keystroke for typed text, at once when a field is left or another field changes (carrying the typed text along). A hot input that should run once per entry belongs on `submitted`. Field paths nest by dots (`customer.name` -> `{ customer: { name } }`), a group's dataField prefixes its fields' paths. Keys without a field pass through an edit unchanged. Dates: a date `2026-10-01`, a time `08:30:00`, date and time `2026-10-01T06:30:00Z` (UTC). A linked formData fills the form; the form's own echo is ignored. Data written into the form (formData, `autoFill`, runtime fields) never shows a validation message, an empty required field included: messages come from the submit button, `validate` and the user's edits; `clear` takes them all away.
 
 **`validationResult`** (into an input, `object`): Writes the outcome after the `validate` command or a click on the submit button.
 
@@ -209,10 +209,10 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Maximum**: Highest value the editor accepts; empty sets no limit. Only when Editor type is Number box.
     * **Step**: Amount the arrow keys, the mouse wheel and the spin buttons add or take away; empty steps by 1. Only when Editor type is Number box.
     * **Show spin buttons**: Adds up and down buttons that step the value. Only when Editor type is Number box.
-    * **Prefix**: Text placed before the number, such as a currency sign; empty adds none. Only when Editor type is Number box.
-    * **Suffix**: Text placed after the number, such as a unit; empty adds none. Only when Editor type is Number box.
+    * **Prefix**: Text placed before the number, shown as written, such as a currency sign; empty adds none. Only when Editor type is Number box.
+    * **Suffix**: Text placed after the number, shown as written, such as a unit or % (the value is not multiplied); empty adds none. Only when Editor type is Number box.
     * **Show separator**: Groups thousands with a separator (1,234,567). Only when Editor type is Number box.
-    * **Precision**: Decimal places allowed in the number; empty shows whole numbers when a prefix, suffix or separator is set, else the number as typed. Only when Editor type is Number box.
+    * **Precision**: Decimal places shown, exactly: 2 shows 4.50 and 4.00, 0 whole numbers. Empty shows whole numbers when a prefix, suffix or separator is set, else the number as typed. Only when Editor type is Number box.
     * **Text**: Text shown beside the box; empty shows none. Only when Editor type is Check box.
     * **Three states**: Adds a third, undetermined state (null) between unchecked and checked; off, a null value shows unchecked and is written as false. Only when Editor type is Check box.
     * **Show reveal button**: Adds a button that shows or hides the typed password. Only when Editor type is Password.

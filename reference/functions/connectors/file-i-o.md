@@ -746,7 +746,11 @@ Output:
 
 Example 3: Combining Excel reading with a file upload
 
-<figure><img src="../../../.gitbook/assets/file-read-xlsx-from-upload.png" alt="A memory executor holding the workbook an upload widget delivers, a modifier taking its base64, and a readXlsx executor reading it"><figcaption><p>An uploaded .xlsx file with <strong>buffer</strong> storage: a modifier takes its <code>base64</code> and feeds it to <code>readXlsx</code>.</p></figcaption></figure>
+An [upload](../../widgets/input/upload.md) widget with **buffer** storage delivers the workbook as an entry that carries its content in `base64`. Three steps read it:
+
+1. An [`echo`](../utilities/data-processing.md#echo) executor is fed by the widget's `files` and hands the entry on unchanged. Its input is hot, so it runs each time a workbook is added.
+2. A [modifier](../../../app-builder/flowboard/modifier.md) on the echo's output takes the content: `x.base64`.
+3. `readXlsx` has that modifier wired to its `fileInput`, the input hot as well, and `headerRows: 1` in `options`. Its output is the workbook's rows.
 
 With **file** storage the widget delivers a file reference instead. Wire that straight into `fileInput`: no modifier is needed, and a large workbook never travels through the flow as text.
 

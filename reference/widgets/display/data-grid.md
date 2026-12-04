@@ -158,7 +158,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Initial sort**: Sorts the rows by this column when the grid opens; members can still re-sort. Choices: None, Ascending, Descending.
   * **Footer summary**: Shows a total for this column in the footer, formatted like the column: sum, average, minimum, maximum or the count of values. Choices: None, Sum, Average, Minimum, Maximum, Count.
   * **Editor widget**: Editor used for the value; also sets the column format (number, date) or preview (media). Choices: Text, Text area, Number, Slider, Date/Time, Date range, Calendar, Dropdown, Tags, Checkbox, Switch, Color, Media.
-  * **Is clickable**: Shows the cell text as a link; a click emits onLinkClick with the row and __origin__ set to this data field. Only when Editor widget is Text.
+  * **Is clickable**: Where onLinkClick is linked, shows the cell text as a link, in the grid and in the detail table: pressing it emits onLinkClick with the row and __origin__ set to this data field. Not linked, the cells stay plain text. Only when Editor widget is Text.
   * **Minimum**: Lowest value the editor accepts; empty sets no limit. Only when Editor widget is Number.
   * **Maximum**: Highest value the editor accepts; empty sets no limit. Only when Editor widget is Number.
   * **Default value**: Value a new row starts with in this column. Only when Editor widget is Number.
@@ -183,7 +183,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 * **Appearance**: Layout and styling of the grid.
   * **Paging mode**: virtual loads rows as the member scrolls; standard splits them into pages with a pager below. Choices: Infinite scrolling, Paged view. *Set per screen.*
-  * **Detail mode**: How detail columns show under an expanded row: horizontal as a nested table, vertical as a card with labels above values. Choices: Table, Card.
+  * **Detail mode**: How detail columns show under an expanded row: horizontal as a nested table, vertical as a card with labels above values. Where updating is allowed members edit them in either, each change saved at once, whatever the editing mode. Choices: Table, Card.
   * **Detail card columns**: Columns for the fields of the detail card: 1 stacks them, auto fits as many as the width allows. Choices: Auto, 1, 2, 3, 4, 5, 6. *Set per screen.*
   * **Custom content size**: Font size of cell values, filter inputs and editors in px; empty keeps the theme's. Range 6 to 50. *Set per screen.*
   * **Custom label size**: Font size of column headers and popup titles in px; empty keeps the theme's. Range 6 to 50. *Set per screen.*

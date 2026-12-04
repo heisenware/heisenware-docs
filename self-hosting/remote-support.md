@@ -44,11 +44,11 @@ HW_SUPPORT_PASSWORD=...                           # from the ticket
 HW_SUPPORT_DOMAIN=acme.default                    # the workspace, <account>.<workspace>
 HW_SUPPORT_INTEGRATION=remote-support             # the VRPC integration of that workspace
 HW_SUPPORT_INTEGRATION_PASSWORD=...
-HW_SUPPORT_PUBLIC_HOST=https://heisenware.example.local   # your installation's address
+HW_SUPPORT_VISUAL_TOOLS=true                      # optional: Heisenware may open your Apps in a browser
 HW_SUPPORT_EXPIRES_AT=2026-10-01T18:00:00Z        # optional: the agent stops by itself (UTC)
 ```
 
-`HW_SUPPORT_PUBLIC_HOST` is the address a browser reaches your installation at. It switches on the visual tools: without it Heisenware gets no screenshots.
+`HW_SUPPORT_VISUAL_TOOLS=true` lets Heisenware open your Apps in a browser inside your installation: screenshots, layout checks, using an App as a person would. Without it these tools stay off and say so. An installation that set `HW_SUPPORT_PUBLIC_HOST` earlier keeps them on as long as `HW_SUPPORT_VISUAL_TOOLS` is empty; the address itself is no longer needed.
 {% endstep %}
 
 {% step %}

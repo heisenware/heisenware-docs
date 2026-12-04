@@ -254,7 +254,11 @@ Returns `true` upon removal.
 
 In the example below, a [form](../../widgets/input/form.md) fills the subject and content, an [upload](../../widgets/input/upload.md) widget set to hold several files provides the attachments, and the recipient address is predefined. A button triggers the `send` function.
 
-<figure><img src="../../../.gitbook/assets/email-send-flow.png" alt="A memory executor holding the form data, two modifiers taking its subject and its content, and the send executor with the recipient, both modifiers, the upload widget's files and a button as its trigger"><figcaption></figcaption></figure>
+On the Flowboard this takes three parts:
+
+* An [`echo`](../utilities/data-processing.md#echo) executor is fed by the form's `formData` and hands it on unchanged. Its input is hot, so it runs each time the form writes.
+* Two [modifiers](../../../app-builder/flowboard/modifier.md) on the echo's output take the subject line (`x.subject`) and the message body (`x.content`). The first is wired to the `subject` input of `send`, the second to `content`.
+* The `send` executor of `internal-email` has `to: maintenance@example.com` in its `address` input, the upload widget's `files` linked to `attachments`, and the button's click as its trigger.
 
 This is how the email looks:
 

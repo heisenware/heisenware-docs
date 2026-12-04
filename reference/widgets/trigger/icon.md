@@ -41,6 +41,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Icon**: The Font Awesome icon: 'fa-solid fa-square-check' (as a button's icon), 'solid/square-check' or 'square-check'; the icon style picks the weight, a brand icon is 'fa-brands fa-github'.
 * **Icon style**: Font Awesome weight of the icon's strokes, from solid to thin, or the two-tone duotone; brand icons ignore it. Choices: Solid, Regular, Light, Thin, Duotone.
 * **Icon color**: Color of the icon; auto keeps the theme's accent color, empty paints it black.
+* **Hover text**: Tooltip shown while the pointer rests on the icon, and what a screen reader calls the icon while its click is linked; empty shows none and calls it "Run action" in the app's language.
 * **Enable background**: Draws a colored surface behind the icon and shrinks the icon to the icon size fraction; off, the icon fills its box.
 * **Surface style**: Elevation raises the surface with a shadow (see elevation); outlined draws a border instead (see border). Choices: Elevation, Outlined. Only when Enable background is on.
 * **Background color**: Color of the surface, lightened by the background lightening; auto or empty takes the icon color. Only when Enable background is on.
