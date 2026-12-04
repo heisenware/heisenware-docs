@@ -52,7 +52,7 @@ A section can become a reusable executor of its own: **Activate Subflow** on its
 
 Place documentation cards anywhere on the board with the annotation tool, for example to sketch the architecture of an App, explain a path that spans several executors, or leave instructions for other members.
 
-A card holds rich text: headings, lists, tables, quotes, code blocks, links, and pictures from the media library. Double-click a card to edit it; a code block in the `mermaid` language is drawn as a diagram. **Card colour** in the editor's header tints it, for example in the color of the section it explains. Cards keep the width you give them and grow with their content. Zoomed out, the text lifts a little to stay legible but never leaves its card.
+A card holds rich text: headings, lists, tables, quotes, code blocks, links, and pictures from the media library. Double-click a card to edit it; a code block in the `mermaid` language is drawn as a diagram. A fold hides details under a title line that opens with a click: select the blocks and press the fold button. A code block in the `svg` language is drawn as a picture. **Card colour** in the editor's header tints it, for example in the color of the section it explains. Cards keep the width you give them and grow with their content. Zoomed out, the text lifts a little to stay legible but never leaves its card.
 
 Annotations say what no single node can say. Why one executor is there belongs in its comment.
 

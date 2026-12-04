@@ -9,6 +9,8 @@ description: >-
 
 A text box holds the fixed text of a page: titles, labels, instructions, small tables. You write it in Markdown, so headings, bold words, lists, tables, quotes and links take a few keystrokes, and the App's theme styles them. A text box shows no live values; for those use a value box or another display widget.
 
+A fold shows its title line and opens on a click; opened, its text grows past the box over what lies below.
+
 **Good for:** page titles and labels, work instructions, notes and help texts next to inputs.
 
 <!-- generated -->
