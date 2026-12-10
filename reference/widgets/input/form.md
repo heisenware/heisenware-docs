@@ -9,6 +9,8 @@ description: >-
 
 A form collects structured input: text, numbers, dates, dropdowns, tags, switches, sliders and more, laid out in columns, sections or tabs. Every edit goes to your logic as one object, the form data. Typed text follows a moment after the last keystroke, a picked value at once. Your logic can prefill the form, fill its dropdowns, add fields on the fly or lock the whole form.
 
+**Kinds of field.** Besides the usual ones, a field can be a star rating, a *segmented choice* (a row of buttons, one or several to press), a *duration* typed as hours and minutes, a *tree select* that picks from a hierarchy, a *file* to upload, the device's *position*, *rich text* with formatting, or *code* that is checked as JSON. Where a user wears gloves, switch on **Show keypad** for a number field: it opens a large keypad instead of the device's keyboard.
+
 **Nested data.** A field's data field is a path: `customer.name` writes `{ "customer": { "name": … } }`. A section with its own data field puts its fields under that name. Values the form has no field for stay in the form data, so a record you load into the form keeps its id when it comes back.
 
 **Dates** leave the form as `2026-10-01` (a date), `08:30:00` (a time of day) or `2026-10-01T06:30:00Z` (date and time, in UTC). They mean the same everywhere and go into a database unchanged.
@@ -25,6 +27,8 @@ A form collects structured input: text, numbers, dates, dropdowns, tags, switche
 ## Properties
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
+
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
 
 {% tabs %}
 {% tab title="Receives" %}
@@ -43,7 +47,7 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 
 </details>
 
-**`options`** (from an output, `object`): Provides select, tag box and radio group options per field at runtime, replacing the configured options.
+**`options`** (from an output, `object`): Provides select, tag box, radio group, segmented choice and tree select options per field at runtime, replacing the configured options.
 
 <details>
 
@@ -148,7 +152,7 @@ true
 {% endtab %}
 
 {% tab title="Emits" %}
-**`formData`** (into an input, `object`): Writes the form data: at once for pickers, one second after the last keystroke for typed text, at once when a field is left or another field changes (carrying the typed text along). A hot input that should run once per entry belongs on `submitted`. Field paths nest by dots (`customer.name` -> `{ customer: { name } }`), a group's dataField prefixes its fields' paths. Keys without a field pass through an edit unchanged. Dates: a date `2026-10-01`, a time `08:30:00`, date and time `2026-10-01T06:30:00Z` (UTC). A linked formData fills the form; the form's own echo is ignored. Data written into the form (formData, `autoFill`, runtime fields) never shows a validation message, an empty required field included: messages come from the submit button, `validate` and the user's edits; `clear` takes them all away.
+**`formData`** (into an input, `object`): Writes the form data: at once for pickers, one second after the last keystroke for typed text, at once when a field is left or another field changes (carrying the typed text along); a number field with a keypad at once on its OK. A hot input that should run once per entry belongs on `submitted`. Field paths nest by dots (`customer.name` -> `{ customer: { name } }`), a group's dataField prefixes its fields' paths. Keys without a field pass through an edit unchanged. Dates: a date `2026-10-01`, a time `08:30:00`, date and time `2026-10-01T06:30:00Z` (UTC). A file field holds its file's entry `{ id, name, type, size }`, a reference into the file store, or a list of entries. A position field holds `{ lat, lng, accuracy }` (degrees; accuracy in metres), null while empty: only its user's press of its button takes one. A rich text field holds the platform's rich-text HTML, a code field its text; both null while empty. A linked formData fills the form; the form's own echo is ignored. Data written into the form (formData, `autoFill`, runtime fields) never shows a validation message, an empty required field included: messages come from the submit button, `validate` and the user's edits; `clear` takes them all away.
 
 **`validationResult`** (into an input, `object`): Writes the outcome after the `validate` command or a click on the submit button.
 
@@ -182,7 +186,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Disabled**: Greys the editor out; members cannot change it.
     * **Read only**: Shows the value without letting members change it.
     * **Browser autofill**: What the browser may fill this field with, whatever the form says: one kind of saved data (Email address, Phone number, New password), On for whatever fits, Off to ask it not to; empty follows the form. Acts on text, password, number and text area fields. Choices: Form's setting, Off, On, Full name, Name prefix (Dr.), Given name, Middle name, Family name, Name suffix (Jr.), Nickname, Job title, Organization, Email address, Phone number, Phone: country code, Phone: national number, Phone: area code, Phone: local number, Phone: local prefix, Phone: local suffix, Phone: extension, Messaging address, Web address, Photo (web address), Street address, several lines, Address line 1, Address line 2, Address line 3, Address level 4 (most local), Address level 3, City (address level 2), State or province (address level 1), Postal code, Country code, Country name, Preferred language, Birthday, Birthday: day, Birthday: month, Birthday: year, Gender, Username, Current password, New password, One-time code, Card holder, Card holder: given name, Card holder: middle name, Card holder: family name, Card number, Card expiry, Card expiry: month, Card expiry: year, Card security code, Card type, Transaction currency, Transaction amount.
-    * **Editor type**: Kind of input shown for the field; a spacer leaves its cell empty. Choices: Text box, Select box, Number box, Check box, Password, Tag box, Date/Time select, Date range select, Color select, Location select, Radio group, Text area, Slider, Range slider, Switch, Calendar, Native agent, Spacer.
+    * **Editor type**: Kind of input shown for the field; a spacer leaves its cell empty. Choices: Text box, Select box, Number box, Check box, Password, Tag box, Date/Time select, Date range select, Color select, Location select, Radio group, Text area, Slider, Range slider, Switch, Calendar, Rating (stars), Segmented choice (buttons), Duration (hours and minutes), Tree select (options in a hierarchy), Position (where the device is), Rich text (formatted text), Code (JSON, YAML, JavaScript), File (upload and preview), Native agent, Spacer.
     * **Validation rules**: Rules the value must keep, checked in order; the first broken one shows its message. Required is the field's own setting.
       * **Rule**: What the rule checks. Choices: Email address, Pattern, Text length, Number range, Number, Compare with field.
       * **Message**: Message shown while the rule is broken; empty shows the default.
@@ -209,8 +213,9 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Maximum**: Highest value the editor accepts; empty sets no limit. Only when Editor type is Number box.
     * **Step**: Amount the arrow keys, the mouse wheel and the spin buttons add or take away; empty steps by 1. Only when Editor type is Number box.
     * **Show spin buttons**: Adds up and down buttons that step the value. Only when Editor type is Number box.
-    * **Prefix**: Text placed before the number, shown as written, such as a currency sign; empty adds none. Only when Editor type is Number box.
-    * **Suffix**: Text placed after the number, shown as written, such as a unit or % (the value is not multiplied); empty adds none. Only when Editor type is Number box.
+    * **Show keypad**: Opens a large keypad on screen when the field is tapped or clicked, for touch terminals and gloved hands; the device's own keyboard stays closed, a hardware keyboard still types. OK writes the number, held to Minimum and Maximum; Cancel or a tap outside keeps the value. Only when Editor type is Number box.
+    * **Prefix**: Text placed before the number, shown as written, such as a currency sign; empty adds none. No comma or dot: DevExtreme then shows or takes the number wrong. Only when Editor type is Number box.
+    * **Suffix**: Text placed after the number, shown as written, such as a unit or % (the value is not multiplied); empty adds none. No comma: DevExtreme then shows the number wrong. Only when Editor type is Number box.
     * **Show separator**: Groups thousands with a separator (1,234,567). Only when Editor type is Number box.
     * **Precision**: Decimal places shown, exactly: 2 shows 4.50 and 4.00, 0 whole numbers. Empty shows whole numbers when a prefix, suffix or separator is set, else the number as typed. Only when Editor type is Number box.
     * **Text**: Text shown beside the box; empty shows none. Only when Editor type is Check box.
@@ -252,6 +257,16 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Show week numbers**: Shows the week of the year beside each row. Only when Editor type is Calendar.
     * **Show today button**: Adds a button that jumps to today. Only when Editor type is Calendar.
     * **Selection**: One date, several dates (a list) or a range (start and end) the calendar writes. Choices: One date, Several dates, Range. Only when Editor type is Calendar.
+    * **Unit**: Unit of the value, which is a number, never a text or a time of day: 90 in minutes, 1.5 in hours and 5400 in seconds all show 1:30 h. Typed as hours and minutes (1:30); a number without a colon is hours. Choices: Minutes, Hours, Seconds. Only when Editor type is Duration (hours and minutes).
+    * **Show seconds**: Shows and takes seconds too (1:30:15 h); off, the value shows rounded to the minute. Only when Editor type is Duration (hours and minutes).
+    * **Allow selecting parents**: Lets members pick an option that has options under it; off, only the options at the ends of the hierarchy can be picked. Only when Editor type is Tree select (options in a hierarchy).
+    * **Language**: Language the text is highlighted as. JSON also checks that the text parses: a text that does not is marked invalid. The value is the text either way. Choices: Plain text, JSON, YAML, JavaScript. Only when Editor type is Code (JSON, YAML, JavaScript).
+    * **Restrictions**: Limits on the files members may add. Only when Editor type is File (upload and preview).
+      * **Allowed file types**: File categories the picker allows; empty allows every category. On phones and tablets Photo adds the camera, or alone replaces the picker with it. Sound recording and Video recording each add a recorder where they are ticked, never by an empty list: sound where the browser can record, video on phones and tablets. A device that cannot record shows the picker instead. Choices: Photo, Sound recording, Video recording, Text, Documents, Spreadsheets, Presentations, Images, Audio, Video, Archives, Web. Only when Editor type is File (upload and preview).
+      * **Maximum number of files**: Number of files the field holds; a larger selection takes the first ones, and the button disables once reached. With 1 (the default) the value is that one file's entry, null while empty (a file field); with more a list of entries (a files field). Only when Editor type is File (upload and preview).
+      * **Aspect ratio**: Crops every added image to this width-to-height ratio, centered; original keeps the picture as it is. Choices: Original, 16/9, 4/3, 7/5 (DIN A4). Only when Editor type is File (upload and preview).
+      * **Resolution**: Shrinks every added image to a longest side of 640 (preview), 1920 (balanced) or 2560 px (high), re-encoded as JPEG; original keeps it. Choices: Original, Preview, Balanced, High. Only when Editor type is File (upload and preview).
+    * **Thumbnail size**: Height of the preview in px. Only when Editor type is File (upload and preview).
 
 </details>
 
@@ -267,8 +282,8 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Align labels across groups**: Gives the labels beside the fields the same width in all groups.
 * **Show colon**: Puts a colon after every label.
 * **Editor style**: Look of the editors: outlined a box, filled a shaded field, underlined a line; empty keeps the theme's. Choices: Outlined, Filled, Underlined, Theme default.
-* **Custom content size**: Font size of the values in px; empty keeps the theme's. Range 6 to 50. *Set per screen.*
-* **Custom label size**: Font size of the labels in px; empty keeps the theme's. Range 6 to 50. *Set per screen.*
+* **Custom content size**: Font size of the values in px; empty keeps the theme's. *Set per screen.*
+* **Custom label size**: Font size of the labels in px; empty keeps the theme's. *Set per screen.*
 * **Initially read-only**: Starts the form read-only until the readOnly input switches it.
 * **Initially disabled**: Starts the form disabled until the disabled input switches it.
 * **Trigger formData event on autofill**: Emits formData after an autofill and lets a linked formData apply while autoFill is linked; off, an autofill only fills the editors.

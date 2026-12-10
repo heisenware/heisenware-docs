@@ -1,6 +1,6 @@
 ---
 description: >-
-  Multi-series chart over object rows — multiple panes, twin value axes, constant lines, pan and zoom
+  Multi-series chart over object rows — lines, bars, areas, bands, candlesticks, waterfalls and box plots; multiple panes, twin value axes, constant lines; Pareto, histogram and box plot from raw rows; clickable points; pan and zoom with a linkable visible range
 ---
 
 # Chart
@@ -13,7 +13,15 @@ A chart draws rows of data as lines, areas, bars, points or bubbles: over time, 
 
 **Zooming into a stretch.** By default a zoom acts on both axes. With **Zoom along** on **Horizontal** (**Vertical** in a rotated plot) it stretches the arguments alone, the time for example, and with **Adjust on zoom** each value axis fits the points in view, so the section of a fast curve fills the height. **Zoom by dragging a window** lets a user draw the window to zoom into with the mouse; Shift and a drag then pans. On a touch screen pinch zooms and a drag pans, as before. Once zoomed or panned, a button above the chart brings the start view back.
 
-**Good for:** sensor trends against limits, output and OEE comparisons, energy and consumption over time.
+**The window it shows** is a value. `onVisibleRangeChange` writes it after a zoom or pan, so your logic can read finer data for it, and `visibleRange` sets it. To make several charts move together, link the first one's `onVisibleRangeChange` to a hot input of an [echo](../../functions/utilities/data-processing.md#echo) executor and its output to the `visibleRange` of the others. A [timeline](timeline.md) joins in the same way.
+
+**A click on a point** goes to your logic with its argument, value and series (`onPointClick`), for example to list the orders of that day. A line or an area shows points to click only with **Data points** set to a shape.
+
+**Statistics.** Deliver the raw rows and let **Prepare rows** do the counting: a *Pareto* sorts the rows and draws the running share, a *histogram* counts values per range, a *box plot* sums up the spread per category.
+
+**More series types.** *Candlestick* and *OHLC bars* show open, high, low and close; a *waterfall* adds steps up to a total, such as from planned to actual output.
+
+**Good for:** sensor trends against limits, output and OEE comparisons, reject Paretos and process spread, energy and consumption over time.
 
 <!-- generated -->
 <!-- Source: heisenware-cloud/packages/widgets/chart. Regenerate with scripts/reference/widgets.mjs; edit outside this block only. -->
@@ -22,9 +30,11 @@ A chart draws rows of data as lines, areas, bars, points or bubbles: over time, 
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
 
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
+
 {% tabs %}
 {% tab title="Receives" %}
-**`data`** (from an output, `Array<object>`): The data source for charts. Use an array of objects. Each object must be of identical structure/schema, but may contain multiple properties allowing to plot multiple series in one chart.
+**`data`** (from an output, `Array<object>`): The data source for charts. Use an array of objects. Each object must be of identical structure/schema, but may contain multiple properties allowing to plot multiple series in one chart. The chart sorts, counts and sums them up itself where `preparation` says so (a Pareto, a histogram, a box plot), and adds up a waterfall's steps: deliver them raw.
 
 <details>
 
@@ -78,6 +88,28 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 
 </details>
 
+**`visibleRange`** (from an output, `object`): The window the argument axis shows: `{ start, end }` in the argument's own type, as `onVisibleRangeChange` writes it. The chart shows it as after a zoom to it: new rows leave it in place, and move it along where it ends at the last argument. It holds: the same window delivered again leaves the axis where the user has moved it since.
+
+<details>
+
+<summary>Example</summary>
+
+```json
+{
+  "start": "2026-08-12T10:00:00Z",
+  "end": "2026-08-12T10:10:00Z"
+}
+```
+
+</details>
+
+{% endtab %}
+
+{% tab title="Emits" %}
+**`onPointClick`** (into an input, `object`): Writes the clicked point as `{ argument, seriesName, value }`. A series that draws no markers (a line or an area without `pointSymbol`) has no points to click; a bar, a bubble and a scatter point always are. A bar of a histogram (`preparation`) writes its range: `argument` as the axis words it, `value` the count, and the range's edges as `start` and `end`. A point of more than one number writes them beside: a candlestick or OHLC bar its `open`, `high`, `low`, `close`, the close as `value`; a box plot - any of its parts - its `low`, `q1`, `median`, `q3`, `high`, the median as `value`; a waterfall's bar its step as `value` (a total its level) and the running total after it as `total`.
+
+**`onVisibleRangeChange`** (into an input, `object`): Writes the window the argument axis shows as `{ start, end }` once a zoom or pan has settled, one write per gesture: when a drag or a pinch is released, when the mouse wheel rests, and the full window when the reset button is pressed. A window delivered on `visibleRange` is shown, never written.
+
 {% endtab %}
 
 {% endtabs %}
@@ -98,21 +130,34 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 <summary>Series</summary>
 
-* **Argument field**: Field whose values run along the argument axis; nested keys join with a hyphen (sensor-temp).
+* **Argument field**: Field whose values run along the argument axis; a field of a nested record is its dot path (sensor.temp).
 * **Series data**: Series drawn in the chart, each from one value field.
   * **Pane**: Pane the series is drawn in.
   * **Name**: Name shown in the legend.
-  * **Value field**: Field that gives the series its values.
-  * **Type**: Drawing style of the series; range types need two range fields, bubble a size field. Choices: Line, Stacked line, Full stacked line, Spline, Stacked spline, Full stacked spline, Step line, Area, Stacked area, Full stacked area, Spline area, Stacked spline area, Full stacked spline area, Step area, Range area, Bar, Stacked bar, Full stacked bar, Range bar, Scatter, Bubble.
+  * **Value field**: Field that gives the series its values; a waterfall's are its steps, each added to the running total. A candlestick, OHLC bars and a box plot read their own fields.
+  * **Type**: Drawing style of the series. Range types need two range fields, bubble a size field, candlestick and OHLC bars four (open, high, low, close), box plot five (low, Q1, median, Q3, high). Waterfall draws its value field as steps from the running total before each row to the one after it; a total field flags the totals. Choices: Line, Stacked line, Full stacked line, Spline, Stacked spline, Full stacked spline, Step line, Area, Stacked area, Full stacked area, Spline area, Stacked spline area, Full stacked spline area, Step area, Range area, Bar, Stacked bar, Full stacked bar, Range bar, Scatter, Bubble, Candlestick, OHLC bars, Waterfall, Box plot.
   * **Value axis**: Value axis the series is scaled by, named pane-number, the number counting within the pane (Main-1, Tracks-1).
-  * **Aggregation**: Combines the points in each aggregation interval into one value; none plots every point. Choices: None, Average, Minimum, Maximum, Sum.
+  * **Aggregation**: Combines the points in each aggregation interval into one value; none plots every point. Candlestick and OHLC bars combine into the first open, highest high, lowest low and last close; a waterfall and a box plot are never combined. Choices: None, Average, Minimum, Maximum, Sum.
   * **Data points**: Shape of the marker drawn at each data point; none draws no markers. A scatter series always draws its markers: circles when none is chosen. Choices: None, Circle, Cross, Polygon, Square, TriangleUp, TriangleDown.
-  * **Custom color**: Color of the series; empty takes the next palette color.
+  * **Custom color**: Color of the series; empty takes the next palette color. A waterfall's totals and a box plot's box show in it; candlestick and OHLC bars show in the theme's success and error colours.
   * **Tag field**: Field whose value replaces the tooltip of a point; empty shows argument and value.
   * **Ignore empty points**: Connects the series across missing values instead of leaving a gap.
   * **Range value 1**: Field for one end of the range in a range area or range bar series. Only when Type is Range area.
   * **Range value 2**: Field for the other end of the range in a range area or range bar series. Only when Type is Range area.
   * **Size field**: Field that sets the bubble size in a bubble series. Only when Type is Bubble.
+  * **Open**: Field of the value the period opens with. Where the close is at or above it the candle or bar rises, in the theme's success colour; below it, it falls, in the theme's error colour. Only when Type is Candlestick.
+  * **High**: Field of the highest value of the period. Only when Type is Candlestick.
+  * **Low**: Field of the lowest value of the period. Only when Type is Candlestick.
+  * **Close**: Field of the value the period closes with; a click writes it as the value. Only when Type is Candlestick.
+  * **Total field**: Field that flags a row as a total: true, 1 or the text true. A total stands on zero, in the series' colour: at its own value, which the steps after it go on from, or, where its value is empty, at the running total reached. Empty: every row is a step. Only when Type is Waterfall.
+  * **Q1**: Field of the first quartile, where the box begins. Only when Type is Box plot.
+  * **Median**: Field of the median, the line across the box; a click writes it as the value. Only when Type is Box plot.
+  * **Q3**: Field of the third quartile, where the box ends. Only when Type is Box plot.
+* **Prepare rows**: What the chart makes of the delivered rows before it draws them: a Pareto, a histogram, a box plot. The rows stay as delivered - deliver them raw, the chart sorts, counts and sums up.
+  * **Type**: As delivered: the rows as they come. Pareto: the rows sorted by one value field, largest first, and that field's running share in percent as a line on a value axis of its own from 0 to 100 %. Histogram: the values of one field counted per range, drawn as bars that touch. Box plot: the values of one field for each argument summed up in five numbers - the smallest, the quartiles, the median, the largest -, drawn as a box plot. Choices: As delivered, Pareto, Histogram, Box plot.
+  * **Value field**: Field the rows are sorted by and whose running share is drawn; empty takes the first series' value field. The argument axis shows the rows in the sorted order, and every series is drawn in it. The share line and its axis are the chart's own: no series and no value axis is set up for them. Only when Type is Pareto.
+  * **Ranges**: Number of equal ranges from the smallest value to the largest, 200 at the most. Empty takes Sturges' rule: one more range each time the number of values doubles (1 + log2 n, rounded up) - 100 values give 8 ranges, 1000 give 11. Not read while a range width is set. Only when Type is Histogram.
+  * **Range width**: Width of every range, its edges at whole multiples of the width; empty divides by the number of ranges. A value on an edge counts into the range that begins there, the largest value into the last range. The ranges are worded in the argument axis's label format. Only when Type is Histogram.
 
 </details>
 
@@ -122,7 +167,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 * **Title**: Title shown along the argument axis; empty shows none.
 * **Argument type**: How argument values are read: numeric as numbers, datetime as dates, string as discrete categories. Choices: Numeric, Date & time, String.
-* **Width**: Thickness of the axis line in px. Range 1 to 8.
+* **Width**: Thickness of the axis line in px.
 * **Color**: Color of the axis line; auto keeps the theme's.
 * **Visible**: Draws the argument axis line.
 * **End on tick**: Ends the axis on a major tick instead of at the data edge.
@@ -134,16 +179,16 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Label**: Labels along the argument axis: layout, format and font.
   * **Visible**: Shows the argument labels along the axis. *Set per screen.*
   * **Display mode**: Layout of labels that would overlap: one row, staggered across two rows, or rotated; horizontal axes only. Choices: Standard, Stagger, Rotate.
-  * **Indent from axis**: Gap between the axis line and its labels in px. Range 4 to 40.
+  * **Indent from axis**: Gap between the axis line and its labels in px.
   * **Position**: Draws the labels inside the plot area or outside it. Choices: Inside, Outside.
   * **Format**: How the label text is shown: a named format (shortTime, fixedPoint) or a pattern (HH:mm, dd.MM.yyyy, #,##0.0); auto shows the value as is. A pattern shapes the tooltip's argument too.
-  * **Size**: Font size of the labels in px. Range 6 to 48. *Set per screen.*
+  * **Size**: Font size of the labels in px. *Set per screen.*
   * **Weight**: Font weight of the labels, 100 (thin) to 900 (black). Range 100 to 900.
   * **Color**: Color of the labels; auto keeps the theme's.
 * **Constant lines**: Marker lines drawn up the plot at fixed arguments, such as a point in time; a line outside the arguments shown is not drawn.
   * **Value**: Argument the line is drawn at, as the argument type reads it: a number, a date and time (2026-08-12T15:30:00Z) or a category.
   * **Label**: Text shown next to the line; empty shows no label.
-  * **Width**: Thickness of the line in px. Range 1 to 16.
+  * **Width**: Thickness of the line in px.
   * **Dash style**: Stroke pattern of the line. Choices: Solid, Dash, Long dash, Dot.
   * **Color**: Color of the line and its label text.
   * **Display behind series**: Draws the line under the series instead of on top.
@@ -166,14 +211,14 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 <summary>Y-axes</summary>
 
-* **Panes**: Stacked plot areas that share the argument axis; each holds its own value axes.
+* **Panes**: Stacked plot areas that share the argument axis; each holds its own value axes and takes its own height. The legend, title and axis labels are always drawn as set and take their room from the panes: a chart of several panes needs height for each.
   * **Name**: Name of the pane; series and axis names refer to it.
-  * **Height**: Height of the pane in px (its width on a rotated plot); empty shares the space left. Range 10 to 1000.
+  * **Height**: Height of the pane in px (its width on a rotated plot); empty shares the space left.
   * **Background color**: Background color of the pane behind its series.
   * **Value axes**: Value axes drawn in the pane; a series picks one as pane-1, pane-2 in this order.
     * **Title**: Title shown along the axis; empty shows none.
     * **Position**: Side of the pane the axis is drawn on; top and bottom apply to a rotated plot. Choices: Left, Right, Top, Bottom.
-    * **Width**: Thickness of the axis line in px. Range 1 to 8.
+    * **Width**: Thickness of the axis line in px.
     * **Color**: Color of the axis line; auto keeps the theme's.
     * **Start value**: Lowest value shown on the axis; empty fits the data.
     * **End value**: Highest value shown on the axis; empty fits the data.
@@ -183,16 +228,16 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Label**: Labels along the value axis: layout, format and font.
       * **Visible**: Shows the value labels along the axis.
       * **Display mode**: Layout of labels that would overlap: one row, staggered across two rows, or rotated; horizontal axes only. Choices: Standard, Stagger, Rotate.
-      * **Indent from axis**: Gap between the axis line and its labels in px. Range 4 to 40.
+      * **Indent from axis**: Gap between the axis line and its labels in px.
       * **Position**: Draws the labels inside the plot area or outside it. Choices: Inside, Outside.
       * **Format**: How the label text is shown: a named format (fixedPoint, percent) or a pattern (#,##0.0, HH:mm); auto shows the value as is.
-      * **Size**: Font size of the labels in px. Range 6 to 48.
+      * **Size**: Font size of the labels in px.
       * **Weight**: Font weight of the labels, 100 (thin) to 900 (black). Range 100 to 900.
       * **Color**: Color of the labels; auto keeps the theme's.
     * **Constant lines**: Marker lines drawn across the plot at fixed values of this axis.
       * **Value**: Axis value the line is drawn at.
       * **Label**: Text shown next to the line; empty shows no label.
-      * **Width**: Thickness of the line in px. Range 1 to 16.
+      * **Width**: Thickness of the line in px.
       * **Dash style**: Stroke pattern of the line. Choices: Solid, Dash, Long dash, Dot.
       * **Color**: Color of the line and its label text.
       * **Display behind series**: Draws the line under the series instead of on top.

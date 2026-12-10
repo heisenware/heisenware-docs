@@ -162,7 +162,7 @@ Widget events run in the user's scope, while App start and polling run in the sh
 
 **Variable**: a named value of the App, used as `$name`. A static variable is a constant; a runtime variable is written by an output or extension and keeps its value. Variables never run anything themselves.
 
-**Secret**: a variable or input whose value is masked everywhere, used for credentials.
+**Secret**: a variable or input whose value is encrypted and shows as dots everywhere, used for credentials. In the Builder its field has an eye that shows a member what was entered. A secret stays secret.
 
 **`$USER`**: the built-in variable naming the user whose scope a run happens in; empty in the shared scope.
 
@@ -189,6 +189,11 @@ Widget events run in the user's scope, while App start and polling run in the sh
 ## Pages and widgets
 
 **Page**: one screen of an App, built from widgets. *Top-level pages* fill the navigation menu; a *subpage* hangs off one of them and is reached by a link.
+
+**Panel**: a subpage with a width and a height of its own that opens over the page it was called from and is closed again. Centred it is a *dialog*, at an edge a *sheet*.
+*Also called:* dialog, sheet.
+
+**Page view**: a widget whose box shows one panel of a list: tabs, a step guide, a detail beside a list. A panel it lists is shown in its box and never opens over a page; its size there is the box.
 
 **Screen**: one device class an App is designed for, such as Phone, Tablet or Desktop. An App enables some of them. The two tablets are the handheld tablet held upright (`__tablet`) and the panel mounted at a machine (`__tabletR`).
 
@@ -280,5 +285,15 @@ Widget events run in the user's scope, while App start and polling run in the sh
 **Files**: the workspace's shared files (images, templates, uploads, agent builds, backups), managed in the Files explorer.
 
 **VRPC**: the open-source protocol all parts of Heisenware talk over. Only developers need it.
+
+## The platform itself
+
+**Platform version**: the version of Heisenware an installation runs, e.g. `v93-1`. Every service of the installation runs it, and a backup records it.
+*Also called:* version, where the context leaves no doubt.
+
+**Platform update**: an installation, or the cloud, moves to a new platform version. The platform's services restart; the Apps run as they were deployed.
+*Also called:* Heisenware update.
+
+**Release notes**: what a new platform version brings, one page per version. The one place "release" belongs to the platform.
 
 <!-- /generated -->

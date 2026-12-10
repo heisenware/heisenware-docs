@@ -66,7 +66,7 @@ An input takes its value from one of four places:
 
 A default is delivered to the function exactly as typed: a number as a number, an object as an object. An input that expects an object with several keys takes the whole object.
 
-Right-click an input and choose **Secret Input** to mask its value everywhere. Credentials belong in a secret [variable](variables-and-endpoints.md) when more than one executor needs them.
+Right-click an input and choose **Secret Input** to mask its value everywhere: the field shows dots, and its eye shows you the value. A secret input stays secret. Credentials belong in a secret [variable](variables-and-endpoints.md) when more than one executor needs them.
 
 ### YAML
 

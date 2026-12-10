@@ -1,13 +1,13 @@
 ---
 description: >-
-  State-over-time bars per field across up to six bound data sources, with category colors
+  State-over-time bars per field across up to six bound data sources, with category colors, pan and zoom with a linkable visible range
 ---
 
 # Timeline
 
 <figure><img src="../../../.gitbook/assets/widget-timeline.png" alt="Timeline of filler, capper and labeler states over a shift, with bars for setup, running, fault and idle" width="1048"><figcaption></figcaption></figure>
 
-A timeline shows states over time, one track per machine or signal: when it was running, in setup, in fault or idle. Each state value gets its own color, and the legend explains them. Tracks can come from up to six data sources, so machines recorded apart still share one time axis. Users hover for exact times and can zoom into a stretch of the shift: along the time axis by default, or into a window they drag with the mouse when **Zoom by dragging a window** is on. A button above the timeline brings the start view back.
+A timeline shows states over time, one track per machine or signal: when it was running, in setup, in fault or idle. Each state value gets its own color, and the legend explains them. Tracks can come from up to six data sources, so machines recorded apart still share one time axis. Users hover for exact times and can zoom into a stretch of the shift: along the time axis by default, or into a window they drag with the mouse when **Zoom by dragging a window** is on. A user who has zoomed keeps that view while new rows arrive, and a button above the timeline brings the start view back. A timeline and a [chart](chart.md) can share one view of the time, so zooming one moves the other.
 
 **Good for:** machine state histories, downtime analysis, shift and batch sequences.
 
@@ -17,6 +17,8 @@ A timeline shows states over time, one track per machine or signal: when it was 
 ## Properties
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
+
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
 
 {% tabs %}
 {% tab title="Receives" %}
@@ -187,6 +189,26 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 ```
 
 </details>
+
+**`visibleRange`** (from an output, `object`): The window the time axis shows: `{ start, end }`, instants as `onVisibleRangeChange` writes them. The timeline shows it and keeps it while rows arrive, as it keeps a user's zoom: rows that reach past the window do not move it, the reset button returns to the full range. It holds: the same window delivered again leaves the axis where the user has moved it since.
+
+<details>
+
+<summary>Example</summary>
+
+```json
+{
+  "start": "2026-08-12T10:00:00Z",
+  "end": "2026-08-12T10:10:00Z"
+}
+```
+
+</details>
+
+{% endtab %}
+
+{% tab title="Emits" %}
+**`onVisibleRangeChange`** (into an input, `object`): Writes the window the time axis shows as `{ start, end }` once a zoom or pan has settled, one write per gesture: when a drag or a pinch is released, when the mouse wheel rests, and the full window when the reset button is pressed. A window delivered on `visibleRange` is shown, never written.
 
 {% endtab %}
 

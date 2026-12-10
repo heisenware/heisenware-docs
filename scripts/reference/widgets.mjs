@@ -316,6 +316,9 @@ function propertiesSection (widget, schemaTypeText) {
     '',
     "The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.",
     '',
+    // commonAccepts.json: declared once for every widget, in no manifest
+    'Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).',
+    '',
     '{% tabs %}',
     ...(receives.length ? tab('Receives', receives) : []),
     ...(emits.length ? tab('Emits', emits) : []),

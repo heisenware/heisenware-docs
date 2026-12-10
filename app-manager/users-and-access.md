@@ -65,6 +65,8 @@ A workspace has one company directory for all its Apps, and only the owners of t
 | **Login attributes** | What users type to sign in, comma-separated. On Active Directory: `mail`, `sAMAccountName`, `userPrincipalName`. |
 | **Email attribute** | The address that names the user in the App, their `$USER`. A user whose entry has none cannot sign in. |
 | **User filter (optional)** | An LDAP filter that only the users who may sign in match, such as a group: `(memberOf=CN=App Users,OU=Groups,DC=acme,DC=example)`. |
+| **Name shown to users (optional)** | What your users call this account, such as `Windows account`, up to 40 characters. The sign-in page of every App that uses the directory names it, and so does the email that grants access. |
+| **Password tries per user** | How many wrong passwords of one user the platform passes on to the directory within half an hour: 1 to 5, and 3 unless you change it. Keep it below your directory's lockout threshold. |
 | **CA certificate (optional)** | Your company's root certificate (PEM), when the server's certificate comes from your own authority. |
 
 **Test connection** tries the settings as they stand in the form, saved or not, and shows the certificate the server presents. **Test a login** looks up one user by what they would type, without a password, and says whether they would get in. Saving tests nothing, so test before you save. **Remove directory** deletes the settings and the stored password; it works only while no App signs in with the directory.
@@ -80,11 +82,11 @@ A workspace has one company directory for all its Apps, and only the owners of t
 
 ### What the users notice
 
-* **The sign-in** asks for *Company email or username* and the password. There is no **Forgot password?**, no sign-up and no Google button: the directory keeps the accounts and their passwords.
+* **The sign-in** asks for *Company email or username* and the password. A line under the title says to sign in with the company account, with the **Name shown to users** in brackets where you gave one, and that the App has no password of its own. **Forgot password?** answers that the App cannot reset a company password and that the company's IT does. There is no sign-up and no Google button: the directory keeps the accounts and their passwords.
 * **Who gets in**: in the sign-up modes everyone the directory verifies and the user filter lets through; in the invite-only mode only the addresses you invite, with their company account.
 * **`$USER`** is the address of the Email attribute, also for someone who typed a username.
 * **The session** lasts three hours and then renews against the directory without the user noticing. Someone removed from the directory, or from the group of the user filter, loses access at the next renewal, within three hours. After 30 days the password is asked again. A directory that does not answer ends no open session, but a new sign-in then says that the company directory cannot be reached.
-* **Wrong passwords**: after five failed tries within half an hour, a login is held back for a while. The platform stops before your directory's own lockout could lock the company account.
+* **Wrong passwords**: the platform passes on three wrong passwords of one user within half an hour, or the number you set as **Password tries per user**, whichever of their logins the user typed. After that the sign-in asks them to wait half an hour, so that your directory's own lockout does not lock the company account. A directory that locks at five wrong passwords is safe with three; one that locks at three needs fewer.
 * **Logging out** ends the user's sessions of this App on every device.
 
 ## Inviting users

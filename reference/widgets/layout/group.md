@@ -1,13 +1,13 @@
 ---
 description: >-
-  Holds other widgets as one unit and repeats them as one tile per data row, binding row fields to member properties by member name; formed from placed widgets (group_widgets in the tools, Group in the builder), never created empty; groups nest
+  Holds other widgets as one unit and repeats them as one tile per data row, binding row fields to member properties by member name; the tiles wrap into rows, or stay in one row that scrolls sideways; formed from placed widgets (group_widgets in the tools, Group in the builder), never created empty; groups nest
 ---
 
 # Group
 
 <figure><img src="../../../.gitbook/assets/widget-group.png" alt="A group repeated as four machine tiles, each with a name, a status lamp, the current speed and a sparkline of the last hour" width="1048"><figcaption></figcaption></figure>
 
-A group holds several widgets as one unit, and it is the platform's repeater: link a list to it and it draws one tile per row. You design one tile, for example a card with a name, a status lamp, a value and a sparkline, and map the row's fields to its widgets. Four machines give four tiles, forty give forty, with no extra work. Clicks and inputs inside a tile come back to your logic together with that tile's row.
+A group holds several widgets as one unit, and it is the platform's repeater: link a list to it and it draws one tile per row. You design one tile, for example a card with a name, a status lamp, a value and a sparkline, and map the row's fields to its widgets. Four machines give four tiles, forty give forty, with no extra work. The tiles wrap into rows, or stay in one row that scrolls sideways, with arrows and dots if you like (**Tiles that do not fit**). Clicks and inputs inside a tile come back to your logic together with that tile's row.
 
 **Good for:** machine and station overviews, order and job cards, any list that deserves more than a table row.
 
@@ -17,6 +17,8 @@ A group holds several widgets as one unit, and it is the platform's repeater: li
 ## Properties
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
+
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
 
 {% tabs %}
 {% tab title="Receives" %}
@@ -151,10 +153,13 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 * **Horizontal axis**: How the tiles line up left to right.
   * **Justification**: Where the tiles of a row sit across the width; left, center and right keep the spacing, the space variants spread the tiles over the width. Choices: Left, Center, Right, Space between, Space around, Space evenly. *Set per screen.*
-  * **Spacing**: Margin in px on both sides of every tile, so neighbours sit twice this apart. Range 0 to 80. Only when Justification is Left, Center or Right.
+  * **Tiles that do not fit**: Wrap: they start a new row below. One row: all tiles stay in one row that scrolls sideways and stops at every tile; the box keeps the height of one tile and its width is what the row shows. Choices: Wrap into rows, One row, scrolls sideways. *Set per screen.*
+  * **Show arrows**: Buttons at both ends of the row that move it by one tile. Only when Tiles that do not fit is One row, scrolls sideways. *Set per screen.*
+  * **Show dots**: One dot per tile at the bottom of the box: the dots of the tiles in view are filled, and a dot moves the row to its tile. Only when Tiles that do not fit is One row, scrolls sideways. *Set per screen.*
+  * **Spacing**: Margin in px on both sides of every tile, so neighbours sit twice this apart. Only when Justification is Left, Center or Right.
 * **Vertical axis**: How the rows of tiles stack top to bottom.
   * **Justification**: Where the rows of tiles sit down the height; top, center and bottom keep the spacing, the space variants spread the rows over the height. Choices: Top, Center, Bottom, Space between, Space around, Space evenly. *Set per screen.*
-  * **Spacing**: Margin in px below every tile. Range 0 to 80. Only when Justification is Top, Center or Bottom.
+  * **Spacing**: Margin in px below every tile. Only when Justification is Top, Center or Bottom.
 
 </details>
 

@@ -18,6 +18,8 @@ A linear gauge shows a value on a straight scale, upright or lying. It fits a ta
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
 
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
+
 {% tabs %}
 {% tab title="Receives" %}
 **`value`** (from an output, `number`): The main indicator value.
@@ -106,7 +108,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 * **Frame**: The bar around the scale: its direction, thickness, background and colored sections.
   * **Orientation**: Direction of the gauge: vertical runs bottom to top, horizontal left to right. Choices: Vertical, Horizontal. *Set per screen.*
-  * **Width**: Thickness of the bar in px. Range 1 to 20.
+  * **Width**: Thickness of the bar in px.
   * **Background color**: Color of the bar where no colored section covers it; empty or auto keeps the theme's.
   * **Color sections**: Colored sections of the bar, each from a start value to an end value.
     * **Start value**: Scale value where the section begins.

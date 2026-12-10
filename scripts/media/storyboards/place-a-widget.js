@@ -1,9 +1,9 @@
-// Placing a widget: pick it in one of the three widget menus, then click the
-// page. No drag - the toolbar arms the pointer and the next click on the
+// Placing a widget: pick its tile in one of the three widget menus, then click
+// the page. No drag - the toolbar arms the pointer and the next click on the
 // canvas puts the widget there.
 //
-// Recorded on the "Docs: Flowboard and pages" app. The barcode widget lands
-// under the oven's gauge; delete it again before re-recording.
+// Recorded on the "Docs: Flowboard and pages" app. The status lamp lands under
+// the oven's gauge, and the storyboard deletes it again when it is done.
 module.exports = {
   name: 'place-a-widget',
   description: 'Picking a widget from a widget menu and clicking the page to place it (GIF)',
@@ -33,28 +33,37 @@ module.exports = {
     const k = screen.width / DESIGN_WIDTH
     const at = (dx, dy) => ({ x: Math.round(screen.x + dx * k), y: Math.round(screen.y + dy * k) })
 
-    // the toolbar and the page, nothing else
-    await m.focus({ x: 1258, y: 42, width: 400, height: 580 }, 0)
-
-    await m.cursorAt([1500, 560])
+    // the menu of the display widgets opens over the Flowboard: the frame
+    // holds it, the toolbar and the page
+    const menu = page.getByRole('button', { name: 'Display Widgets' }).first()
+    const tile = page.getByTestId('display-widget-statusLamp')
+    await m.focus({ x: 908, y: 42, width: 764, height: 640 }, 0)
+    await m.cursorAt([1500, 600])
     await m.hold(1200)
 
-    await m.moveTo(page.getByRole('button', { name: 'Input Widgets' }).first(), { steps: 14 })
+    await m.moveTo(menu, { steps: 14 })
     await m.hold(400)
     await m.click()
-    await m.hold(900)
-
-    const entry = page.getByRole('menuitem').filter({ hasText: /^Barcode \/ QR$/ }).first()
-    const item = (await entry.count()) ? entry : page.locator('li', { hasText: /^Barcode \/ QR$/ }).first()
-    await m.moveTo(item, { steps: 14 })
-    await m.hold(500)
-    await m.click()
+    await m.hold(1400)
+    await m.moveTo(tile, { steps: 14 })
     await m.hold(1200)
+    await m.click()
+    await m.hold(1000)
 
     // the click that places it
-    await m.moveTo(at(207, 430), { steps: 18 })
+    await m.moveTo(at(207, 470), { steps: 18 })
     await m.hold(700)
     await m.click()
+    // its settings fade in: wait for them, then hold the result
+    await page.waitForTimeout(1500)
     await m.hold(3000)
+
+    // leave the App as it was: the widget just placed is the selected one
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(800)
+    await page.mouse.click(at(207, 470).x, at(207, 470).y)
+    await page.waitForTimeout(800)
+    await page.getByRole('button', { name: 'Delete Widget' }).first().click()
+    await page.waitForTimeout(2500)
   }
 }

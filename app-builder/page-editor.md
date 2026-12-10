@@ -17,10 +17,13 @@ Read [Screens and layouts](../concepts/screens-and-layouts.md) and [Widgets and 
 From left to right:
 
 * **Text Box** and **Icon**: place static text or an icon. The icon button opens the icon library first.
-* **Input Widgets**, **Trigger Widgets**, **Display Widgets**: the three widget menus. Every widget of the [reference](../reference/widgets/README.md) is in one of them. Pick one, then click the page to place it.
+* **Input Widgets**, **Trigger Widgets**, **Display Widgets**: the three widget menus. They hold the widgets of the [reference](../reference/widgets/README.md) as tiles with an icon; a [group](../concepts/groups-and-tiles.md) is formed from placed widgets, and an image comes from the Files explorer. The display widgets stand in groups by what they are for: **Values**, **Charts**, **Tables & lists**, **Pictures & media**, **Layout & more**. Type to search them, and Enter takes the first match; the line at the bottom says what the widget under the pointer does. Click a tile, then click the page to place the widget.
+
+<figure><img src="../.gitbook/assets/page-editor-widget-menu.png" alt="The menu of the display widgets: tiles in the groups Values, Charts, Tables and lists, Pictures and media, Layout and more, a search on top, and at the foot what the scheduler does" width="744"><figcaption></figcaption></figure>
+
 * The screen you are editing, as a split button: click the icon to walk to the next enabled screen, click the caret for **All screens & settings**. Next to it, **Fit to view** scales the canvas back into the panel.
-* **Page height**: how tall this page is on this screen.
-* **Configure Widget** (pen) and **Delete Widget** (trash): both work on the selected widget, and are grey while nothing is selected.
+* **Page height**: how tall this page is on this screen. It is grey on a [panel](explorers/pages.md#panels), which takes its size from its page settings.
+* **Configure Widget** (pen) opens the settings of the selected widget. **Delete Widget** (trash) deletes every selected widget. Both are grey while nothing is selected.
 
 Zoom with Ctrl and the mouse wheel, pan by dragging with the right mouse button. **Fit to view** undoes both and keeps the canvas fitted while the panel is resized.
 
@@ -30,13 +33,13 @@ Place an element by picking it in the toolbar and clicking the page. Then:
 
 * **Move and resize**: drag the element, or use the handles on its corners and edges. Snaplines appear by themselves; hold Shift while dragging to ignore them.
 * **Nudge**: the arrow keys move the selection 10 pixels, Shift and an arrow key 1 pixel.
-* **Copy**: Ctrl+C and Ctrl+V, also onto another page of the App: a bar built once goes onto every page that needs it. A copy keeps its settings, a group its children, but no links: link the copy anew. **Delete** or Backspace removes the selection, Escape drops it.
+* **Copy**: Ctrl+C and Ctrl+V, also onto another page of the App: a bar built once goes onto every page that needs it. A copy keeps its settings, a group its children, but no links: link the copy anew. **Delete** or Backspace deletes every selected widget, Escape drops the selection. Nothing asks before a delete; a [rollback](test-and-deploy.md) brings the widgets back.
 * **Open the settings**: double-click the widget, or select it and click the pen.
 * **Link**: drag an executor's output, input or trigger from the Flowboard onto the widget. While you drag, every widget that takes that kind of item is marked. Dropping a picture from the [Files explorer](explorers/files.md) on the page places an image widget; dropping a file on a widget that takes one, such as a media view, links the file to it.
 
 Geometry belongs to the screen you are editing. Moving a widget on the desktop does not move it on the phone.
 
-<figure><img src="../.gitbook/assets/place-a-widget.gif" alt="Picking a widget from the Input Widgets menu and clicking the page to place it"><figcaption><p>Placing a widget</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/place-a-widget.gif" alt="Picking the status lamp from the menu of the display widgets and clicking the page to place it; its settings open"><figcaption><p>Placing a widget</p></figcaption></figure>
 
 ## The context menu
 
@@ -51,7 +54,7 @@ Right-click a widget:
 * **Reset position to auto**: drops this screen's own layout for the widget, so it follows its reference screen again. It is offered only on a screen that has its own layout and is not the reference.
 * **Rescan data**: on a widget that builds its columns or series from the data it receives, such as the data grid, the chart, the timeline and the kanban board, reads them from the linked output's shape again.
 
-Select several widgets and the menu offers **Group**; on a group it offers **Ungroup**.
+Select several widgets and the menu offers **Group** and **Delete**; on a group it offers **Ungroup**.
 
 ## Screens
 
@@ -88,7 +91,7 @@ Some settings are pinned by nature, because their right value depends on the scr
 
 Switches at the top of a widget's **General** tab carry what every widget shares:
 
-* **Visible on `<screen>`**: pinned by nature. Switch it off to drop the widget from the screen you are editing; it stays on every other one. A hidden widget takes no space in the deployed App, and in the Builder it stays as a faded ghost you can still select and switch back on. Hiding a group hides its children with it; a child of a group follows its group.
+* **Visible on `<screen>`**: pinned by nature. Switch it off to drop the widget from the screen you are editing; it stays on every other one. A hidden widget takes no space in the deployed App, and in the Builder it stays as a faded ghost you can still select and switch back on. Hiding a group hides its children with it; a child of a group follows its group. To show and hide a widget while the App runs, link a value to its property [`visible`](../concepts/widgets-and-links.md#show-and-hide-by-a-value) instead.
 * **Sticky**: the widget stays where this screen puts it while the page scrolls beneath it. A band of widgets grouped and made sticky is the App's header; a bar at the bottom edge is a footer. A child of a group follows its group here too, so the group is what sticks.
 * **Animate**, on the widgets that show data: eases the display to a new value in one second. Switch it off for fast live data, so every update is drawn at once.
 
@@ -142,6 +145,12 @@ The [navigation menu](../concepts/pages-and-app-actions.md#the-navigation-menu) 
 * a **drawer** takes nothing. It adds a burger button of 48 pixels, fixed to the screen, in the top corner of the side it opens from. The page keeps its full width and height underneath, so leave that corner free. The burger can be moved to the bottom corner or offset inwards.
 
 There is no built-in title bar. A band with a logo, a title and a logout button is widgets of your own, grouped and made sticky.
+
+## Panels and page views
+
+A [panel](../concepts/pages-and-app-actions.md#panels) is designed like a page: click it in the [Pages and actions explorer](explorers/pages.md#panels), and the canvas takes its size and lies where it will open. In a test run it opens over its page, as in the App.
+
+A [page view](../reference/widgets/layout/page-view.md) shows its panel on the canvas too, but you edit a panel on its own canvas: click **Edit** beside its name in the page view's settings.
 
 ## Text, icons and images
 

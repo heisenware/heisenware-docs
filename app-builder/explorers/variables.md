@@ -30,7 +30,7 @@ Click **+** (New variable) at the top of the panel:
 
 * **Name**: camelCase, unique in the App. The `$` is not part of the name.
 * **Description**: what the value is for. Other members and the assistant read it.
-* **Secret**: the value is encrypted and masked everywhere. Use it for every credential. A variable that is secret stays secret.
+* **Secret**: the value is encrypted and masked everywhere. Use it for every credential. The eye in the field shows you what is stored. A variable that is secret stays secret.
 * **Default value**: read like YAML. `42` is a number, `'42'` is text, `[a, b]` is a list, anything else is plain text. The type matters: a database column of text does not match the number `42`.
 
 Click **Create**. The variable exists from that moment, with its default as its value.

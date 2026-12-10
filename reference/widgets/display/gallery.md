@@ -18,6 +18,8 @@ A gallery shows several files to look through: one large, the others as thumbnai
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
 
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
+
 {% tabs %}
 {% tab title="Receives" %}
 **`data`** (from an output, `Array<object | string> | object`): The files to look through, in their order: the value of a `files` field, what an upload widget that holds several delivers, or a list of rows that each keep a file - `[{ "id": 7, "photo": { ...entry }, "note": "Front" }]`, the field named by **File field** (empty: the first field a row holds a file in), a row's caption by **Caption field**. One file shows as a gallery of one. A picture shows as itself, any other file (a PDF) by its name and type. Read-only: nothing is written back.
@@ -74,7 +76,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 <summary>Look &amp; feel</summary>
 
 * **Show thumbnails**: Shows the row of small pictures to pick from under the large one; one file alone shows none. *Set per screen.*
-* **Thumbnail size**: Edge of a thumbnail in px. Range 32 to 160. *Set per screen.*
+* **Thumbnail size**: Edge of a thumbnail in px. *Set per screen.*
 * **Show navigation buttons**: Shows the arrows that page to the previous and the next file. *Set per screen.*
 * **Show indicator**: Shows a dot per file on the large picture; a dot pages to its file. *Set per screen.*
 * **Image fitting**: How the large picture meets its box when their shapes differ; a file that is no picture ignores it. Choices: Contain (whole image, bars if needed), Cover (fill the box, crop the rest), Fill (stretch to the box), None (natural size, clipped), Scale down (never enlarge). *Set per screen.*

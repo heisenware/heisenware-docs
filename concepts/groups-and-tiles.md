@@ -17,7 +17,7 @@ The children stay widgets in their own right. They keep their own settings and t
 
 ## Binding a row to the tile
 
-Link an array of objects to the group's data, and each object becomes a tile. Inside the tile you say which field goes to which child: the row's `name` to the heading, its `status` to the lamp, its `history` to the sparkline. A child can also be handed the whole row.
+Link an array of objects to the group's data, and each object becomes a tile. Inside the tile you say which field goes to which child: the row's `name` to the heading, its `status` to the lamp, its `history` to the sparkline. A child can also be handed the whole row. A field can decide whether a child shows at all: bind it to the child's `visible`. A hidden child keeps its space in the tile.
 
 A nested group is a child like any other: bind its data to a field that holds an array, and it repeats inside the tile. One tile per machine, each with its own list of alarms.
 
@@ -41,6 +41,6 @@ Two reasons to group anyway: a band of several widgets that must stay on screen 
 
 ## The size of a tile
 
-Nothing stores the tile's size: it is the bounding box of its children. Make the card bigger and every tile follows. The space between tiles is the group's own spacing, and the group itself is placed on the page like any other widget, per screen. Where the group is narrower than a tile with its spacing, it scales the tile down until both fit, so nothing reaches past the group's edge.
+Nothing stores the tile's size: it is the bounding box of its children. Make the card bigger and every tile follows. The space between tiles is the group's own spacing, and the group itself is placed on the page like any other widget, per screen. Tiles that do not fit beside each other wrap into rows, or stay in one row that the user scrolls sideways. Where the group is narrower than a tile with its spacing, it scales the tile down until both fit, so nothing reaches past the group's edge.
 
 **Dissolving** a group returns the children to where they sat, visible and in order. Deleting a group deletes its children; deleting the last child takes the group with it.

@@ -18,6 +18,8 @@ The signature widget lets users sign with a finger, a pen or the mouse, right on
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
 
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
+
 {% tabs %}
 {% tab title="Emits" %}
 **`signature`** (into an input, `object`): Writes the captured signature when the user accepts it: a file's entry with the PNG inline, `{ name: 'signature.png', type: 'image/png', size, base64 }` (base64 without a data-URL prefix) - what a `file` field takes and a media view shows.

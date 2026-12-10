@@ -18,6 +18,8 @@ A sparkline is a small chart without axes: it shows the shape of a trend in the 
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
 
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
+
 {% tabs %}
 {% tab title="Receives" %}
 **`data`** (from an output, `Array<object>`): The data points to plot. The argument and value fields are selected in the Data settings (auto-detected on first bind).

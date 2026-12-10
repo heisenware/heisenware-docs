@@ -1,5 +1,6 @@
 // The App Builder's panels and dialogs the docs point at, in one pass on
-// the "Line 2 monitor" demo app.
+// the "Line 2 monitor" demo app. The Pages and actions explorer has a
+// storyboard of its own, builder-page-tree.js.
 module.exports = {
   name: 'builder-panels',
   description: 'Builder: explorer tabs, settings dialog, version list, theme editor (PNGs)',
@@ -22,7 +23,6 @@ module.exports = {
     // swaps the panel; the tooltips name them.
     const rail = [
       ['Functions', 'builder-functions-explorer'],
-      ['Pages and actions', 'builder-pages-explorer'],
       ['Files', 'builder-files-explorer'],
       ['Variables', 'builder-variables-explorer'],
       ['Endpoints', 'builder-endpoints-explorer']

@@ -1,13 +1,13 @@
 ---
 description: >-
-  Google map plotting bound lat/lng markers with custom icons and labels, auto-centering on them
+  Google map plotting bound lat/lng markers with custom icons and labels, auto-centering on them; a click on a marker writes that marker as delivered
 ---
 
 # Map
 
 <figure><img src="../../../.gitbook/assets/widget-map.png" alt="Map of Germany with four acme sites as factory markers in their status colors: Hamburg, Berlin, Düsseldorf and Munich" width="688"><figcaption></figcaption></figure>
 
-A map shows places on a Google map: plants, warehouses, vehicles or machines in the field. Your logic delivers the markers with their coordinates, and each marker can bring its own icon, color and label, for example the status color of a site. The map can center itself on the markers, and users zoom and pan as they know it from Google Maps.
+A map shows places on a Google map: plants, warehouses, vehicles or machines in the field. Your logic delivers the markers with their coordinates, and each marker can bring its own icon, color and label, for example the status color of a site. **Show labels** writes the labels beside the markers; otherwise they show on hover. The map can center itself on the markers, and users zoom and pan as they know it from Google Maps. A user who has moved the map keeps that view while markers come and go, until they press its reset button. A click on a marker gives your logic that marker with everything it carries, such as an id (`onMarkerClick`).
 
 **Good for:** site and fleet overviews, tracking vehicles and containers, service calls in the field.
 
@@ -18,9 +18,11 @@ A map shows places on a Google map: plants, warehouses, vehicles or machines in 
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
 
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
+
 {% tabs %}
 {% tab title="Receives" %}
-**`markers`** (from an output, `Array<object>`): The markers to display. The map auto-fits to them when `centerOnMarkers` is enabled.
+**`markers`** (from an output, `Array<object>`): The markers to display: a list of objects with `lat` and `lng`, of `"lat, lng"` strings or of `[lat, lng]` pairs, also mixed; one marker may come bare. An empty list shows none. A marker that names no place is left out, the others show. With `centerOnMarkers` the map fits them whenever their places change, not when the same places are delivered again; a user who dragged or zoomed the map keeps that view until they press the map's reset button. A marker may carry fields the map does not read (an id, a name): they are kept and handed back by `onMarkerClick`.
 
 <details>
 
@@ -29,11 +31,13 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 ```json
 [
   {
+    "id": "plant-berlin",
     "lat": 52.52,
     "lng": 13.405,
     "text": "Berlin plant"
   },
   {
+    "id": "plant-munich",
     "lat": 48.137,
     "lng": 11.575,
     "text": "Munich plant",
@@ -43,6 +47,11 @@ The widget's General tab lists these properties under Receives and Emits. Drop a
 ```
 
 </details>
+
+{% endtab %}
+
+{% tab title="Emits" %}
+**`onMarkerClick`** (into an input, `object | string | array`): Writes the marker a user clicks, exactly as `markers` delivered it: an object with every field it came with (an id, a name), a `"lat, lng"` string as that string.
 
 {% endtab %}
 
@@ -61,7 +70,8 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Default icon**: Font Awesome class drawn for a marker that names no icon of its own, e.g. fas fa-map-marker-alt.
 * **Default icon size**: Size in px of a marker icon that names no size of its own.
 * **Default icon color**: Color of a marker icon that names no color of its own; auto keeps the theme's temperate color.
-* **Center on markers**: Fits the map to the markers whenever they change; a single marker is centered at the default zoom.
+* **Center on markers**: Fits the map to the markers whenever their places change; a single marker is centered at the default zoom. A user who drags or zooms the map keeps that view until they press the reset button on the map.
+* **Show labels**: Draws a marker's text beside its icon, cut where it is long; off, the text is the icon's tooltip only.
 * **Show map type selectors**: Shows the map/satellite switch in the top right corner. *Set per screen.*
 * **Show traffic information**: Overlays Google's live traffic on the roads.
 * **Show transit information**: Overlays Google's public transport lines and stops.

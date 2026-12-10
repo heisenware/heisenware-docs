@@ -18,6 +18,8 @@ An image shows a picture from your media library: a logo, a machine photo, a flo
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
 
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
+
 {% tabs %}
 {% tab title="Receives" %}
 **`path`** (from a file, `string`): The file-server path of the image: set by dropping a file from the media library onto the widget, or written to the staticData prop (create_widget props / upload_shared_file's sharedPath).

@@ -38,8 +38,8 @@ To replace a background, select it and press Delete, then drop the new file.
 A placeholder is a box that your logic fills at run time.
 
 * **Add Text Variable** and **Add Image Variable** in the toolbar place one: pick the tool, then click the page.
-* Select a placeholder and its **Settings** open beside the page: give it a **Variable Name**. For text there are also the font, its size, the line height, the text colour and a background colour.
-* Resize the box to say how much room the value has.
+* Select a placeholder and its **Settings** open beside the page: give it a **Variable Name**. For text there are also the font, its size, the line height, the text colour and a background colour. The line height is in points, from one line's baseline to the next; left empty, the lines stand 1.2 times the font size apart.
+* Resize the box to say how much room the value has. A text starts at the box's left edge and is centred between its top and bottom, a text of several lines as one block. A value wider than its box breaks into lines at its spaces.
 
 {% hint style="info" %}
 #### The name is the contract

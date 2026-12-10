@@ -18,6 +18,8 @@ A polar chart plots values around a circle instead of along an axis. As a spider
 
 The widget's General tab lists these properties under Receives and Emits. Drop an executor's output, input or trigger onto a row to link it. An example also fills an unlinked widget as demo data in the App Builder.
 
+Every widget also receives **`visible`**, which [shows or hides it](../../../concepts/widgets-and-links.md#show-and-hide-by-a-value).
+
 {% tabs %}
 {% tab title="Receives" %}
 **`data`** (from an output, `Array<object>`): The rows to plot. On first bind the argument field and one series per numeric field are auto-detected (adjust them in the Content settings). Rows of primitives become `{ index, value }`.
@@ -130,7 +132,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Vertical alignment**: Vertical placement of the legend block in the widget. Choices: Top, Bottom. *Set per screen.*
 * **Horizontal alignment**: Horizontal placement of the legend block in the widget. Choices: Right, Center, Left. *Set per screen.*
 * **Orientation**: Stacks legend items in a column or lays them in a row. Choices: Vertical, Horizontal. *Set per screen.*
-* **Marker size**: Size of the color marker in every legend item in px. Range 10 to 40.
+* **Marker size**: Size of the color marker in every legend item in px.
 
 </details>
 

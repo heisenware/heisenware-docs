@@ -22,7 +22,9 @@ The address never changes while the App runs, not even while a user walks throug
 https://acme.heisenware.cloud/app/acme.default/ln2pk?page=changeover
 ```
 
-The name is matched loosely, so `Röstung`, `röstung` and `rostung` all find the same page; an id wins over a name, and a subpage can be named too. That is a starting point, not an address: once the App is open it keeps the page to itself, and the link stays as it is. A reference that matches no page opens the first one.
+The name is matched loosely, so `Röstung`, `röstung` and `rostung` all find the same page; an id wins over a name, and a subpage can be named too. A [panel](../concepts/pages-and-app-actions.md#panels) opens over its page. A reference that matches no page opens the first one.
+
+The link works in a tab that already shows the App, and it is kept while a user signs in first, though not yet when they sign in with Google. From there the App keeps the page to itself: the address stays as it is while the user walks on, and a reload returns to the page they were on.
 
 ## Signing in
 
@@ -34,7 +36,7 @@ What a user has to do depends on the App's access mode, which you set in the App
 * **sign-up and a master password**: the password screen first, then the sign-in.
 * **invited users only**: sign-in only, for the people you invited.
 
-In these sign-in modes an App can let its users [sign in with their company account](../app-manager/users-and-access.md#signing-in-with-a-company-account) instead. The sign-in then asks for *Company email or username* and the password, and offers no **Forgot password?**, no sign-up and no Google button: the company directory keeps the accounts. A refusal says why: the login failed, the company account is not allowed to use this App, the company directory cannot be reached, or there were too many attempts.
+In these sign-in modes an App can let its users [sign in with their company account](../app-manager/users-and-access.md#signing-in-with-a-company-account) instead. The sign-in then asks for *Company email or username* and the password, says under its title to use the company account, and offers no sign-up and no Google button: the company directory keeps the accounts. **Forgot password?** answers that the company's IT resets a company password. A refusal says why: the login failed, the company account is not allowed to use this App, the company directory cannot be reached, or there were too many attempts and the user waits half an hour, so that the company account is not locked.
 
 The sign-in screens speak the App's language from the first paint, and an email link, such as a password reset or an invitation, lands on the App.
 

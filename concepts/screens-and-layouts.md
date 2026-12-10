@@ -47,17 +47,25 @@ A **pin** gives one screen its own value for one setting. Pin the font size on t
 
 Some settings are **pinned by nature**, because their right value depends on the screen: how many columns a grid shows, a font size, where a legend sits. These always belong to one screen.
 
-**Visibility** is pinned by nature on every widget. A widget hidden on the phone takes no space there, and hiding a group hides its children with it. That is how to drop a widget from the phone without deleting it.
+**Visibility** is pinned by nature on every widget. A widget hidden on the phone takes no space there, and hiding a group hides its children with it. That is how to drop a widget from the phone without deleting it. To show and hide a widget while the App runs, link a value to its [property `visible`](widgets-and-links.md#show-and-hide-by-a-value).
 
 A child of a [group](groups-and-tiles.md) has no pins: inside a tile, everything is the same on every screen.
 
-Pages and the navigation menu pin the same way. A page's height is pinned by nature. The menu pins nothing by nature, so bottom tabs on the phone and a drawer on the desktop is one shared menu type plus one pin.
+Pages and the navigation menu pin the same way. A page's height is pinned by nature, and so is the size of a [panel](pages-and-app-actions.md#panels): give it one on every screen you serve. The menu pins nothing by nature, so bottom tabs on the phone and a drawer on the desktop is one shared menu type plus one pin.
 
 ## How tall a page is
 
 A page is as tall as one screen unless you say otherwise. Scroll only where the content cannot fit, such as a long form or a list of days, and then the page ends where its content ends.
 
 A **left menu** shares the width with the page: a 240 pixel menu on the desktop leaves the page about 1680 pixels, and a widget placed past that edge is cut off. A **drawer** takes no width: it adds a burger button in the top corner, and the page keeps the full width underneath.
+
+## Rows that become empty
+
+When a value hides a widget, the page closes the rows that widget alone covered: everything below moves up, and the page gets shorter. When the widget shows again, the rows open. So an error line costs no space while there is no error, and a section of the page can fold: link `visible` of everything in the section to one value.
+
+Rows stay open where another widget still shows in them, such as a neighbour beside the hidden one or a card behind it. Put the card's `visible` on the same value, and it goes too. Space you left empty yourself stays. A sticky widget does not move.
+
+In the App Builder this happens in a test run. While the App is stopped, every widget stays where you put it.
 
 ## Sticky widgets
 

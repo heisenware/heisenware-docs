@@ -62,6 +62,9 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
   **Now:** A browser window is a client of its own: its values, its variables and a page or action switched by a value are that window's. What a user's windows share lives in a `<client>` instance, which stays one per user, or in a backend instance keyed by `$USER`.
   *The records cannot show this one: check it yourself.*
 
+* **Was:** A constructor created a shared instance whose name begins with `__` and six hex characters (`__0a1b2c`), typed or from data. Its agent dropped it at its next restart: that shape is a per-user instance's name.
+  **Now:** A constructor refuses such a name. A shared instance takes another name; one instance per user is named with `<client>`.
+
 * **Was:** An error handler's payload was `{ message, cause }`, `cause` as the function threw it.
   **Now:** It is `{ message, cause, originalPayload }`, `cause` the reason as text: a modifier that read into it (`x.cause.code`) reads `x.originalPayload.cause`.
 
@@ -71,6 +74,9 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 * **Was:** The tablet screens were 768x1024 and 1024x768.
   **Now:** They are 800x1280 and 1280x800; an import centres a v92 tablet layout on them.
   *The records cannot show this one: check it yourself.*
+
+* **Was:** A release took every function the App Builder's backend takes: a flow could call a function that builds an App on the Variables, Endpoints or Themes of a release, its own App's or another's (`define`, `update`, `rename`, `remove`, `applyData`, `reveal`), and the release wrote the change into its records.
+  **Now:** A release takes what runs an App: every read, `Executor.trigger` and `setInputValue`, the endpoints' `trigger`, `triggerWith`, `setInput1` to `setInput10`, `getInput1` to `getInput10`, `getOutput` and `getStatus`, and `Application.reportClient`; no request creates or deletes an instance. Any other function answers `Could not find function` in the deployed App, while Test in the App Builder still runs it. A flow writes a runtime variable by an output or extension, and calls another App through its endpoints.
 
 ## Widgets and pages
 
@@ -127,8 +133,23 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 * **Was:** A group's row handed its members values alone: a command bound to a member (a form's `readOnly` and `disabled`, a data list's `searchValue`, a button's `done`, a toast's `message`) never ran, the other commands ran by their value, and a button's `disable` lost against its setting at the mount.
   **Now:** A member takes a command from its row as every widget takes one: it runs when the row hands it a new value, the first one included, after the setting at the mount. A row binding of a command that did nothing acts now: take it out with `set_group_bindings` where it must not act.
 
+* **Was:** A chat message's `content` was read as HTML: tags in it took effect - a link, a picture, a handler that runs -, beside `**bold**` and line breaks. So were a chart point's argument, value and tag and a timeline's category in their tooltips.
+  **Now:** They are text: HTML in them shows as written. A chat message's only markup is `**bold**` and line breaks. A flow that wrote HTML into a chat message or into what a tooltip shows writes text.
+
+* **Was:** A text box showed its `htmlText` as written: event handlers (`onclick`, `onerror`) and `javascript:` links in it ran, frames in it (`<iframe>`, `<object>`, `<embed>`) loaded.
+  **Now:** It is cleaned before it shows: scripts, event handlers, script links and frames are taken out, and so are a link to a `data:` address, in a drawing `<use>`, `<animate>`, `<set>` and `<foreignObject>`, and an `id` that a document or a form has as a property (`title`, `body`, `links`). Everything else looks as written. What ran on a click is a button, an icon or an image with its click linked; an embedded page is an `iframe` widget, a file or a video a `mediaView`.
+
 * **Was:** Data tiles with `dataHandling.allowUpdating` kept the look of tiles that only show, and their text, number, date and select boxes and check boxes took no click or touch: only the keyboard, a switch, a slider and a calendar edited.
   **Now:** Tiles that edit draw their fields as boxes and take a click in each, as a data list's items do; every edit emits `onChange`. Tiles whose fields must only show: `allowUpdating: false`.
+
+* **Was:** A data list's `onDelete` always wrote the deleted item's `index`: its place in `data`, counted from 0 (the record's own `index` where it carries one). It never wrote the record's `id`.
+  **Now:** It writes the record's `id` where the records in `data` carry one, as the data grid does, and the `index` only where they carry none. Read the records that reach `data`. They carry no `id`: nothing to change. They carry one: a flow that takes the value as a place (`x[index]`, `filter((r, i) => i !== index)`, a lookup of the id by the place) takes it as the id.
+
+* **Was:** A form widget that edits spaced its fields and columns as the theme does; only a read-only one took the closer spacing of a data list's item, so switching `readOnly` moved its fields.
+  **Now:** A form spaces its fields as a data list's item does, editing or not: 10 px below each field and none above, half the theme's gap between columns. A form whose `height` was set for the wider spacing ends in free space: lower its `height`.
+
+* **Was:** A chart, pie chart, polar chart, timeline or sankey whose plot had too little room - mostly a chart of several panes, or a small one on a phone - left out its outside legend, then its title, axis titles and axis labels, without a word.
+  **Now:** Every part is drawn as set and takes its room from the plot: where a plot now looks cramped, give the widget more height on that screen (a chart: enough for each pane).
 
 ## Databases
 
@@ -182,6 +203,25 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 
 * **Was:** A filter meant different things over one table and over several. Over several tables `[field, '=', null]` and `[field, '<>', null]` answered no rows, and `>` `>=` `<` `<=` compared a JSON key with text that is a number (`['orders.meta.total', '>', '100']`) by the alphabet. On one table a negated `>` `>=` `<` `<=` on a JSON key (`['!', ['meta.rank', '>', 1]]`) answered the rows it should leave out. A JSON key compared as a number ended the read where a row held text that is no number (`'n/a'`); on MySQL, MariaDB and SQLite that text counted as 0.
   **Now:** One table or several, on every database: null with `=` is IS NULL and with `<>` IS NOT NULL; a list as the value of `=` is IN; a JSON key is compared as a number against a number or a list of numbers and, with `>` `>=` `<` `<=`, against text that is a number; a key whose text is no number matches no number; a negation negates.
+
+* **Was:** A read over several tables answered flat rows, each column under its name: without `fields` every column of every table, so a name two tables have - each table's `id`, `createdAt`, `updatedAt` - came once, holding one table's value (on PostgreSQL, MySQL, SQL Server and SQLite the last named table's). `fields` naming two columns of one name (`['orders.id', 'customers.id']`) answered one of them. On MariaDB both reads were refused: `Error in results, duplicate field name ...`.
+  **Now:** A column comes under its name; one whose name another selected column or a table of the read has comes under its table: `{ total, name, orders: { id }, customers: { id } }`. Without `fields` a row holds every column of every table, so each table's `id`, `createdAt` and `updatedAt` are `row.orders.id`, `row.customers.id`: read them there.
+
+* **Was:** A key of digits in a filter's JSON path (`meta.tags.0`) was the key "0" on MySQL, MariaDB, SQL Server and SQLite, also where the value is a list; on PostgreSQL a minus and digits (`meta.tags.-1`) was a position from the end of a list. `between` and `notbetween` compared a key with numbers given as text (`['meta.rank', 'between', ['2', '10']]`) as text. Against true or false PostgreSQL read a key as a boolean: text such as `yes` or `t` matched true, other text ended the read; on the other databases `<>` with true or false matched a key that holds other text. `<>` with a list was refused.
+  **Now:** A key of digits is a position where the value is a list and a key where it is an object, on every database; a minus and digits is a key. `between` and `notbetween` compare a key as a number against numbers given as text, as `>` does. Against true or false a key is the text true or false: one that holds other text matches neither `=` nor `<>`. `<>` with a list is NOT IN.
+
+* **Was:** `limit: 0` read no row over one table on PostgreSQL, MySQL, MariaDB and SQLite, and every row on SQL Server and over several tables on every database; `'0'` over several tables read no row. Over several tables a limit or offset that is no whole number was read by its leading digits (`'5 rows'` was 5); over one table a limit given as text failed on MySQL and the database refused other text.
+  **Now:** A limit and an offset are a whole number, 0 or more, or text that is one, the same over one table and over several on every database: `limit: 0` reads no row. Anything else is refused: `Invalid limit "x": ...`. For every row leave `limit` out.
+
+* **Was:** A read over several tables read every text that starts with `{` or `[` and is JSON as JSON: a `text` field holding `{"foot":"left"}` came as an object, over one table as its text. A `json` field holding such text came as an object on PostgreSQL, MySQL and MariaDB, as JSON text on SQLite. On SQL Server a `json` field came as its value also where its text comes over one table.
+  **Now:** A row over several tables holds what each column holds, as over one table: a `json` field its value, any other field what it holds - text that looks like JSON is text. Where a flow reads keys of such text, parse it (`Tools.jsonParse`) or keep the value in a `json` field.
+
+* **Was:** A read over several tables answered a byte column's raw bytes; a read over one table answered `[binary, 1234 bytes]`.
+  **Now:** A byte column answers `[binary, 1234 bytes]`, over one table and over several: a row never carries bytes. A file a flow needs is kept as a file - its entry in a `file` field, its content in the file store (`Files.store`).
+
+* **Was:** On SQL Server a `json`, `file` or `files` field came as its text in every process but the one that defined the table - in a deployed App, and in the App Builder after a restart -, and a write of an object to it was refused (`string violation`).
+  **Now:** On SQL Server a `json`, `file` or `files` field is its value in every process, over one table and over several: `defineTable` marks its TEXT column with the extended property `hwFieldType`. A field whose column carries no mark - a table defined before v93-3, or made by SQL - is text, and refuses an object, until `defineTable` defines the table again. A flow that parsed the field's text takes its value.
+  *The records cannot show this one: check it yourself.*
 
 * **Was:** `onChange` heard the writes of the platform's row functions.
   **Now:** On PostgreSQL it calls once per row, for every write: a bulk insert and SQL included.
@@ -253,10 +293,16 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
   **Now:** They fail naming why, so the error handler runs: a check for an empty answer behind `fillTemplate` never holds. A value with a letter its font lacks is drawn whole in Roboto; what Roboto lacks too (an emoji) fails the fill, naming the variable and the characters; so does a variable handed an object: hand a picture's `base64`. A text variable made without a font is written in Roboto, not Helvetica.
 
 * **Was:** A PDF template's text and text variable printed their lines 24 pt apart, whatever their Line Height (`lineHeight`) said.
-  **Now:** The lines of a text stand its Line Height apart, in points from one line's foot to the next; a text without one keeps 24 pt. A text with a Line Height that runs over more than one line prints otherwise: check it in the template's preview, or clear its Line Height.
+  **Now:** The lines of a text stand its Line Height apart, in points from one line's foot to the next. A text with a Line Height that runs over more than one line prints otherwise: check it in the template's preview, or set its Line Height to 24.
 
 * **Was:** A turned element of a PDF template printed turned about another point than the Template editor turns its box: a picture, a PDF page and a text's background about their lower left corner, a text about the start of its first line. It printed beside its box.
   **Now:** Every element turns about the upper left corner of its box, as the Template editor shows it, and prints where its box stands. A turned element placed by where it printed, not by its box, prints elsewhere: check it in the template's preview and move its box.
+
+* **Was:** A PDF template's text of several lines had its first line centred between its box's top and bottom and the others below it, where they could run out of the box; without a Line Height (`lineHeight`) its lines stood 24 pt apart, whatever its font size.
+  **Now:** A text's lines stand as one block, centred between its box's top and bottom as a line of one is, and without a Line Height 1.2 times the font size apart. A text or text variable that prints more than one line - a line break, a line wider than its box, a value of several lines - prints its first line higher, and without a Line Height its lines at another spacing: check it in the template's preview with such a value. A Line Height of 24 keeps the old spacing.
+
+* **Was:** A PDF template's text and text variable printed without their empty lines: a blank line between two paragraphs, or at the start, was left out. A word wider than its box ran past the box's right edge.
+  **Now:** A text prints as written: an empty line is a line, and a word wider than its box breaks where it reaches the box's edge, the text behind it flowing on. A text or text variable with an empty line or a word wider than its box - a long number, a mail address, a value of such words - prints more lines, its first line higher: check it in the template's preview with such a value.
 
 ## Connectors
 
@@ -302,5 +348,11 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 
 * **Was:** The Process Simulations extension (`EnergySimulator`, `SiloSimulator`).
   **Now:** It is no longer offered: `SignalSimulator` with a preset (`energyMeter`, `silo`, `cncMachine`).
+
+* **Was:** A plain text read (`File.readTxt`, `File.read` of a .txt, a text read with `typeOverride` 'text/plain') decoded a file that is not UTF-8 by the encoding a detection guessed: Windows-1252 text often arrived as Cyrillic or Greek, a Cyrillic or Greek file arrived as written.
+  **Now:** Without `encoding` a byte order mark names UTF-8 or UTF-16, other UTF-8 reads as UTF-8 and the rest as Windows-1252. A file in another encoding is read with its WHATWG label in `encoding`: 'windows-1251', 'iso-8859-5', 'iso-8859-7'.
+
+* **Was:** `File.readTxt` (and `File.read` of a .txt) cleaned a text file as a document's text: every `|` became `"`, runs of blanks and tabs shrank to one, `&amp;` read `&`, curly quotes became straight ones, and a UTF-8 file with few characters beyond ASCII could arrive garbled.
+  **Now:** It answers the file as it is. Where a flow parsed the cleaned text, read the blanks, pipes, quotes and entities as the file holds them.
 
 <!-- /generated -->

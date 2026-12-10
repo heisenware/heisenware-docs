@@ -14,7 +14,7 @@ Two different things belong to a widget, and the difference matters:
 * A **property** can be linked. It is a value the widget shows, a value it hands over, or an event it fires. The widget's **General** tab lists them under *Receives* and *Emits*.
 * A **setting** is what you configure yourself: a colour, the number of columns, a scale. Settings are in the widget's other tabs.
 
-A widget's properties are exactly the ones its General tab lists. There are no hidden ones.
+A widget's properties are exactly the ones its General tab lists. There are no hidden ones. One of them is the same on every widget: `visible`, which [shows or hides it](#show-and-hide-by-a-value).
 
 ## The three kinds of link
 
@@ -37,6 +37,17 @@ Every link is a pair, and every cardinality is allowed:
 * one output is shown by several widgets;
 * several widgets write the same input, and the last write wins.
 
+## Show and hide by a value
+
+Every widget has the property `visible`. Link a value to it, and the widget shows while the value is true and is hidden while it is false: an error line that appears only when there is an error, a button that comes once the order is complete.
+
+* **Link it on the General tab.** Drop the output or the modifier on the row `visible`. Dropping it on the widget itself never links `visible`.
+* **Hidden until told otherwise.** While no value has arrived, the widget is hidden.
+* **A hidden widget keeps its state.** It takes no click, and a form keeps what was typed.
+* **The page closes the gap.** Rows of the page that only hidden widgets covered close up, and what is below moves up. See [Rows that become empty](screens-and-layouts.md#rows-that-become-empty).
+
+To hide several widgets together, link the same value to each of them, or to their group. The switch **Visible on** a screen is something else: it removes a widget from one screen for good, and no value brings it back there.
+
 ## Personal or shared
 
 What a user types or selects goes into that user's own [scope](scopes.md): their filter does not change anyone else's screen. Where the App is a kiosk or a team board and one person's choice is meant for everyone, set the widget to write to the shared scope instead.
@@ -49,10 +60,10 @@ The role of a widget is not decoration, it is meaning:
 
 | Kind | What it does | Examples |
 | --- | --- | --- |
-| **Display** | shows values | chart, data grid, value box, status lamp, gauge |
+| **Display** | shows values | chart, data grid, value box, status lamp, scheduler |
 | **Input** | takes something from the user | form, photo, signature, upload, barcode |
 | **Trigger** | starts something | button, icon, image |
-| **Layout** | holds other widgets and repeats them | [group](groups-and-tiles.md) |
+| **Layout** | holds other widgets | [group](groups-and-tiles.md), [page view](../reference/widgets/layout/page-view.md) |
 
 A click that must carry a value is a **button** that fires an executor whose input holds that value. Do not press a display widget's click into that service.
 
