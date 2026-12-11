@@ -24,7 +24,7 @@ https://acme.heisenware.cloud/app/acme.default/ln2pk?page=changeover
 
 The name is matched loosely, so `Röstung`, `röstung` and `rostung` all find the same page; an id wins over a name, and a subpage can be named too. A [panel](../concepts/pages-and-app-actions.md#panels) opens over its page. A reference that matches no page opens the first one.
 
-The link works in a tab that already shows the App, and it is kept while a user signs in first, though not yet when they sign in with Google. From there the App keeps the page to itself: the address stays as it is while the user walks on, and a reload returns to the page they were on.
+The link works in a tab that already shows the App, and it is kept while a user signs in first. From there the App keeps the page to itself: the address stays as it is while the user walks on, and a reload returns to the page they were on.
 
 ## Signing in
 
@@ -40,17 +40,18 @@ In these sign-in modes an App can let its users [sign in with their company acco
 
 The sign-in screens speak the App's language from the first paint, and an email link, such as a password reset or an invitation, lands on the App.
 
-* **Forgot password?** answers the same whether or not the address has an account. One address gets at most one reset email a minute and five an hour per App; a request beyond that gets the same answer and sends nothing.
+* **Forgot password?** answers the same whether or not the address has an account. One address gets at most one reset email a minute and five an hour per App; a request beyond that gets the same answer and sends nothing. On an installation that sends no email it says to ask whoever runs the App. For an invite-only App they get a link by [inviting the user again](../app-manager/users-and-access.md#inviting-users).
+* **Too many attempts**: after five wrong passwords within half an hour a user waits half an hour.
 * **An invitation** whose password the installation's rules refuse asks for another password and keeps the link working. Only a link that was used, replaced or ran out says it has expired.
 
-**Logging out** forgets the device's credentials, ends the session and starts the App afresh: a sign-in App lands on its sign-in screen, a master-password App asks again, an open App mints a new anonymous identity. There is no logout button unless you place one: drop the logout [App action](../concepts/pages-and-app-actions.md) onto a button.
+**Logging out** forgets the device's credentials, ends the session and starts the App afresh, in every window of that browser: a sign-in App lands on its sign-in screen, a master-password App asks again, an open App mints a new anonymous identity. There is no logout button unless you place one: drop the logout [App action](../concepts/pages-and-app-actions.md) onto a button.
 
 ## Which screen a device gets
 
 The Player draws one of the App's [screens](../concepts/screens-and-layouts.md), scaled into the window:
 
 * A **phone or tablet** chooses by what it is and how it is held: a phone upright draws Phone and turned sideways Laptop, a tablet upright draws Tablet and sideways Tablet rotated.
-* **Every other browser**, a PC or the panel at a machine, chooses by size: of the screens that fill enough of the window, the one that needs the least scaling.
+* **Every other browser**, a PC, the panel at a machine or a TV, chooses by size: of the screens that fill enough of the window, the one that needs the least scaling.
 * A screen you switched off is never drawn. The device falls back to the nearest one that is on.
 
 **Upright scrolls, landscape fits.** Phone and Tablet fill the width of the window and the page scrolls. Tablet rotated, Laptop and Desktop are fitted into the window whole, so a page meant as one screen stays one screen.
@@ -88,12 +89,21 @@ The Player says what is the matter instead of loading for ever, in the App's own
 * **Under maintenance**: a member has stopped the App in the App Manager. Starting it brings the Player on.
 * **This app is not available**, with the reason: it has not been released yet, the account's plan has expired, the platform holds no entry for it, or it takes no more new devices (see [App users and access](../app-manager/users-and-access.md#anyone-can-use-the-app)). The Player keeps asking in the background and comes on by itself when the reason is gone.
 * **This address does not lead to an app**: the workspace in the link does not exist. Check the link.
+* **This page cannot reach the platform**, with what to check: the server may still be starting, or a proxy or firewall lets no WebSocket connections through. The Player keeps trying and goes on by itself.
 
 ## When the connection goes
 
 A page that is already on screen stays as it is, with its last values, behind a shield that swallows clicks and keystrokes, so that nothing is pressed into the void on a terminal. A badge in the corner says *Restoring the connection* and when the values on screen are from. After half a minute the page dims and says it in the middle. When the connection returns, the page carries on.
 
 A new release ends the same way: the App notices it, clears its caches and reloads itself to the new version.
+
+## Printing a page
+
+The browser's print command, or a button with the **Print** [App action](../concepts/pages-and-app-actions.md), prints the whole page, as wide as the sheet and on as many sheets as it takes, without the menu and the Ask button. While a [panel](../concepts/pages-and-app-actions.md#panels) is open, the panel prints alone.
+
+## Maps from Google
+
+A map and an address search load from Google, which receives the user's IP address, so the App asks each user first. The browser remembers the yes for this App. Where consent is covered otherwise, a member switches the question off in the App's [General Settings](../app-manager/apps.md#general-settings).
 
 ## Reports, files and Ask
 

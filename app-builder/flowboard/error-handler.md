@@ -24,7 +24,7 @@ An object with three fields:
 * `cause`: the reason behind it, as text, where the error names one.
 * `originalPayload`: the error itself, for a modifier behind the handler. Outside the backend, in a widget or a toast, it arrives empty, so what people are to read must travel in `message` and `cause`.
 
-An error handler on an **event output** catches the failures of that output's own pipeline instead, and receives `message` and the value that was being worked on.
+A handler on the return hears of the failed call alone, not of a [modifier or filter that fails](../../concepts/extensions-branching-and-errors.md#errors) behind it. One on an **event output** catches the failures of that output's own pipeline instead, and receives `message` and the value that was being worked on.
 
 ## What to do with it
 
@@ -43,7 +43,7 @@ A failure that no handler takes does not vanish, but who notices depends on what
 * a run started by a trigger source swallows it: only the status and the log hold it;
 * a run that someone called, an [endpoint](../explorers/endpoints.md) among them, gives the error back to the caller;
 * a [subflow](../../concepts/subflows.md) call fails its caller at once, with the first failure no error handler took inside it;
-* inside a loop, a failing element becomes its error message in the list of results and the loop goes on;
+* inside a loop, a failing element becomes its error message in the list of results and the loop goes on. A loop over a subflow call fails as a whole;
 * a circle the engine halts runs no error handler, since its output would carry the circle on: the executor shows *runs in a circle*, and a [subflow](../../concepts/subflows.md) call waiting for it fails. See [Circles](../../concepts/triggers-and-wires.md#circles).
 
 A deployed App writes every failed call to its own log, with the executor and the message.

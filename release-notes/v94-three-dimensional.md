@@ -6,7 +6,7 @@ description: Unreleased
 
 <div align="left"><figure><img src="../.gitbook/assets/v94-three-dimensional.webp" alt="The Breaking Bad title as a 3D model on a floor, seen from above: two green tiles with Br and Ba, the remaining letters standing upright, a camper, two people in yellow and a tank under a sign that reads 99.1 % pure" width="563"><figcaption></figcaption></figure></div>
 
-v94 is about what your users see. Your plant appears in 3D, seven new widgets join the palette, dialogs open over a page, and the widgets you know do more. A few things look or behave differently: see [What to check in your Apps](v94-three-dimensional.md#what-to-check-in-your-apps).
+v94 is about what your users see. Your plant appears in 3D, seven new widgets join the palette, dialogs open over a page, and the widgets you know do more. The assistant leads newcomers to their first App, and its AI can run in the EU. A few things look or behave differently: see [What to check in your Apps](v94-three-dimensional.md#what-to-check-in-your-apps).
 
 ## Your plant in 3D
 
@@ -53,6 +53,26 @@ v94 is about what your users see. Your plant appears in 3D, seven new widgets jo
 
 * **Find a widget**: the widget menus of the [Page editor](../app-builder/page-editor.md#the-toolbar) show tiles, and the display widgets stand in groups with a search. **Delete** takes every selected widget.
 * **Test a dialog where it belongs**: in a test run a panel opens over its page, as in the App.
+
+## The assistant
+
+* **Your first App, with the assistant**: in the Heisenware cloud, a new account meets a conversation that ends in its first App: a few questions, your company's logo and colors, and the build starts by itself. It is on the house. See [Your first App](../app-manager/planning.md#your-first-app).
+* **The AI can run in the EU**: beside Claude by Anthropic in the USA, the assistant and Ask can run on GLM 5.3 at Hetzner in the EU. An owner of the account decides what the account may use, and each member picks for a new conversation. See [Where the AI runs](../assistant/README.md#where-the-ai-runs).
+* **The Assistant page**: **Planning** in the App Manager's menu is now [**Assistant**](../app-manager/planning.md), and **AI clients** is **MCP**.
+* **Credits where you spend them**: the message box shows what the account has left and what the last run cost.
+* **The Flowboard follows**: while the assistant builds, the board brings into view what it touches, until you move the board yourself.
+
+## Data and files
+
+* **Files stay with whom they concern**: what you hand the assistant, project notes and backups open to members only. A file an App uses also opens to whoever may open your Apps.
+* **Time series**: what was recorded is kept and read back right: daily values stand on their day, a text among the numbers no longer stops the downsampling, and large backups restore. See [Timeseries database](../reference/functions/storage/timeseries-database.md).
+* **Files in their own encoding**: text, CSV, HTML, Markdown and XML files keep their umlauts, also those written by Excel on Windows. See [File I/O](../reference/functions/connectors/file-i-o.md).
+* **Copied tables**: a duplicated table takes rows and reads like its original at once.
+
+## Running Apps
+
+* **Updates leave your Apps alone**: a running App runs on through a platform update and moves to the new version at its next start.
+* **A start that fails says so**: an App the platform cannot start or stop names the reason and is never shown as running.
 
 ## Fixes
 

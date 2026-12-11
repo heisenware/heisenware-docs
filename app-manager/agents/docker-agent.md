@@ -18,7 +18,7 @@ heisenware/docker-agent:v93-slim
 
 Both are built for `linux/amd64`, `linux/arm64` and `linux/arm/v7`. The tag is the platform version; use the one your platform runs.
 
-* **`v93`** carries every connector a container can hold: HTTP, trust store, ctrlX Data Layer, file, OS, InfluxDB, S7, OPC UA client and server, relational database, GraphQL, MQTT client, Zebra, serial, busylight, Heidenhain, MIP, Modbus, label, Allen-Bradley and the GPIO classes.
+* **`v93`** carries every connector a container can hold: HTTP, trust store, ctrlX Data Layer, file, OS, InfluxDB, S7, OPC UA client and server, relational database, GraphQL, MQTT client, Zebra, serial, busylight, Heidenhain, MIP, CAQ.Net, Modbus, label, Allen-Bradley and the GPIO classes.
 * **`v93-slim`** is the small image for a gateway with little room: HTTP, trust store, file, OS, S7, OPC UA client and server, MQTT client and Modbus. It also caps its heap at 128 MB.
 
 Every version is listed on [Docker Hub](https://hub.docker.com/r/heisenware/docker-agent).

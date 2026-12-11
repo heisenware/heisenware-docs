@@ -52,7 +52,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 <summary>Look &amp; feel</summary>
 
 * **Storage type**: File uploads into the workspace's file store and delivers a reference; buffer keeps the content in the value as base64, at most 64 kB altogether. Choices: File, Buffer.
-* **Button**: The button members press to scan, upload or take a photo.
+* **Button**: The button users press to scan, upload or take a photo.
   * **Button Text**: Label shown on the button; empty shows none.
   * **Icon**: Font Awesome class of an icon shown left of the label, e.g. fa-light fa-camera; empty shows none.
   * **Text Size**: Font size of the label in px. *Set per screen.*
@@ -61,7 +61,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Styling Mode**: Contained fills the button with its color, outlined draws only a border, text shows the label alone. Choices: Text, Contained, Outlined.
   * **Hover Text**: Tooltip shown while the pointer rests on the button; empty shows "Select a file", or "Take a photo", "Record sound" or "Record video" where the button opens that alone, in the app's language; the camera and recorder buttons beside the first button always show their own.
   * **Initially Disabled**: Starts the button greyed out and unclickable until a bound button value enables it.
-* **Restrictions**: Limits on the files members may add.
+* **Restrictions**: Limits on the files users may add.
   * **Allowed file types**: File categories the picker allows; empty allows every category. On phones and tablets Photo adds the camera, or alone replaces the picker with it. Sound recording and Video recording each add a recorder where they are ticked, never by an empty list: sound where the browser can record, video on phones and tablets. A device that cannot record shows the picker instead. Choices: Photo, Sound recording, Video recording, Text, Documents, Spreadsheets, Presentations, Images, Audio, Video, Archives, Web.
   * **Maximum number of files**: Number of files the widget holds; a larger selection takes the first ones, and the button disables once reached. With 1 the widget delivers that one file (for a file field), with more a list of files (for a files field).
   * **Aspect ratio**: Crops every added image to this width-to-height ratio, centered; original keeps the picture as it is. Choices: Original, 16/9, 4/3, 7/5 (DIN A4).

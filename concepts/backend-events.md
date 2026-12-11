@@ -43,6 +43,8 @@ An event arrives in the [scope](scopes.md) its subscription was declared in:
 * Declared at App start, it is the App's: what it triggers runs once for everyone, and every user sees the result.
 * Declared by a user's action, it is that user's: only that user's App reacts.
 
+So where each user filters the events by a selection of their own, give the event executor the page load as its only trigger. Each window then listens for itself, and its logic runs with its own values.
+
 ## Many devices, one executor
 
 Set the instance in the [address](executors-and-instances.md#addresses-where-a-call-goes) to `*`, and one event executor listens to every instance of the class, including those created later. Its first event output then names the instance that sent the event, and the event's own values follow. Twenty identical machines need one executor, not twenty.

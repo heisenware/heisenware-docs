@@ -16,7 +16,7 @@ A [self-hosted](../self-hosting/README.md) installation has one address, the one
 
 ## Its owner
 
-The member who creates the account is its first owner. Owners of the account reach every workspace, hold the plan and the billing, invite and remove members, and add and delete workspaces. An account always keeps at least one owner. See [Members](members.md) for how to make someone else one.
+The member who creates the account is its first owner. Owners of the account reach every workspace, hold the plan and the billing, invite and remove members, add and delete workspaces, and decide [where the account's AI runs](../assistant/README.md#where-the-ai-runs). An account always keeps at least one owner. See [Members](members.md) for how to make someone else one.
 
 ## Getting in
 

@@ -153,6 +153,7 @@ The [Heidenhain OPC UA](../reference/functions/connectors/heidenhain-opc-ua.md) 
 * `getStateInfo`, `getOperatingMode` and `getProgramInfo`: what the machine is doing right now.
 * `getToolInfo` and `getOperatingTimeInfo`: the tool in the spindle, and the running hours.
 * `getActiveErrors`: the alarms that stand, each with its number, text, cause and remedy.
+* `getAllToolNumbers` and `getToolData`: the [tool table](../reference/functions/connectors/heidenhain-opc-ua.md#tool-table), on NC software 17 or later.
 * `readVariable` and `readNode`: any node by its id or browse path, one or a list of them in one request. `writeVariable` writes one back.
 * `browseObjects` and `browseTncDirectory`: what the control offers, when you do not yet know the node.
 

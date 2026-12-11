@@ -26,7 +26,7 @@ Ask works as the user who asks, in one App:
 * **Shows and makes, this App only:** charts beside its answer, and reports to download.
 * **Nothing else.** Ask changes data only through an endpoint. It cannot change an App, a file or a setting; it says so and names who can, a member of the workspace.
 
-Everything Ask reads to answer travels with the conversation to the AI provider: in the App, the provider of the platform's assistant; from the user's own AI client, that client's provider. Tell your users so before you switch Ask on, and connect to a flow only the data they may see.
+Everything Ask reads to answer travels with the conversation to the AI provider: in the App, the one your account's [AI runs on](../assistant/README.md#where-the-ai-runs); from the user's own AI client, that client's provider. Tell your users so before you switch Ask on, and connect to a flow only the data they may see.
 
 ### Read-only, per database
 
@@ -65,12 +65,12 @@ A signed-in user of the App finds **Ask** at the bottom right of every page. It 
 * Before it runs an endpoint that needs the user's go, a card names the endpoint and its values: **Allow** or **Deny**.
 * A report comes as a card with **Download**.
 * A file Ask speaks of shows in its answer: a picture as a picture, any other file by its name. A click opens it.
-* With **Add a file** the user hands Ask files of their own, a photo of a part, a delivery note, up to five with a question. They go into the workspace's file store like a file from an upload widget; one that no row takes up is removed with the store's clean-up.
+* With the paperclip, or by dropping or pasting them, the user hands Ask files of their own, a photo of a part, a delivery note, up to five with a question. They go into the workspace's file store like a file from an upload widget; one that no row takes up is removed with the store's clean-up.
 * **Stop** ends a running question; what was done so far is kept. **New conversation** starts afresh.
 
 The conversation stays with the user and the App, also when the tab closes during a question, until they start a new one. When a user is removed from the App or deleted, their conversation goes with them.
 
-Ask in the App spends the workspace's credits, each run booked to its App. When none are left, Ask says so and a member tops them up. A self-hosted installation counts no credits: with your own Anthropic key for the assistant, Ask's runs cost what Anthropic charges on that key; without one it offers only the user's own AI client.
+Ask in the App spends the workspace's credits, each run booked to its App. When none are left, Ask says so and a member tops them up. A self-hosted installation counts no credits: with an AI key of your own for the assistant, Ask's runs cost what its provider charges on that key; without one it offers only the user's own AI client.
 
 ## From your own AI
 
@@ -84,7 +84,7 @@ Members copy it in the App's access settings; users find it in the App, in the A
 
 The client then has the user's Ask, with the same reach as in the App, except that no panel draws charts there: for something to look at, Ask makes a report. A file Ask speaks of comes as a link that the App's own page opens after sign-in. It spends the user's own AI subscription, not the workspace's credits. An endpoint that needs the user's go runs only after they agree in the chat. Not every plan of every AI client can add a custom connector (see [Your AI plan decides](ai-clients.md#your-ai-plan-decides)).
 
-The connections show in **AI clients** in the App Manager for the workspace's owners, as _Ask in app &lt;app id&gt;_; **Disconnect** ends one at once. A connection unused for 90 days ends by itself, and a user holds at most 20.
+The connections show under **MCP** in the App Manager for the workspace's owners, as _Ask in app &lt;app id&gt;_; **Disconnect** ends one at once. A connection unused for 90 days ends by itself, and a user holds at most 20.
 
 ## Endpoints: ask the user first
 

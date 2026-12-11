@@ -89,7 +89,7 @@ None.
 
 #### Output
 
-Returns `'disconnected'`, `'connecting'`, or `'connected'`.
+Returns `'disconnected'`, `'connecting'`, or `'connected'`. A link the PLC dropped still counts as `'connected'`: the next read or write builds it again.
 
 ### `delete`
 

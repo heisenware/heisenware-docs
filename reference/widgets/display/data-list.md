@@ -137,7 +137,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Maximum**: Highest value the editor accepts; empty sets no limit. Only when Editor widget is Number.
   * **Show keypad**: Opens a large keypad on screen when the field is tapped or clicked, for touch terminals and gloved hands; the device's own keyboard stays closed, a hardware keyboard still types. OK writes the number, held to Minimum and Maximum; Cancel or a tap outside keeps the value. Only when Editor widget is Number.
   * **Precision**: Decimal places shown for the value, exactly: 2 shows 4.50 and 4.00, 0 whole numbers. Only when Editor widget is Number.
-  * **Currency**: Three-letter ISO 4217 code, e.g. EUR, that formats the value as money; empty shows a plain number. Only when Editor widget is Number.
+  * **Currency**: Three-letter ISO 4217 code in capitals, e.g. EUR, that formats the value as money; empty shows a plain number. Only when Editor widget is Number.
   * **Handle large numbers**: Abbreviates large numbers (12K, 3M). Only when Editor widget is Number.
   * **Date type**: Kind of value the picker edits: a date, a time of day or both. Choices: Date only, Time only, Date & time. Only when Editor widget is Date/Time.
   * **Format description**: How the display format is chosen: preset picks a named format, explicit composes one from its parts. Choices: Use preset, Explicit. Only when Editor widget is Date/Time.
@@ -148,16 +148,16 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Selection**: The options show as buttons side by side. One: the value is the pressed option's value, null while none is pressed. Several: the value is a list of the pressed options' values. Choices: One option, Several options. Only when Editor widget is Segmented choice (buttons).
   * **Unit**: Unit of the value, which is a number, never a text or a time of day: 90 in minutes, 1.5 in hours and 5400 in seconds all show 1:30 h. Typed as hours and minutes (1:30); a number without a colon is hours. Choices: Minutes, Hours, Seconds. Only when Editor widget is Duration (hours and minutes).
   * **Show seconds**: Shows and takes seconds too (1:30:15 h); off, the value shows rounded to the minute. Only when Editor widget is Duration (hours and minutes).
-  * **Allow selecting parents**: Lets members pick an option that has options under it; off, only the options at the ends of the hierarchy can be picked. Only when Editor widget is Tree select (options in a hierarchy).
+  * **Allow selecting parents**: Lets users pick an option that has options under it; off, only the options at the ends of the hierarchy can be picked. Only when Editor widget is Tree select (options in a hierarchy).
   * **Enable searching**: Shows a search box above the tree that filters its options. Only when Editor widget is Tree select (options in a hierarchy).
   * **Language**: Language the text is highlighted as. JSON also checks that the text parses: a text that does not is marked invalid. The value is the text either way. Choices: Plain text, JSON, YAML, JavaScript. Only when Editor widget is Code (JSON, YAML, JavaScript).
-  * **Restrictions**: Limits on the files members may add. Only when Editor widget is Media.
+  * **Restrictions**: Limits on the files users may add. Only when Editor widget is Media.
     * **Allowed file types**: File categories the picker allows; empty allows every category. On phones and tablets Photo adds the camera, or alone replaces the picker with it. Sound recording and Video recording each add a recorder where they are ticked, never by an empty list: sound where the browser can record, video on phones and tablets. A device that cannot record shows the picker instead. Choices: Photo, Sound recording, Video recording, Text, Documents, Spreadsheets, Presentations, Images, Audio, Video, Archives, Web. Only when Editor widget is Media.
     * **Maximum number of files**: Number of files the field holds; a larger selection takes the first ones, and the button disables once reached. With 1 (the default) the value is that one file's entry, null while empty (a file field); with more a list of entries (a files field). Only when Editor widget is Media.
     * **Aspect ratio**: Crops every added image to this width-to-height ratio, centered; original keeps the picture as it is. Choices: Original, 16/9, 4/3, 7/5 (DIN A4). Only when Editor widget is Media.
     * **Resolution**: Shrinks every added image to a longest side of 640 (preview), 1920 (balanced) or 2560 px (high), re-encoded as JPEG; original keeps it. Choices: Original, Preview, Balanced, High. Only when Editor widget is Media.
   * **Thumbnail size**: Height of the preview in px. Only when Editor widget is Media.
-  * **Allow uploading**: Lets members add files and take them off where the record is edited: the value is then a file's entry, or a list of entries (see Restrictions). Off, the field only shows its file. Only when Editor widget is Media.
+  * **Allow uploading**: Lets users add files and take them off where the record is edited: the value is then a file's entry, or a list of entries (see Restrictions). Off, the field only shows its file. Only when Editor widget is Media.
 
 </details>
 
@@ -176,7 +176,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Data handling**: Selection, search, editing, deletion and reordering of items.
   * **Selection mode**: none, single or multiple; a change emits onSelectionChange with the clicked item (single) or the items just added (multiple). Choices: None, Single, Multiple.
   * **Allow searching**: Adds a search box above the list that matches text in the visible fields.
-  * **Allow updating**: Lets members edit the fields of an item; every edit emits the change.
+  * **Allow updating**: Lets users edit the fields of an item; every edit emits the change.
   * **Allow deleting**: Lets users delete items; deleting emits onDelete with the item's id, or its index where the records carry none.
   * **Allow reordering**: Lets users put the items in order: an item is dragged by its handle, or moved with Shift and an arrow key while the list has the focus. Each move emits onReorder with every item in the new order; the list shows that order until the data arrives again. No item moves while a search filters the list.
 

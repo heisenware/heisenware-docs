@@ -65,15 +65,15 @@ None.
 
 #### Output
 
-Returns the drive's size in gigabytes and in percent:
+Returns the drive's size in gigabytes and in percent, each number as text:
 
 ```json
 {
-  "totalGb": "930.85",
-  "usedGb": "450.20",
-  "freeGb": "480.65",
-  "usedPercentage": 48.37,
-  "freePercentage": 51.63
+  "totalGb": "930.9",
+  "usedGb": "450.2",
+  "freeGb": "480.7",
+  "usedPercentage": "48.4",
+  "freePercentage": "51.6"
 }
 ```
 

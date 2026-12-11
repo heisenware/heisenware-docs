@@ -41,7 +41,7 @@ Every widget also receives **`visible`**, which [shows or hides it](../../../con
 
 **`onClick`** (switches to a page): Switches to the linked page when the icon is clicked.
 
-**`onClick`** (runs an App action): Runs the linked app action (logout, reload, back) when the icon is clicked.
+**`onClick`** (runs an App action): Runs the linked app action when the icon is clicked.
 
 {% endtab %}
 

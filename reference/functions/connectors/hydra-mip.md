@@ -10,7 +10,8 @@ This connector requires [instance creation](README.md#instance-creation) before 
 * **Ids are text**: order, operation, workplace, person and badge numbers keep leading zeros. Store them as strings.
 * **`fields`**: it replaces the columns in `read`, `getOrder` and `getResources`, and it adds to the default columns in `getOrders`, `getOperations`, `getWorkplaces` and `getPersons`.
 * **Filters**: `{ orderId: 'JR150702' }` for equality, `['field', 'in', ['V', 'L']]` for anything else, or a list of conditions joined by `'and'`. Operators are `=` `<>` `>` `>=` `<` `<=` `in` `between` `contains` `startswith` `endswith`, or MIP's own names (`EQUAL`, `GT`, `LIKE`, `EQUAL_OR_NULL`). MIP has no OR: read twice and merge.
-* **Silent gaps**: MIP answers a column it does not know with empty values and ignores a filter on a name that is no filter parameter, both without an error. `getReadableFields` and `getReadParameters` tell you the names that work. The rows a user may see are limited by the responsibility areas of the MIP user, also without an error.
+* **Filterable fields**: a filter takes any field the service returns. What MIP itself does not filter by, the connector applies to the rows. A name the service neither filters by nor returns is refused.
+* **Silent gaps**: MIP answers a column it does not know with empty values, without an error. `getReadableFields` tells you the names that work. The rows a user may see are limited by the responsibility areas of the MIP user, also without an error.
 
 ## Connection and lifecycle
 
@@ -181,7 +182,7 @@ Returns `true` on success. Throws an error if the transaction fails.
 
 ### `read`
 
-Queries records from a given service with options for filtering and field selection. `<Service>` reads the service's own list; `<Service>.<method>` reads another of its list methods, such as `MaterialMovement.listStock`.
+Queries records from a given service with options for filtering and field selection. `<Service>` reads the service's own list; `<Service>.<method>` reads another of its list methods, such as `MaterialMovement.listStock`. A method whose name does not begin with `list` is refused: `create`, `update`, `delete`, `execute` and `rawServiceCall` reach those.
 
 #### Parameters
 
@@ -293,7 +294,7 @@ Returns an object mapping camelCase attributes to their lowercase data types. Ma
 
 ### `getReadParameters`
 
-Queries the schema parameters available for retrieval from a service.
+Lists the names MIP itself filters a read of the service by. A read takes a filter on its other fields too, see [`read`](hydra-mip.md#read).
 
 #### Parameters
 
@@ -301,7 +302,7 @@ Queries the schema parameters available for retrieval from a service.
 
 #### Output
 
-Returns an object mapping readable camelCase fields to their lowercase data types.
+Returns an object mapping each camelCase name to its data type.
 
 ### `getUpdateParameters`
 
@@ -363,7 +364,7 @@ Without a `filter` this reads every order of the plant, with its operations, com
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>options</code></td><td><code>filter</code></td><td>Filters the orders to retrieve. Evaluates an array or object expression.</td><td>any</td></tr><tr><td></td><td><code>fields</code></td><td>Appends custom attributes to the default return payload.</td><td>array</td></tr><tr><td></td><td><code>includeOperations</code></td><td>Includes corresponding operations. Default true.</td><td>boolean</td></tr><tr><td></td><td><code>includeComponents</code></td><td>Includes related component requirements. Default true.</td><td>boolean</td></tr><tr><td></td><td><code>includeProductionResources</code></td><td>Includes related tool records. Default true.</td><td>boolean</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>options</code></td><td><code>filter</code></td><td>Filters the orders to retrieve. Evaluates an array or object expression.</td><td>any</td></tr><tr><td></td><td><code>fields</code></td><td>More fields to read. Each begins with <code>order</code>, <code>ordertype</code>, <code>operation</code>, <code>component</code> or <code>productionresource</code>, which says where it belongs; any other is refused.</td><td>array</td></tr><tr><td></td><td><code>includeOperations</code></td><td>Includes corresponding operations. Default true.</td><td>boolean</td></tr><tr><td></td><td><code>includeComponents</code></td><td>Includes related component requirements. Default true.</td><td>boolean</td></tr><tr><td></td><td><code>includeProductionResources</code></td><td>Includes related tool records. Default true.</td><td>boolean</td></tr></tbody></table>
 
 #### Example
 
@@ -568,7 +569,7 @@ Reads workplaces and machines. This high-level convenience function applies defa
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="200">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>options</code></td><td><code>filter</code></td><td>Additional user-defined filters.</td><td>any</td></tr><tr><td></td><td><code>fields</code></td><td>Restricts the evaluation to specific columns.</td><td>array</td></tr><tr><td></td><td><code>includeStatusAssignments</code></td><td>Includes corresponding status assignments. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>includeGroups</code></td><td>Includes corresponding capacity groups. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>skipNull</code></td><td>When true, omits null attributes from the return value. Default false.</td><td>boolean</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="200">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>options</code></td><td><code>filter</code></td><td>Additional user-defined filters.</td><td>any</td></tr><tr><td></td><td><code>fields</code></td><td>More fields to read, beside the default ones.</td><td>array</td></tr><tr><td></td><td><code>includeStatusAssignments</code></td><td>Includes corresponding status assignments. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>includeGroups</code></td><td>Includes corresponding capacity groups. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>skipNull</code></td><td>When true, omits null attributes from the return value. Default false.</td><td>boolean</td></tr></tbody></table>
 
 #### Output
 
@@ -592,7 +593,7 @@ Retrieves personnel details and aggregates data from multiple MIP-HR services in
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="200">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>options</code></td><td><code>filter</code></td><td>Filters for the person list.</td><td>any</td></tr><tr><td></td><td><code>fields</code></td><td>Specific fields to retrieve for the person.</td><td>array</td></tr><tr><td></td><td><code>includeQualifications</code></td><td>Includes assigned qualifications. Default true.</td><td>boolean</td></tr><tr><td></td><td><code>includeAssignments</code></td><td>Includes current workplace assignments. Default true.</td><td>boolean</td></tr><tr><td></td><td><code>includeClockingStatus</code></td><td>Includes live attendance data. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>skipNull</code></td><td>When true, omits null attributes from the return value. Default false.</td><td>boolean</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="200">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>options</code></td><td><code>filter</code></td><td>Filters for the person list.</td><td>any</td></tr><tr><td></td><td><code>fields</code></td><td>More fields to read. Each begins with <code>person</code>; any other is refused.</td><td>array</td></tr><tr><td></td><td><code>includeQualifications</code></td><td>Includes assigned qualifications. Default true.</td><td>boolean</td></tr><tr><td></td><td><code>includeAssignments</code></td><td>Includes planned workplace assignments. Default true.</td><td>boolean</td></tr><tr><td></td><td><code>includeClockingStatus</code></td><td>Includes live attendance data. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>skipNull</code></td><td>When true, omits null attributes from the return value. Default false.</td><td>boolean</td></tr></tbody></table>
 
 #### Example
 

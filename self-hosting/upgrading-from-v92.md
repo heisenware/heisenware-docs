@@ -23,9 +23,9 @@ Up to v92, the `docker-compose.yml` of a release package carried every secret of
     cd heisenware-onprem-<version>
     ./install.sh
     ```
-4. Confirm the prompts. The installer stops the platform, writes a full backup, loads the new images, moves the installation into its new folder, migrates your secrets into `.env`, and starts the new version through `start.sh`.
+4. Asked where to update, answer `2`: the installation moves into its new folder. Then confirm the prompts that follow. The installer stops the platform, writes a full backup, loads the new images, moves the installation, migrates your secrets into `.env`, and starts the new version through `start.sh`.
 
-The old folder keeps its files. Its `docker-compose.yml` is renamed to `docker-compose.yml.moved`, and a note, `INSTALLATION-MOVED.txt`, says where the installation went. To keep the installation where it is instead, run `./install.sh --dir <the v92 folder>`, at this upgrade and at every later update (see [An installation in another folder](install.md#an-installation-in-another-folder)).
+The old folder keeps its files. Its `docker-compose.yml` is renamed to `docker-compose.yml.moved`, and a note, `INSTALLATION-MOVED.txt`, says where the installation went. To keep the installation where it is instead, answer `1`, at this upgrade and at every later update (see [An installation in another folder](install.md#an-installation-in-another-folder)).
 
 That is all. The platform comes up with your existing data, users, and Apps.
 
@@ -47,7 +47,7 @@ Run these in the installation's new folder (`cd /opt/heisenware`).
     ./start.sh status
     ```
 
-    Every line should read `ok` or `default`. A line marked `missing` names a value you have to add to `.env` before running `./start.sh` again. On an on-premise installation a missing mail password only warns: the platform starts without it, and sends no mail.
+    The lines should read `ok` or `default`. `missing` is fine for the mail password, the AI keys and the Stripe keys; without the mail password the platform sends no mail. Any other line marked `missing` names a value you have to add to `.env` before running `./start.sh` again.
 * Sign in with your existing administrator account; your Apps and connected devices are where you left them.
 *   Optionally renew the platform's internal secrets, now that rotating them is a one-liner. The command writes fresh values into `.env` and restarts the affected services:
 

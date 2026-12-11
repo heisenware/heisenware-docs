@@ -80,7 +80,7 @@ Every widget also receives **`visible`**, which [shows or hides it](../../../con
 
 </details>
 
-**`rowFilter`** (from an output, `object`): Pre-sets the row filter: one entry per column.
+**`rowFilter`** (from an output, `object`): Pre-sets the row filter: one entry per column. It is where the filter starts on each visit: the user may change or clear it, and a new value applies again.
 
 <details>
 
@@ -108,7 +108,7 @@ Every widget also receives **`visible`**, which [shows or hides it](../../../con
 
 </details>
 
-**`headerFilter`** (from an output, `object`): Pre-selects header-filter values: one value or an array of values per column.
+**`headerFilter`** (from an output, `object`): Pre-selects header-filter values: one value or an array of values per column. It is where the filter starts on each visit: the user may change or clear it, and a new value applies again. `false`, `0` and empty select nothing; in an array `false` and `0` are values: `[false]`.
 
 <details>
 
@@ -156,10 +156,10 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Data field**: Key of the row field the column shows.
   * **Column name**: Header text of the column; empty derives it from the data field.
   * **Visibility**: visible shows the column, detail moves it into the expandable row detail, hidden hides it but keeps it in the column chooser, removed drops it. Choices: Visible, Detail, Hidden, Removed.
-  * **Editing**: optional lets members edit the value, required refuses to save without one, insertOnly takes the value when a row is added - the new row is not saved without one - and locks it from then on (a natural key), disabled locks the value, hidden leaves it out of the edit form and locks it in place. Choices: Optional, Required, Insert only, Disabled, Hidden.
+  * **Editing**: optional lets users edit the value, required refuses to save without one, insertOnly takes the value when a row is added - the new row is not saved without one - and locks it from then on (a natural key), disabled locks the value, hidden leaves it out of the edit form and locks it in place. Choices: Optional, Required, Insert only, Disabled, Hidden.
   * **Width**: Width of the column in px; empty sizes it to its content (or evenly, with column auto width off).
   * **Pinned**: Pins the column to the left or right edge so it stays while the grid scrolls sideways; the row buttons follow to the right edge. Choices: Not pinned, Left, Right.
-  * **Initial sort**: Sorts the rows by this column when the grid opens; members can still re-sort. Choices: None, Ascending, Descending.
+  * **Initial sort**: Sorts the rows by this column when the grid opens; users can still re-sort. Choices: None, Ascending, Descending.
   * **Footer summary**: Shows a total for this column in the footer, formatted like the column: sum, average, minimum, maximum or the count of values. Choices: None, Sum, Average, Minimum, Maximum, Count.
   * **Editor widget**: Editor used for the value; also sets the column format (number, date) or preview (media). Choices: Text, Text area, Number, Slider, Date/Time, Date range, Calendar, Dropdown, Tags, Checkbox, Switch, Color, Rating (stars), Segmented choice (buttons), Duration (hours and minutes), Tree select (options in a hierarchy), Position (where the device is), Rich text (formatted text), Code (JSON, YAML, JavaScript), Media.
   * **Show as**: How the cell shows the value: value as the column formats it, bar as a bar between the bar minimum and maximum (the value is a number), lamp as a lamp in the color mapped to the value, trend as a trend line (the value is a list of numbers). A bar, a lamp or a trend line only shows: the column does not edit in its cell - in the edit form a bar or a lamp column edits as the value it is -, and sorting, filtering and search work on the value, as grouping, the summaries and the export do. Choices: Value, Bar, Lamp, Trend line.
@@ -169,7 +169,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Default value**: Value a new row starts with in this column. Only when Editor widget is Number.
   * **Show keypad**: Opens a large keypad on screen when the field is tapped or clicked, for touch terminals and gloved hands; the device's own keyboard stays closed, a hardware keyboard still types. OK writes the number, held to Minimum and Maximum; Cancel or a tap outside keeps the value. Only when Editor widget is Number.
   * **Precision**: Decimal places shown in the cell and its editor, exactly: 2 shows 4.50 and 4.00, 0 whole numbers. Only when Editor widget is Number.
-  * **Currency**: Three-letter ISO 4217 code, e.g. EUR, that formats the value as money; empty shows a plain number. Only when Editor widget is Number.
+  * **Currency**: Three-letter ISO 4217 code in capitals, e.g. EUR, that formats the value as money; empty shows a plain number. Only when Editor widget is Number.
   * **Handle large numbers**: Abbreviates large numbers in the cell (12K, 3M); the editor keeps the full number. Only when Editor widget is Number.
   * **Date type**: Kind of value in the column: a date, a time of day or both; sets the picker and the column type. Choices: Date only, Time only, Date & time. Only when Editor widget is Date/Time.
   * **Format description**: How the display format is chosen: preset picks a named format, explicit composes one from its parts. Choices: Use preset, Explicit. Only when Editor widget is Date/Time.
@@ -180,17 +180,17 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Selection**: The options show as buttons side by side. One: the value is the pressed option's value, null while none is pressed. Several: the value is a list of the pressed options' values. Choices: One option, Several options. Only when Editor widget is Segmented choice (buttons).
   * **Unit**: Unit of the value, which is a number, never a text or a time of day: 90 in minutes, 1.5 in hours and 5400 in seconds all show 1:30 h. Typed as hours and minutes (1:30); a number without a colon is hours. Choices: Minutes, Hours, Seconds. Only when Editor widget is Duration (hours and minutes).
   * **Show seconds**: Shows and takes seconds too (1:30:15 h); off, the value shows rounded to the minute. Only when Editor widget is Duration (hours and minutes).
-  * **Allow selecting parents**: Lets members pick an option that has options under it; off, only the options at the ends of the hierarchy can be picked. Only when Editor widget is Tree select (options in a hierarchy).
+  * **Allow selecting parents**: Lets users pick an option that has options under it; off, only the options at the ends of the hierarchy can be picked. Only when Editor widget is Tree select (options in a hierarchy).
   * **Enable searching**: Shows a search box above the tree that filters its options. Only when Editor widget is Tree select (options in a hierarchy).
   * **Language**: Language the text is highlighted as. JSON also checks that the text parses: a text that does not is marked invalid. The value is the text either way. Choices: Plain text, JSON, YAML, JavaScript. Only when Editor widget is Code (JSON, YAML, JavaScript).
-  * **Restrictions**: Limits on the files members may add. Only when Editor widget is Media.
+  * **Restrictions**: Limits on the files users may add. Only when Editor widget is Media.
     * **Allowed file types**: File categories the picker allows; empty allows every category. On phones and tablets Photo adds the camera, or alone replaces the picker with it. Sound recording and Video recording each add a recorder where they are ticked, never by an empty list: sound where the browser can record, video on phones and tablets. A device that cannot record shows the picker instead. Choices: Photo, Sound recording, Video recording, Text, Documents, Spreadsheets, Presentations, Images, Audio, Video, Archives, Web. Only when Editor widget is Media.
     * **Maximum number of files**: Number of files the field holds; a larger selection takes the first ones, and the button disables once reached. With 1 (the default) the value is that one file's entry, null while empty (a file field); with more a list of entries (a files field). Only when Editor widget is Media.
     * **Aspect ratio**: Crops every added image to this width-to-height ratio, centered; original keeps the picture as it is. Choices: Original, 16/9, 4/3, 7/5 (DIN A4). Only when Editor widget is Media.
     * **Resolution**: Shrinks every added image to a longest side of 640 (preview), 1920 (balanced) or 2560 px (high), re-encoded as JPEG; original keeps it. Choices: Original, Preview, Balanced, High. Only when Editor widget is Media.
   * **Thumbnail size**: Height of the preview in the cell in px. Only when Editor widget is Media.
-  * **Allow uploading**: Lets members add files and take them off where the record is edited: the value is then a file's entry, or a list of entries (see Restrictions). Off, the field only shows its file. Only when Editor widget is Media.
-  * **Media type**: File kind of the cell (png, jpeg, svg, pdf); set, the cell shows a preview and loses sorting, filtering, search and export; empty shows no preview. Choices: PNG, JPEG, SVG, PDF, No preview. Only when Editor widget is Media.
+  * **Allow uploading**: Lets users add files and take them off where the record is edited: the value is then a file's entry, or a list of entries (see Restrictions). Off, the field only shows its file. Only when Editor widget is Media.
+  * **Media type**: File kind of the cell (png, jpeg, gif, webp, svg, pdf); set, the cell shows a preview and loses sorting, filtering, search and export; empty shows no preview. Choices: PNG, JPEG, GIF, WebP, SVG, PDF, No preview. Only when Editor widget is Media.
   * **Is central element**: Shows the media large and full width in the edit form. Only when Editor widget is Media.
   * **Bar minimum**: Value at which the bar is empty. Only when Show as is Bar.
   * **Bar maximum**: Value at which the bar is full. Only when Show as is Bar.
@@ -206,8 +206,8 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 <summary>Look &amp; feel</summary>
 
 * **Appearance**: Layout and styling of the grid.
-  * **Paging mode**: virtual loads rows as the member scrolls; standard splits them into pages with a pager below. Choices: Infinite scrolling, Paged view. *Set per screen.*
-  * **Detail mode**: How detail columns show under an expanded row: horizontal as a nested table, vertical as a card with labels above values. Where updating is allowed members edit them in either, each change saved at once, whatever the editing mode. Choices: Table, Card.
+  * **Paging mode**: virtual loads rows as the user scrolls; standard splits them into pages with a pager below. Choices: Infinite scrolling, Paged view. *Set per screen.*
+  * **Detail mode**: How detail columns show under an expanded row: horizontal as a nested table, vertical as a card with labels above values. Where updating is allowed users edit them in either, each change saved at once, whatever the editing mode. Choices: Table, Card.
   * **Detail card columns**: Columns for the fields of the detail card: 1 stacks them, auto fits as many as the width allows. Choices: Auto, 1, 2, 3, 4, 5, 6. *Set per screen.*
   * **Custom content size**: Font size of cell values, filter inputs and editors in px; empty keeps the theme's. *Set per screen.*
   * **Custom label size**: Font size of column headers and popup titles in px; empty keeps the theme's. *Set per screen.*
@@ -219,24 +219,24 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Column auto width**: Sizes each column to its content; off, the columns share the width evenly. *Set per screen.*
   * **Wrap long text**: Wraps cell text onto several lines instead of cutting it off.
   * **Empty text**: Text shown when there are no rows; empty says it in the app's language (No data), a space shows none.
-* **Data display**: What members can do with the rows: select, sort, group, filter, search.
+* **Data display**: What users can do with the rows: select, sort, group, filter, search.
   * **Selection mode**: none, single (click selects one row) or multiple (checkboxes); a change emits onSelectionChange with the row or the rows. Choices: None, Single, Multiple.
-  * **Allow column reordering**: Lets members drag column headers to reorder the columns. *Set per screen.*
-  * **Allow column resizing**: Lets members drag header edges to resize the columns. *Set per screen.*
-  * **Allow column pinning**: Lets members pin columns to the left or right edge from the header menu. *Set per screen.*
+  * **Allow column reordering**: Lets users drag column headers to reorder the columns. *Set per screen.*
+  * **Allow column resizing**: Lets users drag header edges to resize the columns. *Set per screen.*
+  * **Allow column pinning**: Lets users pin columns to the left or right edge from the header menu. *Set per screen.*
   * **Allow column choosing**: Adds a column chooser button to show or hide columns.
-  * **Allow multiple column sorting**: Lets members sort by several columns at once; off, sorting one column replaces the previous sort.
-  * **Allow grouping**: Shows the group panel, so members drag headers into it to group rows, plus an expand/collapse all button.
+  * **Allow multiple column sorting**: Lets users sort by several columns at once; off, sorting one column replaces the previous sort.
+  * **Allow grouping**: Shows the group panel, so users drag headers into it to group rows, plus an expand/collapse all button.
   * **Allow searching**: Adds a search box to the toolbar that filters rows by text.
-  * **Allow row filtering**: Adds a filter row under the headers with an input per column.
-  * **Allow header filtering**: Adds a funnel icon to each header that filters by a searchable list of the column's values.
-  * **Allow filter building**: Shows the filter panel below the grid, where members build and edit combined filters.
+  * **Allow row filtering**: Adds a filter row under the headers with an input per column. A filter linked to rowFilter is where it starts: the user may change or clear it.
+  * **Allow header filtering**: Adds a funnel icon to each header that filters by a searchable list of the column's values. A filter linked to headerFilter is where it starts: the user may change or clear it; false, 0 and empty in it filter nothing.
+  * **Allow filter building**: Shows the filter panel below the grid, where users build and edit combined filters.
   * **Show item count**: Shows the row count in a footer under the first visible column.
 * **Data editing**: Adding, editing and deleting rows, and what the change events carry.
-  * **Mode**: cell saves each cell as it is left, batch collects cell edits until the member saves them all, row edits a whole row inline, form expands the row into a form inside the grid with Save and Cancel under it (give the grid the height for the form, or the member scrolls to the buttons), popup opens a full-screen form. Choices: Cell, Batch, Row, Form, Popup.
+  * **Mode**: cell saves each cell as it is left, batch collects cell edits until the user saves them all, row edits a whole row inline, form expands the row into a form inside the grid with Save and Cancel under it (give the grid the height for the form, or the user scrolls to the buttons), popup opens a full-screen form. Choices: Cell, Batch, Row, Form, Popup.
   * **Start editing on**: In cell and batch mode: a click or a double click opens the cell editor; double click keeps a click free for selecting the row. Choices: Click, Double click.
   * **Allow adding**: Adds a toolbar button that inserts a row; saving it emits onInsert with the new row.
-  * **Allow updating**: Lets members edit rows; saving emits onChange with the whole row and the changes applied.
+  * **Allow updating**: Lets users edit rows; saving emits onChange with the whole row and the changes applied.
   * **Allow deleting**: Adds a delete button to each row; deleting emits onDelete with the row's id (or index).
   * **Delete confirmation text**: Question asked before a row is deleted; empty asks the default question in the app's language. Batch mode asks none: the row is marked and deleted with the save.
   * **Delete confirmation title**: Heading of the delete confirmation; empty shows none.

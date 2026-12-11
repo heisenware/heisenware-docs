@@ -33,6 +33,6 @@ Where several Apps write the same data under a rule, such as "an order may only 
 
 ## Planning a suite
 
-A suite is worth planning before it is built. That is what the Manager's [planning](../app-manager/planning.md) seat is for: the documents and requirements go in, and what comes out is each App's identity, its devices, its language and its look, plus the notes that carry the decisions. Building then happens in each App's Builder.
+A suite is worth planning before it is built. That is what the [Assistant page](../app-manager/planning.md) of the App Manager is for: the documents and requirements go in, and what comes out is each App's identity, its devices, its language and its look, plus the notes that carry the decisions. Building then happens in each App's Builder.
 
 What a plan cannot invent, and what you will be asked for: each App's name and its one-sentence role, the devices it runs on (they become its [screens](screens-and-layouts.md)), its language, its navigation, and the corporate design.

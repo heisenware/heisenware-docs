@@ -10,7 +10,7 @@ VRPC (Variadic Remote Procedure Call) makes the classes of one program callable 
 
 You need it when you bring your own code to the platform. Everything else the platform hides.
 
-The platform runs **VRPC 3.18** for JavaScript. The family:
+The platform runs **VRPC 3.21** for JavaScript. The family:
 
 * **Node.js and the browser**: [vrpc-js](https://github.com/heisenware/vrpc-js)
 * **C++**: [vrpc-hpp](https://github.com/heisenware/vrpc-hpp)
@@ -63,12 +63,12 @@ module.exports = Calculator
 {% step %}
 ### Offer it
 
-Register the class and serve it under an agent name.
+Register the class by its path, so that VRPC reads its JSDoc too, and serve it under an agent name.
 
 ```javascript
 const { VrpcAdapter, VrpcAgent } = require('vrpc')
 
-VrpcAdapter.register(require('./calculator'))
+VrpcAdapter.register('./calculator')
 
 new VrpcAgent({
   domain: 'acme.default',
@@ -155,6 +155,8 @@ Every message under a workspace begins with that workspace's domain, `<account>.
 | the agents you install | your [native, Docker and LXC agents](../../concepts/agents-and-where-code-runs.md) and your [add-ons](../custom-add-ons.md), each under its own name |
 
 An App's own values live on singleton instances. In the Builder they carry the App's id: `variables-<appId>` and `endpoints-<appId>` of the classes `Variables` and `Endpoints` on `builder-backend`. In a release the same records are served under the well-known names `variables` and `endpoints` on `app-backend-<appId>`, so that code outside the platform can address them without knowing an id. `themes` works the same way.
+
+A released App's agent takes only what runs the App: reads, and triggering executors and endpoints with their inputs. A function that builds or changes the App, `define` or `update` of `Variables` for example, fails with `Could not find function`, and no client creates or deletes an instance there.
 
 Instance names are global per agent and only per agent: the builder backend and a released App hold instances of the same name, and they are different objects. Always name the agent.
 

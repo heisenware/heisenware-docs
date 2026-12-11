@@ -76,7 +76,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Scan mode**: Single writes the first code read and closes the camera; multiple collects codes until the check button writes them as an array. Choices: Single, Multiple.
 * **Hardware scanner**: Takes what a hardware scanner types as a scan, written as a camera scan is: while the page shows and no field has the focus, a burst of fast keys that ends with the suffix. Typing by hand stays as it is. Of two widgets with it on one page, the one on top takes the scan. In multiple mode a scan joins the list, written at once while the camera is closed.
 * **NFC tags**: Android, Chrome only: a Read tag button beside the scan button starts the device's NFC reader, and every tag held to the device writes its first text or URL record, else its serial number, until the page is left. Other browsers show no such button.
-* **Button**: The button members press to scan, upload or take a photo.
+* **Button**: The button users press to scan, upload or take a photo.
   * **Button Text**: Label shown on the button; empty shows none.
   * **Icon**: Font Awesome class of an icon shown left of the label, e.g. fa-light fa-camera; empty shows none.
   * **Text Size**: Font size of the label in px. *Set per screen.*

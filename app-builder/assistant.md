@@ -7,7 +7,7 @@ description: >-
 
 The assistant builds the App with you, on the Flowboard and the pages you are looking at. It lives in the Console, the panel at the bottom of the Builder.
 
-What the assistant is, what it may do and what it never does is in [The assistant](../assistant/README.md). Planning a set of Apps happens before this, in the Manager: see [Planning with the assistant](../app-manager/planning.md).
+What the assistant is, what it may do and what it never does is in [The assistant](../assistant/README.md). Planning a set of Apps happens before this, in the Manager: see [The Assistant page](../app-manager/planning.md).
 
 ## Where it is
 
@@ -16,7 +16,7 @@ What the assistant is, what it may do and what it never does is in [The assistan
 Type what you need and press Enter. Shift and Enter make a new line.
 
 {% hint style="info" %}
-The conversation belongs to you and to this App. Another member of the workspace has their own. The bin icon in the Console header, **Start a fresh conversation**, deletes it: a reload does not bring it back, and your other open tabs of this App start anew too. What you have built stays, and so do the project notes. The bin is grey while a run is on.
+The conversation belongs to you and to this App. Another member of the workspace has their own. **Start over**, the icon at the right of the Console header, forgets it and begins a new one, after asking you; your other open tabs of this App start anew too. What you have built stays, and so do the project notes.
 {% endhint %}
 
 ## What it sees
@@ -42,7 +42,7 @@ What the assistant should see is often somewhere else: a machine, a cabinet, a t
 
 The assistant can ask for photos too: it offers the code itself, and the phone lists what it would like to see.
 
-Is the machine with somebody else? **Copy link** and send it to them. The code works for a day and can only add files to this conversation: pictures and documents, up to 15 MB each. **Turn it off now** ends it sooner. [Planning](../app-manager/planning.md) has the same button.
+Is the machine with somebody else? **Copy link** and send it to them. The code works for a day and can only add files to this conversation: pictures and documents, up to 15 MB each. **Turn it off now** ends it sooner. The [Assistant page](../app-manager/planning.md) has the same button.
 
 ## It works in the open
 
@@ -52,7 +52,7 @@ Every step is in the feed. The tool calls between two messages fold into one lin
 
 A call that failed is a muted line under it, cut to one line; a click shows the whole message, a second folds it again. Most such failures are working steps the assistant reads and handles itself: a render that came too early, a lookup that found nothing, an argument it corrects on the next call. Red is kept for what stops the conversation and needs you: a run that failed, or an assistant that cannot start or take your message, says why in a red message, in a sentence.
 
-The Builder follows along. When the assistant writes to a page, it moves the canvas to that page and screen, pulses what it just made, and after a build tidies the executors it touched. If you move to another page or screen during a run, it leaves you where you are until your next message.
+The Builder follows along. When the assistant writes to a page, it moves the canvas to that page and screen, pulses what it just made, and after a build tidies the executors it touched and brings them into view on the Flowboard. If you move to another page or screen, or move the board yourself, it leaves you where you are until your next message.
 
 While a run is on, the line under the feed says what happens now: the kind of step in words, then its summary, for example *Checking the layout · page Start*, with a running clock. **Working** means it is thinking. The send button turns into a stop button while a run is on: press it and the run ends. A run outlives the tab it started in, so you can close the Builder and find it still going when you come back.
 
@@ -76,7 +76,7 @@ The card names the step and shows what it would do. Nothing runs until you appro
 
 ## Project notes
 
-The first time you open an App that planning prepared, a card offers the workspace's [project notes](../app-manager/planning.md): how many there are, how large, and the choice **Read them** or **Not now**. The assistant reads nothing until you say so, because a note read stays in the conversation's context for every later turn. You can ask for them at any time afterwards, and a fresh conversation offers the card again.
+Where the workspace has [project notes](../app-manager/planning.md#project-knowledge), a card offers them when you open the App: how many there are, how large, and the choice **Read them** or **Not now**. The assistant reads nothing until you say so, because a note read stays in the conversation's context for every later turn. You can ask for them at any time afterwards, and a fresh conversation offers the card again. Your [first App](../app-manager/planning.md#your-first-app) is the exception: its build starts by itself and knows what you decided.
 
 ## Reporting a platform defect
 
@@ -89,4 +89,4 @@ Nothing is sent unless you click. On an installation that talks to nobody, the b
 
 ## Where it is not available
 
-The assistant needs an AI key, which the installation provides. Where none is set, there is no Console in the Builder and no Assistant tab, and nothing in the Builder refers to it. The platform is fully usable by hand: that is what the rest of these pages describe.
+The assistant needs an AI key, from Anthropic or Hetzner, which the installation provides. Where none is set, there is no Console in the Builder and no Assistant tab, and nothing in the Builder refers to it. The platform is fully usable by hand: that is what the rest of these pages describe.

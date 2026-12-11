@@ -39,7 +39,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 <summary>Look &amp; feel</summary>
 
 * **Storage type**: File uploads each photo as JPEG into the workspace's file store and delivers a reference; buffer keeps it in the value as base64, at most 64 kB altogether. Choices: File, Buffer.
-* **Button**: The button members press to scan, upload or take a photo.
+* **Button**: The button users press to scan, upload or take a photo.
   * **Button Text**: Label shown on the button; empty shows none.
   * **Icon**: Font Awesome class of an icon shown left of the label, e.g. fa-light fa-camera; empty shows none.
   * **Text Size**: Font size of the label in px. *Set per screen.*

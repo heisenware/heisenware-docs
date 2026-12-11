@@ -6,12 +6,6 @@ This works for the Apps that have users, which are the ones whose access mode as
 
 You find the functions under **Utilities** > **Users** in the Functions explorer. This class provides static functions only and does not require an instance. The code class name is `Users`.
 
-{% hint style="warning" %}
-#### The answers carry secrets
-
-`getApplications` and `getApplication` answer an App's settings as they are stored, the master password among them, and `getUsers` answers each user's authentication token. Pick the fields you need with a [modifier](../../../app-builder/flowboard/modifier.md) before the value goes any further, and never link such an output to a widget.
-{% endhint %}
-
 ### `getApplications`
 
 Lists the Apps of the workspace.
@@ -22,7 +16,7 @@ None.
 
 #### Output
 
-Returns an array of App objects, one per App of the workspace, each with its `id` and the App's stored settings: `appId`, `appName`, `domain`, `accessMode`, `locale` and the rest. Throws an error when the user directory cannot be reached.
+Returns an array of App objects, one per App of the workspace, each with its `id` and the App's stored settings: `appId`, `appName`, `domain`, `accessMode`, `locale` and the rest. `hasMasterPassword` tells whether the App has a master password; the password itself is never in the answer. Throws an error when the user directory cannot be reached.
 
 ### `getApplication`
 
@@ -64,7 +58,6 @@ Returns an array of user objects containing profile and status details. Returns 
     "lastName": "Morales",
     "userId": "a1b2c3...",
     "picture": "https://...",
-    "authenticationToken": "kY7x...",
     "roles": ["admin"],
     "lastLogin": 1678886400000,
     "active": true,

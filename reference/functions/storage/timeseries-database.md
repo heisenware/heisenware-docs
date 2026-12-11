@@ -16,7 +16,7 @@ Every workspace has an InfluxDB of its own, the instance `internal-influx`. It i
 {% hint style="info" %}
 #### Direct data recording with the recorder
 
-The quickest way to record data is the [recorder](../../../app-builder/flowboard/recorder.md). Click the `+` on any output or modifier and choose it. It writes every value into `internal-influx` by itself, with no further executor in the flow.
+The quickest way to record data is the [recorder](../../../app-builder/flowboard/recorder.md). Click the `+` on any output or modifier and choose it. It writes every value into `internal-influx` by itself, with no further executor in the flow. It records in every run: a test in the App Builder writes into the same measurement as the deployed App.
 {% endhint %}
 
 ## Connecting an external database
@@ -58,6 +58,10 @@ You never see the `+` buckets in the software. They are the internal stages of t
 #### How writing works
 
 Write operations send data to the raw (`H+`) bucket automatically. Background tasks then process the data. For example, every 5 minutes a task extracts raw data from `H+`, calculates the mean, minimum, maximum, and count, and saves a summary point to the `D+` bucket.
+
+* **Only numbers are summarized.** Text and true/false in an object stay in `H+` for a day and are gone after that; on their own they are not stored at all. To keep them, write into a bucket with a fixed retention.
+* **A window carries the time of its end.** The points from 02:05 to 02:10 stand in `D+` as 02:10. A day ends at midnight UTC, a week on Thursday.
+* **A window is summarized once, when it ends.** A point that arrives later, from a replay or an import, stays in `H+` for its day and reaches no summary. Bring a history into a bucket that keeps it long enough, such as `F`.
 
 #### How reading works
 
@@ -108,7 +112,7 @@ During downsampling, the pipeline preserves four key statistics for each window:
 
 Connecting to an InfluxDB of your own writes nothing into it. It is read as it is, with its own buckets and measurements, so a database that belongs to someone else stays untouched. Reading, `query`, `describe` and `readRows` work at once.
 
-Writing needs the tiers, because there is nowhere else to write: `writePoint`, `writePoints`, `writeDownsampled`, `updatePoint`, `generateFakeInfluxData`, `importData` and `reset` fail with a message saying so. [`adoptLadder`](timeseries-database.md#adoptladder) creates them, or pass `ladder: true` when you create the instance.
+Writing needs the tiers, because there is nowhere else to write: `writePoint`, `writePoints`, `writeDownsampled`, `updatePoint`, `generateFakeInfluxData`, `importData` and `reset` fail with a message saying so. [`adoptLadder`](timeseries-database.md#adoptladder) creates them, or pass `ladder: true` when you create the instance. From then on each new connection sets the tasks active again, also one you paused in InfluxDB.
 
 {% hint style="warning" %}
 Creating the tiers writes buckets and tasks into a database that may belong to someone else, and nothing takes that back. It is your decision to make, not the platform's.
@@ -157,6 +161,8 @@ None.
 Returns `true` upon removal.
 
 ## Writing data
+
+A write answers at once. The point is in the database, and in a read, a few seconds later (see `flushInterval` in [`create`](timeseries-database.md#create)).
 
 ### `writePoint`
 
@@ -252,7 +258,7 @@ Returns `true` when the points are accepted for buffered writing. Throws an erro
 
 Writes numeric data or multi-field objects to the high-frequency bucket (`H+`) for automatic downsampling.
 
-When you pass an object containing both numbers and strings (such as `{ speed: 120, status: "running" }`), the system retains the full object in the raw `H+` bucket for debugging, but only aggregates numeric fields into long-term historical buckets. The pipeline drops non-numeric fields (such as strings and booleans) during downsampling and logs a warning.
+When you pass an object containing both numbers and strings (such as `{ speed: 120, status: "running" }`), the system retains the full object in the raw `H+` bucket for debugging, but only aggregates numeric fields into long-term historical buckets. The pipeline drops non-numeric fields (such as strings and booleans) during downsampling.
 
 #### Parameters
 
@@ -285,7 +291,7 @@ When you query a measurement containing multiple fields and do not specify a tar
 
 #### Parameters
 
-<table><thead><tr><th width="133.33349609375">Input</th><th width="148.7037353515625">Key</th><th width="377.036865234375">Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>bucket</code></td><td></td><td>The name of the bucket to query.</td><td>string</td></tr><tr><td><code>measurement</code></td><td></td><td>The name of the measurement.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>field</code></td><td>The specific field to isolate (such as <code>cycle_time</code>). If omitted, the function returns all fields as an object.</td><td>string</td></tr><tr><td></td><td><code>start</code></td><td>The earliest time to include (such as <code>-12h</code>, <code>-7d</code>, or <code>2025-01-01T00:00:00Z</code>). Default <code>-1y</code>.</td><td>string</td></tr><tr><td></td><td><code>stop</code></td><td>The latest time to include. Default <code>now()</code>.</td><td>string</td></tr><tr><td></td><td><code>limit</code></td><td>Limits the result to the first n data points.</td><td>integer</td></tr><tr><td></td><td><code>offset</code></td><td>Skips the first n data points after sorting. Needs <code>limit</code>.</td><td>integer</td></tr><tr><td></td><td><code>tail</code></td><td>Limits the result to the last n data points.</td><td>integer</td></tr><tr><td></td><td><code>sortDesc</code></td><td>Sorts by time descending before <code>limit</code> and <code>offset</code> when set to <code>true</code>. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>every</code></td><td>The duration of time windows for aggregation (such as <code>15m</code>).</td><td>string</td></tr><tr><td></td><td><code>func</code></td><td>The aggregation function applied per window (such as <code>mean</code>, <code>sum</code>, <code>count</code>, or <code>last</code>). Default <code>mean</code>.</td><td>string</td></tr><tr><td></td><td><code>tags</code></td><td>Reads only the series carrying these tag values. See <a href="timeseries-database.md#tags-and-series">Tags and series</a>.</td><td>object</td></tr><tr><td></td><td><code>withTags</code></td><td>Keeps the series apart when set to <code>true</code>: every row then carries the tags of its point, and a window has a row per series. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>difference</code></td><td>Calculates differences between readings when set to <code>true</code>. Set to <code>nonNegative</code> to ignore counter resets. Default <code>false</code>.</td><td>any</td></tr><tr><td></td><td><code>fillPrevious</code></td><td>Carries the last known value forward into empty time windows when set to <code>true</code>. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>cumulativeSum</code></td><td>Keeps a running total across the selected time range when set to <code>true</code>. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>derivativeUnit</code></td><td>Calculates the rate of change per given unit (such as <code>1m</code> for per-minute rates).</td><td>string</td></tr><tr><td></td><td><code>timeout</code></td><td>Milliseconds after which the query is cancelled and the call fails.</td><td>integer</td></tr></tbody></table>
+<table><thead><tr><th width="133.33349609375">Input</th><th width="148.7037353515625">Key</th><th width="377.036865234375">Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>bucket</code></td><td></td><td>The name of the bucket to query.</td><td>string</td></tr><tr><td><code>measurement</code></td><td></td><td>The name of the measurement.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>field</code></td><td>The specific field to isolate (such as <code>cycle_time</code>). If omitted, the function returns all fields as an object.</td><td>string</td></tr><tr><td></td><td><code>start</code></td><td>The earliest time to include (such as <code>-12h</code>, <code>-7d</code>, or <code>2025-01-01T00:00:00Z</code>). Default <code>-1y</code>.</td><td>string</td></tr><tr><td></td><td><code>stop</code></td><td>The latest time to include. Default <code>now()</code>.</td><td>string</td></tr><tr><td></td><td><code>limit</code></td><td>Limits the result to the first n data points.</td><td>integer</td></tr><tr><td></td><td><code>offset</code></td><td>Skips the first n data points after sorting. Needs <code>limit</code>.</td><td>integer</td></tr><tr><td></td><td><code>tail</code></td><td>Limits the result to the last n data points.</td><td>integer</td></tr><tr><td></td><td><code>sortDesc</code></td><td>Sorts by time descending before <code>limit</code> and <code>offset</code> when set to <code>true</code>. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>every</code></td><td>The duration of time windows for aggregation (such as <code>15m</code>). A window carries the time of its end: 02:05 to 02:06 reads as 02:06.</td><td>string</td></tr><tr><td></td><td><code>func</code></td><td>The aggregation function applied per window (such as <code>mean</code>, <code>sum</code>, <code>count</code>, or <code>last</code>). Default <code>mean</code>.</td><td>string</td></tr><tr><td></td><td><code>tags</code></td><td>Reads only the series carrying these tag values. See <a href="timeseries-database.md#tags-and-series">Tags and series</a>.</td><td>object</td></tr><tr><td></td><td><code>withTags</code></td><td>Keeps the series apart when set to <code>true</code>: every row then carries the tags of its point, and a window has a row per series. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>difference</code></td><td>Calculates differences between readings when set to <code>true</code>. Set to <code>nonNegative</code> to ignore counter resets. Default <code>false</code>.</td><td>any</td></tr><tr><td></td><td><code>fillPrevious</code></td><td>Carries the last known value forward into empty time windows when set to <code>true</code>. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>cumulativeSum</code></td><td>Keeps a running total across the selected time range when set to <code>true</code>. Default false.</td><td>boolean</td></tr><tr><td></td><td><code>derivativeUnit</code></td><td>Calculates the rate of change per given unit (such as <code>1m</code> for per-minute rates).</td><td>string</td></tr><tr><td></td><td><code>timeout</code></td><td>Milliseconds after which the query is cancelled and the call fails.</td><td>integer</td></tr></tbody></table>
 
 #### Tags and series
 
@@ -322,7 +328,7 @@ answers one row per series and window:
 
 Timeseries databases often contain thousands of individual points. To visualize this data effectively, group the points into larger time windows and summarize them. Two parameters control this:
 
-* `every`: The size of the time window (such as `1h`, `15m`, or `1d`).
+* `every`: The size of the time window (such as `1h`, `15m`, or `1d`). A window carries the time of its end. Windows are cut in UTC: a day ends at midnight UTC, a week on Thursday. For the days of your plant, see the second example of [`query`](timeseries-database.md#query).
 * `func`: The calculation applied to the points within each window.
 
 #### Available functions
@@ -363,7 +369,7 @@ Find the maximum value reached per reporting period over the last 30 days:
 
 ```yaml
 # bucket
-D
+M
 # measurement
 motor_temperature
 # options
@@ -482,11 +488,11 @@ Returns an array of objects, each containing a `date` (ISO timestamp) and a `val
 
 ### `readDownsampled`
 
-Reads downsampled data by automatically stitching together details across downsampling buckets (raw `H+` for recent data, aggregated `D+`/`W+`/`M+`/`Y+` for older data).
+Reads downsampled data by automatically stitching together details across downsampling buckets (raw `H+` for recent data, aggregated `D+`/`W+`/`M+`/`Y+` for older data). A summarized window carries the time of its end.
 
 #### Parameters
 
-<table><thead><tr><th width="132.4072265625">Input</th><th width="93.1480712890625">Key</th><th width="400.70361328125">Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>measurement</code></td><td></td><td>The name of the measurement.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>field</code></td><td>The specific field to extract. Default <code>value</code>.</td><td>string</td></tr><tr><td></td><td><code>aggFunc</code></td><td>The statistic returned as the main value (such as <code>mean</code> or <code>max</code>). Default <code>mean</code>.</td><td>string</td></tr><tr><td></td><td><code>start</code></td><td>The earliest time to include. Default <code>-1y</code>.</td><td>string</td></tr><tr><td></td><td><code>stop</code></td><td>The latest time to include. Default <code>now()</code>.</td><td>string</td></tr><tr><td></td><td><code>limit</code></td><td>Limits the result to the first n points.</td><td>integer</td></tr><tr><td></td><td><code>tail</code></td><td>Limits the result to the last n points.</td><td>integer</td></tr><tr><td></td><td><code>tags</code></td><td>Filters by tags.</td><td>object</td></tr><tr><td></td><td><code>withTags</code></td><td>Keeps the series apart when set to <code>true</code>: every row then carries the tags of its point, and <code>limit</code> and <code>tail</code> apply to all rows together. Default false. See <a href="timeseries-database.md#tags-and-series">Tags and series</a>.</td><td>boolean</td></tr></tbody></table>
+<table><thead><tr><th width="132.4072265625">Input</th><th width="93.1480712890625">Key</th><th width="400.70361328125">Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>measurement</code></td><td></td><td>The name of the measurement.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>field</code></td><td>The field to read. Default <code>value</code>, where a plain number is stored. A measurement of objects needs the name of one of its fields: without it the read answers nothing.</td><td>string</td></tr><tr><td></td><td><code>aggFunc</code></td><td>The statistic returned as the main value (such as <code>mean</code> or <code>max</code>). Default <code>mean</code>.</td><td>string</td></tr><tr><td></td><td><code>start</code></td><td>The earliest time to include. Default <code>-1y</code>.</td><td>string</td></tr><tr><td></td><td><code>stop</code></td><td>The latest time to include. Default <code>now()</code>.</td><td>string</td></tr><tr><td></td><td><code>limit</code></td><td>Limits the result to the first n points.</td><td>integer</td></tr><tr><td></td><td><code>tail</code></td><td>Limits the result to the last n points.</td><td>integer</td></tr><tr><td></td><td><code>tags</code></td><td>Filters by tags.</td><td>object</td></tr><tr><td></td><td><code>withTags</code></td><td>Keeps the series apart when set to <code>true</code>: every row then carries the tags of its point, and <code>limit</code> and <code>tail</code> apply to all rows together. Default false. See <a href="timeseries-database.md#tags-and-series">Tags and series</a>.</td><td>boolean</td></tr></tbody></table>
 
 #### Example
 
@@ -527,12 +533,28 @@ Executes a raw Flux query string for complex database operations. It works on a 
 
 <table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>flux</code></td><td></td><td>The raw Flux query string.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>limit</code></td><td>Stops reading after this many rows. A result of exactly this many rows may have been cut.</td><td>integer</td></tr><tr><td></td><td><code>timeout</code></td><td>Milliseconds after which the query is cancelled and the call fails.</td><td>integer</td></tr></tbody></table>
 
-#### Example
+#### Examples
+
+**Example 1: The last hour of a measurement**
 
 ```yaml
 # flux
 from(bucket:"my-bucket") |> range(start: -1h) |> filter(fn: (r) => r._measurement == "cpu")
 ```
+
+**Example 2: Daily averages in the plant's time zone**
+
+```yaml
+# flux
+import "timezone"
+option location = timezone.location(name: "Europe/Berlin")
+from(bucket: "M")
+  |> range(start: -7d)
+  |> filter(fn: (r) => r._measurement == "press" and r._field == "powerKw")
+  |> aggregateWindow(every: 1d, fn: mean, createEmpty: false, timeSrc: "_start")
+```
+
+Each row carries the local midnight the day began at, in `_time`.
 
 #### Output
 
@@ -628,7 +650,7 @@ Unregisters change handlers. Call it without parameters to remove all handlers a
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>measurement</code></td><td>An optional measurement to unsubscribe from.</td><td>string</td></tr><tr><td><code>handlerId</code></td><td>An optional specific handler ID returned by <code>subscribeToChange</code>.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>measurement</code></td><td>An optional measurement to unsubscribe from.</td><td>string</td></tr><tr><td><code>handlerId</code></td><td>An optional specific handler ID returned by <code>subscribeToChange</code>. It is enough on its own.</td><td>string</td></tr></tbody></table>
 
 #### Output
 
@@ -681,7 +703,7 @@ This permanently deletes the measurement data. You cannot undo this action.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="94.0738525390625">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>bucket</code></td><td></td><td>The name of the bucket.</td><td>string</td></tr><tr><td><code>measurement</code></td><td></td><td>The name of the measurement to delete.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>start</code></td><td>The start time. Default <code>1970-01-01T00:00:00Z</code>.</td><td>string</td></tr><tr><td></td><td><code>stop</code></td><td>The end time. Default is the current time.</td><td>string</td></tr><tr><td></td><td><code>tags</code></td><td>Deletes only the points carrying these tag values.</td><td>object</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="94.0738525390625">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>bucket</code></td><td></td><td>The name of the bucket.</td><td>string</td></tr><tr><td><code>measurement</code></td><td></td><td>The name of the measurement to delete.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>start</code></td><td>The start time as a full timestamp; a duration such as <code>-1h</code> is refused. Default <code>1970-01-01T00:00:00Z</code>.</td><td>string</td></tr><tr><td></td><td><code>stop</code></td><td>The end time as a full timestamp. Default is the current time.</td><td>string</td></tr><tr><td></td><td><code>tags</code></td><td>Deletes only the points carrying these tag values.</td><td>object</td></tr></tbody></table>
 
 #### Example
 
@@ -691,7 +713,7 @@ D
 # measurement
 test_data
 # options
-start: -1h
+start: '2026-10-01T06:00:00Z'
 ```
 
 #### Output
@@ -700,7 +722,7 @@ Returns `true` when the deletion succeeds.
 
 ### `deletePoint`
 
-Deletes one data point, named by its timestamp and, where several series carry that time, by its tags.
+Deletes one data point, named by its timestamp and, where several series carry that time, by its tags. Without `tags` the point of every series at that time goes.
 
 {% hint style="danger" %}
 #### Irreversible action
@@ -718,7 +740,7 @@ Returns `true` when the deletion succeeds.
 
 ### `updatePoint`
 
-Rewrites one data point: the original is deleted and the new data written at the same timestamp. A point has no identity of its own in a time series, so there is no update in place.
+Rewrites one data point: the original is deleted and the new data written at the same timestamp. A point has no identity of its own in a time series, so there is no update in place: give all of its fields, also those that stay. Data the database does not take, such as text in a field of numbers, is refused before the original is deleted.
 
 #### Parameters
 
@@ -796,7 +818,7 @@ Returns how many points went where and the time range they cover: `{ written, fr
 
 ### `listBuckets`
 
-Retrieves all available buckets in the connected organization.
+Retrieves all buckets of the connected organization, without InfluxDB's own (`_monitoring`, `_tasks`).
 
 #### Parameters
 
@@ -932,7 +954,7 @@ Returns the name of the created `.hwd` archive, without its path.
 
 ### `importData`
 
-Imports an archive an export wrote: every point as the archive holds it, its tags unchanged. The points are added to what the database already holds; nothing is cleared first.
+Imports an archive an export wrote: every point as the archive holds it, its tags unchanged. The points are added to what the database already holds; nothing is cleared first. Points older than their bucket keeps are left out.
 
 #### Parameters
 
@@ -940,4 +962,4 @@ Imports an archive an export wrote: every point as the archive holds it, its tag
 
 #### Output
 
-Returns `true` when the import completes.
+Returns `true` when the import completes. Where the database refuses points, everything else is imported and the call then fails with the reason.

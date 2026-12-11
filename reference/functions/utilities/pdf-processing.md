@@ -4,7 +4,7 @@ PDF processing builds PDFs and merges documents. It renders a PDF from a `pdfmak
 
 You find the functions under **Utilities** > **PDF Processing** in the Functions explorer. This class provides static functions only and does not require an instance. The code class name is `Pdf`.
 
-Each generator comes in two flavors. The `…File…` ones write the PDF to the shared volume and answer a file object (`path`, `name`, `type`, `lastModified`); the `…Buffer…` ones write nothing and answer the document as a base64 string. A path travels well inside the platform: the next executor reads the file where it lies. To keep a generated PDF with a table row, or to let a user download it, put it into the workspace's file store and keep the reference; see [Files, data and dates](../../../concepts/files-data-and-dates.md).
+Each generator comes in two flavors. The `…File…` ones write the PDF to the shared volume and answer a file object (`path`, `name`, `type`, `size`, `lastModified`); the `…Buffer…` ones write nothing and answer the document as a base64 string. A path travels well inside the platform: the next executor reads the file where it lies. To keep a generated PDF with a table row, or to let a user download it, put it into the workspace's file store and keep the reference; see [Files, data and dates](../../../concepts/files-data-and-dates.md).
 
 ### `mergeDocuments`
 
@@ -38,7 +38,7 @@ Creates a new PDF file from a structured JSON object that follows the `pdfmake` 
 
 #### Output
 
-Returns a file object on the volume: `path`, `name`, `type` and `lastModified`.
+Returns a file object on the volume: `path`, `name`, `type`, `size` and `lastModified`.
 
 #### Example
 
@@ -87,7 +87,7 @@ Converts an HTML string into a new PDF file.
 
 #### Output
 
-Returns a file object on the volume: `path`, `name`, `type` and `lastModified`.
+Returns a file object on the volume: `path`, `name`, `type`, `size` and `lastModified`.
 
 #### Example
 

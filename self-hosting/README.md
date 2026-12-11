@@ -12,7 +12,7 @@ Heisenware runs in Heisenware's cloud or on your own servers. It is the same pla
 | **Reaching machines in your network** | through an [agent](../concepts/agents-and-where-code-runs.md) you install there | directly, as far as the host's own network reaches |
 | **Updates** | Heisenware deploys them | you run the installer when you want the new version |
 | **Plan** | a [plan](../app-manager/plan-and-billing.md) with a monthly bill | free for one App; a licence file for more, uploaded under **Plan & License** |
-| **The assistant and Ask** | included | with your own Anthropic key |
+| **The assistant and Ask** | included | with your own key of an AI provider |
 | **App users with company accounts** (LDAP / Active Directory) | not offered | offered |
 | **Internet** | required | not required; the platform runs in a closed network |
 
@@ -40,7 +40,7 @@ Code of your own joins the platform as an [add-on](../reference/functions/add-on
 
 The whole platform runs on your hardware: a server in your data centre, a virtual machine, or an industrial PC. It moves every cloud component one level down into your infrastructure.
 
-<figure><img src="../.gitbook/assets/deployment-on-prem.png" alt="The platform on a server inside your network, reaching machines directly, with an agent only for a segment the host cannot reach, and no assistant" width="720"><figcaption><p>An on-premise installation: the platform sits in your network and reaches your machines itself.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/deployment-on-prem.png" alt="The platform on a server inside your network, reaching machines directly, with an agent only for a segment the host cannot reach; the assistant and Ask are there with your own AI key" width="720"><figcaption><p>An on-premise installation: the platform sits in your network and reaches your machines itself.</p></figcaption></figure>
 
 * **Direct connectivity**: the platform reaches everything its own host reaches. No agent is needed for that.
 * **Network segmentation**: for machines in a segment the host cannot reach, use [agents](../concepts/agents-and-where-code-runs.md) as in the cloud.
@@ -51,7 +51,14 @@ The whole platform runs on your hardware: a server in your data centre, a virtua
 
 ### The assistant on your own key
 
-The package carries the assistant, and it runs once you give the installation your own Anthropic API key (`HW_ANTHROPIC_API_KEY` in `.env`, see [Install](install.md#the-env-file)). Then the App Manager has **Planning**, the App Builder its assistant, and [Ask](../app-manager/ask.md) is there. A run reaches the AI provider (`api.anthropic.com`) over outbound HTTPS, and it costs what the provider charges on your key; **Plan & License** shows it. Without a key there is no assistant, and everything else is there.
+The package carries the assistant, and it runs once you give the installation a key of your own from an AI provider, in [`.env`](install.md#the-env-file):
+
+* `HW_HETZNER_API_KEY`: Hetzner runs the AI in the EU.
+* `HW_ANTHROPIC_API_KEY`: Anthropic runs it in the USA.
+
+One of them is enough. With both, an owner of the account decides which the account uses: see [Where the AI runs](../assistant/README.md#where-the-ai-runs).
+
+Then the App Manager has the **Assistant** page, the App Builder its assistant, and [Ask](../app-manager/ask.md) is there. A run reaches the provider (`inference.hetzner.com` or `api.anthropic.com`) over outbound HTTPS, and it costs what the provider charges on your key; **Plan & License** shows it. Without a key there is no assistant, and everything else is there.
 
 Your own AI client works either way: every workspace runs its own [MCP server](../assistant/mcp-server.md) with the same platform tools, reached at the workspace's MCP address or through a [local MCP server](../app-manager/integrations.md) on a member's computer. The model and its key are then yours, not the installation's.
 

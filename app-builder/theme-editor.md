@@ -61,7 +61,7 @@ The names work wherever a widget takes a color, a chart's palette included, and 
 
 ## The theme travels with the App
 
-* It is part of every **version**: it goes along when you export a [bundle](test-and-deploy.md#bundles), when you import one, and when you roll back.
+* It is part of every **version**: it goes along when you export a [bundle](test-and-deploy.md#bundles), when you import one, and when you roll back. An App with the platform's default look carries no theme: an App its bundle is applied to keeps its own.
 * Users get it with the **next deploy**, not before. A theme change in the Builder does not reach the running App.
 * The App Builder's footer names the base theme the App's look is compiled from.
 

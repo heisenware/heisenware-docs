@@ -20,9 +20,9 @@ The panel shows how many variables the App has, then the variables themselves an
 * A lock marks a secret.
 * Under **Built-in** stand `$USER`, `$LOCALE` and `$TIMEZONE`. The platform computes them, they are the same in every App, and you cannot change them.
 
-Every row shows the variable's live value on the right, as it is at this moment. A secret never shows one: its value is not read back, not even here.
+Every row shows the variable's live value on the right, as it is at this moment. A secret shows a lock instead: only the eye in its **Edit** dialog shows the value.
 
-Hover a row and the Flowboard lights up every item that writes or reads this variable. Hover the name alone to see its description.
+Hover a row and the Flowboard lights up every item that writes or reads this variable. The magnifier on the row (*Find where it is used*, Ctrl+F) lists them, so that you can jump from one to the next. Hover the name alone to see the variable's description.
 
 ## Creating one
 
@@ -31,7 +31,7 @@ Click **+** (New variable) at the top of the panel:
 * **Name**: camelCase, unique in the App. The `$` is not part of the name.
 * **Description**: what the value is for. Other members and the assistant read it.
 * **Secret**: the value is encrypted and masked everywhere. Use it for every credential. The eye in the field shows you what is stored. A variable that is secret stays secret.
-* **Default value**: read like YAML. `42` is a number, `'42'` is text, `[a, b]` is a list, anything else is plain text. The type matters: a database column of text does not match the number `42`.
+* **Default value**: read like YAML. `42` is a number, `'42'` is text, `[a, b]` is a list, anything else is plain text. The type matters: a database column of text does not match the number `42`. Left empty, the variable holds nothing (`null`) until something writes it.
 
 Click **Create**. The variable exists from that moment, with its default as its value.
 

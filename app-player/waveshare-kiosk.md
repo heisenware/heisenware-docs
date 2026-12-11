@@ -205,6 +205,8 @@ The script waits for the network and the App, launches the browser, keeps the cr
       sleep 2
     done
     ```
+
+    If the App plays sounds or speaks, add the line `--autoplay-policy=no-user-gesture-required \` to the browser's options. Without it the browser stays silent until somebody touches the screen.
 3.  **Make it executable**:
 
     ```bash

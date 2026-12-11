@@ -22,7 +22,7 @@ Enable the screens your App is really used on, in the App's settings. A new App 
 ## Which screen a user gets
 
 * **A phone or a tablet** chooses by what it is and how it is held: a phone upright draws Phone and turned sideways Laptop; a tablet upright draws Tablet and sideways Tablet rotated.
-* **Every other browser**, such as a PC or the panel at a machine, chooses by size: among the screens that fill enough of the window, the one that needs the least scaling.
+* **Every other browser**, such as a PC, a TV or the panel at a machine, chooses by size: among the screens that fill enough of the window, the one that needs the least scaling.
 * A screen that is switched off hands over to the next one that is on.
 
 **Upright scrolls, landscape fits.** Phone and Tablet fill the width of the window and the page scrolls under the thumb. Tablet rotated, Laptop and Desktop are fitted into the window as a whole, so a page meant as one screen stays one screen, which is what a panel at a machine needs.
@@ -66,6 +66,12 @@ When a value hides a widget, the page closes the rows that widget alone covered:
 Rows stay open where another widget still shows in them, such as a neighbour beside the hidden one or a card behind it. Put the card's `visible` on the same value, and it goes too. Space you left empty yourself stays. A sticky widget does not move.
 
 In the App Builder this happens in a test run. While the App is stopped, every widget stays where you put it.
+
+## Rows that need more room
+
+A [group](groups-and-tiles.md) and [data tiles](../reference/widgets/display/data-tiles.md) draw one tile per row of data. When there are more rows than their box holds, the page makes room: the rows first take the free space below the box, then everything below moves down, a card around them grows, and the page gets longer. So size the box for the usual number of rows.
+
+This, too, happens in the App and in a test run only.
 
 ## Sticky widgets
 

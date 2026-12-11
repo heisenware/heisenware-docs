@@ -1,13 +1,13 @@
 ---
 description: >-
-  Holds other widgets as one unit and repeats them as one tile per data row, binding row fields to member properties by member name; the tiles wrap into rows, or stay in one row that scrolls sideways; formed from placed widgets (group_widgets in the tools, Group in the builder), never created empty; groups nest
+  Holds other widgets as one unit and repeats them as one tile per data row, binding row fields to child properties by child name; the tiles wrap into rows, or stay in one row that scrolls sideways; formed from placed widgets (group_widgets in the tools, Group in the builder), never created empty; groups nest
 ---
 
 # Group
 
 <figure><img src="../../../.gitbook/assets/widget-group.png" alt="A group repeated as four machine tiles, each with a name, a status lamp, the current speed and a sparkline of the last hour" width="1048"><figcaption></figcaption></figure>
 
-A group holds several widgets as one unit, and it is the platform's repeater: link a list to it and it draws one tile per row. You design one tile, for example a card with a name, a status lamp, a value and a sparkline, and map the row's fields to its widgets. Four machines give four tiles, forty give forty, with no extra work. The tiles wrap into rows, or stay in one row that scrolls sideways, with arrows and dots if you like (**Tiles that do not fit**). Clicks and inputs inside a tile come back to your logic together with that tile's row.
+A group holds several widgets as one unit, and it is the platform's repeater: link a list to it and it draws one tile per row. You design one tile, for example a card with a name, a status lamp, a value and a sparkline, and map the row's fields to its widgets. Four machines give four tiles, forty give forty, with no extra work: where the tiles outgrow the group's box, the page makes room below. The tiles wrap into rows, or stay in one row that scrolls sideways, with arrows and dots if you like (**Tiles that do not fit**). Clicks and inputs inside a tile come back to your logic together with that tile's row.
 
 **Good for:** machine and station overviews, order and job cards, any list that deserves more than a table row.
 
@@ -143,7 +143,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 <summary>Data binding</summary>
 
-* **Member bindings**: Per member (by id), the row fields that feed its properties; set through the binding editor or set_group_bindings.
+* **Child bindings**: Per child (by id), the row fields that feed its properties; set through the binding editor or set_group_bindings.
 
 </details>
 

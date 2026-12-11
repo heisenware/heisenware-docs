@@ -32,7 +32,7 @@ An agent installed inside that network is the vantage point. It dials out to the
 4. **An on-premise platform reaches what its own network reaches.** For another network segment, the answer is an agent again.
 5. **Prove it, do not assume it.** Create the executor and run a read-only call, a connect or a browse, never a write to a PLC. A timeout from the wrong side of the network is a diagnosis, not a reason to try again.
 
-With no agent yet, the App Manager's [Agents panel](../app-manager/agents/README.md) builds one: it takes the connectors, the target platform and a fleet name, and writes a requirements sheet your IT can work from. Your IT installs it, the agent dials out, and it appears in the Builder.
+With no agent yet, build one in the App Manager's [Agents panel](../app-manager/agents/README.md), or tell the assistant what you want to connect and let it build one. Either takes the connectors, the target platform and a fleet name, and gives a requirements sheet your IT can work from. Your IT installs it, the agent dials out, and it appears in the Builder.
 
 ## Fleets
 

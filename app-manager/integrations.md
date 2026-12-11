@@ -15,12 +15,12 @@ An integration is a login for something outside that connects to a workspace: a 
 
 *For your AI:*
 
-* **Local MCP server**: lets your own AI client on your computer (Claude Code, Claude Desktop, any MCP client) drive the platform, with your local files; see [MCP server](../assistant/mcp-server.md). The panel builds a package with the integration's credentials inside and hands you the lines to paste. Each member makes their own, named after them: the field offers your first name, so one can be removed without touching the others. Tick _read-only_ for a production-support server that cannot change anything. An AI client that needs no files of yours connects without any package, by the workspace's MCP address: see [AI clients](ai-clients.md).
+* **Local MCP server**: lets your own AI client on your computer (Claude Code, Claude Desktop, any MCP client) drive the platform, with your local files; see [MCP server](../assistant/mcp-server.md). The panel builds a package with the integration's credentials inside and hands you the lines to paste. Each member makes their own, named after them: the field offers your first name, so one can be removed without touching the others. Tick _read-only_ for a production-support server that cannot change anything. An AI client that needs no files of yours connects without any package, by the workspace's MCP address: see [AI clients](ai-clients.md), **MCP** in the menu.
 * **Microsoft 365 Copilot**: Heisenware as an agent in your organization's Microsoft 365 Copilot, where each user works with the workspace as themselves, with their own rights. Other AI clients connect by the MCP address alone; Microsoft 365 Copilot does not register itself, so an admin of your Microsoft 365 registers its sign-in once, by hand, see [Set up Microsoft 365 Copilot](#set-up-microsoft-365-copilot).
 
 ## The table
 
-One row per integration: its **Username** and **Password**, its **Type**, its **Access**, the **Executable** the platform built for it, whether it is online, and when it logged in last. Every member who builds in the workspace, owner or editor, sees and changes its integrations.
+One row per integration: its **Username** and **Password**, its **Type**, its **Access**, the **Executable** the platform built for it, whether it is online, and when it logged in last. Every member who builds in the workspace, owner or editor, sees and changes its integrations. An add-on installed in the App Builder's [Functions explorer](../app-builder/explorers/functions.md) has a row here too.
 
 * **Access** says what the integration may do: full access to its workspace, or read-only access for a read-only local MCP server.
 * **Executable** shows the file the platform built. Click it for its size and build time, to download it, or to copy a link with a twelve-hour access ticket, together with the lines to paste into the client.

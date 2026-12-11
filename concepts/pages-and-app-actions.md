@@ -16,6 +16,8 @@ A page has no title of its own. A heading on a page is a text box, like any othe
 
 A page is as tall as one screen unless you give it more. See [Screens and layouts](screens-and-layouts.md#how-tall-a-page-is).
 
+A page keeps its state while the user is on another one: what they typed is still there when they come back, and its widgets show the newest values.
+
 ## Panels
 
 A **panel** is a subpage with a size of its own. A link to it does not replace the page: the panel opens **over** the page, which stays as it is, with its values, and the panel is closed again. It is the place for what happens on top of a page: editing one row, reporting a fault, a detail on demand.
@@ -63,7 +65,7 @@ An **App action** is something the App does to itself in the browser. It has no 
 | **Open link** | opens a URL or a file, in this tab or a new one | a click, a value |
 | **Copy** | puts a text on the device's clipboard | a click |
 | **Share** | hands a link to the device's share sheet | a click |
-| **Print** | opens the browser's print dialog for the page | a click |
+| **Print** | prints the whole page without the menu, or the open panel alone | a click |
 | **Full screen** | shows the App on the whole screen, or leaves it | a click |
 | **Reload** | restarts the App in this tab | a click, a value |
 | **Logout** | forgets the device's credentials and restarts the App | a click, a value |
@@ -74,7 +76,7 @@ An action runs in one of two ways: on a click, or on a value.
 
 Drop a page or an action onto a button, an icon or an image. The click runs it. When the widget also fires executors, those run first, and an action that leaves the page (Logout, Open link, Reload) happens after.
 
-A toast carries its message, and optionally its kind (info, warning, error, success), how long it stays and where it appears. An open link takes a URL that must be `https://`, `mailto:` or a path on this platform; a path is how you link to the same App in another language.
+A toast carries its message, and optionally its kind (info, warning, error, success), how long it stays and where it appears. An open link takes a URL that must be `https://`, `mailto:` or a path on this platform: `/app/…` is how you link to the same App in another language, `/shared/…` opens a file of the workspace.
 
 ### On a value
 

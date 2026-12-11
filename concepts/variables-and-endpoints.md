@@ -36,6 +36,10 @@ Variables follow [scopes](scopes.md). A variable a user's action wrote holds tha
 * **In an expression**: `$machine` is a value you compute with: `x.filter(row => row.machine === $machine)`. It is never text that is pasted in.
 * **In an address**: `$machines` in the agent or instance box. See [Addresses](executors-and-instances.md#addresses-where-a-call-goes).
 
+Only what you type while building is read this way. A value that arrives while the App runs, over a wire or from a widget, is taken as it is: a `$` in it names nothing.
+
+A variable that holds nothing is `null`. A name that is no variable stays as the text you typed, so a typo shows.
+
 A variable keeps the type it was given. `810` the number and `'810'` the text are different values, and a database column of text will not match the number. Check the type when a comparison silently finds nothing.
 
 ### Secrets
@@ -70,6 +74,7 @@ Create an endpoint when someone outside the Flowboard needs to run something:
 
 * **Describe it.** The description says what the endpoint does and what it changes. People and AI decide by it whether to call.
 * **Ask the user first** stays ticked for everything that changes something. Ask then runs the endpoint only after the user has confirmed that one call. Untick it only for endpoints that merely read or open a page.
+* **Publish an executor of its own.** A call writes its values into the executor's inputs, where they stay, so take one that nothing else fills. For an action of several steps, publish the caller of a [subflow](subflows.md).
 * **Test it** the way a caller will use it before you hand out its name.
 
 With Ask switched on, an App's contract is every endpoint and every variable that is not a secret. A value no user should read belongs in a secret.

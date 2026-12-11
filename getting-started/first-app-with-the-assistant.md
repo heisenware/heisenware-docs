@@ -9,6 +9,10 @@ The fastest way into Heisenware is to describe the App you want and watch it bei
 
 You will need an account and a workspace. See [Sign up and sign in](sign-up-and-sign-in.md).
 
+{% hint style="info" %}
+In a new account in the Heisenware cloud, the assistant meets you with a [conversation that ends in your first App](../app-manager/planning.md#your-first-app), for your own case and on the house. This page is for trying the assistant on an example.
+{% endhint %}
+
 {% stepper %}
 {% step %}
 ### Create the App
@@ -17,7 +21,7 @@ In the App Manager, open **Apps** and click **New app**, then **Blank app**. The
 
 On that page, the **General Settings** card holds the **App Name**, the **Language** your users read, and the **Description** they see when they install the App. Call it `Line 2 monitor`.
 
-If you have requirements, a data sample or a logo in hand, start on the **Planning** screen instead: there the assistant sees the whole workspace, takes your files into the **Project knowledge** rail, and scaffolds the Apps a plan needs. See [Planning](../app-manager/planning.md).
+If you have requirements, a data sample or a logo in hand, start on the **Assistant** screen instead: there the assistant sees the whole workspace, takes your files into the **Project knowledge** rail, and creates the Apps a plan needs. See [The Assistant page](../app-manager/planning.md).
 {% endstep %}
 
 {% step %}
@@ -78,4 +82,4 @@ A deployed App runs on its own backend. Nothing a test run in the Builder produc
 * [Your first App by hand](first-app-by-hand.md): the same mechanics, built click by click, to see what the assistant actually made.
 * [Executors and instances](../concepts/executors-and-instances.md): the node on the Flowboard, and the living objects behind it.
 * [The assistant](../assistant/README.md): what it can do, how it verifies, and where it stops and asks.
-* [Planning](../app-manager/planning.md): for anything larger than one App.
+* [The Assistant page](../app-manager/planning.md): for anything larger than one App.

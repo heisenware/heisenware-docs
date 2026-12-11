@@ -168,7 +168,7 @@ Writes coils or registers on the connected device.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>data</code></td><td></td><td>The value to write. Its shape follows the function code: a boolean for 5, a number for 6, an array of booleans for 15, an array of numbers for 16.</td><td>boolean, number or array</td></tr><tr><td><code>addressInfo</code></td><td><code>fc</code></td><td>The Modbus function code (5: Write Single Coil, 6: Write Single Register, 15: Write Multiple Coils, 16: Write Multiple Registers).</td><td>integer</td></tr><tr><td></td><td><code>address</code></td><td>The zero-based address of the first coil or register.</td><td>integer</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>data</code></td><td></td><td>The value to write. Its shape follows the function code: a boolean for 5, a number for 6, an array of booleans for 15, an array of numbers for 16.</td><td>boolean, number or array</td></tr><tr><td><code>addressInfo</code></td><td><code>fc</code></td><td>The Modbus function code (5: Write Single Coil, 6: Write Single Register, 15: Write Multiple Coils, 16: Write Multiple Registers).</td><td>integer</td></tr><tr><td></td><td><code>address</code></td><td>The zero-based address of the first coil or register.</td><td>integer</td></tr><tr><td></td><td><code>length</code></td><td>Only for function code 15 with a buffer of packed coils: how many coils it holds. An array of booleans needs none.</td><td>integer</td></tr></tbody></table>
 
 #### Examples
 

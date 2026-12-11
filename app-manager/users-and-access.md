@@ -30,7 +30,7 @@ One password, shared by everyone allowed in. You set it under **Master Password*
 
 ### Users have to sign-up
 
-Every user has an account of their own, with an email and a password or their Google account. Heisenware keeps the accounts; you do not have to create them. The browser keeps the sign-in until the user logs out or clears its data. To offer a way out, drop the Logout [App action](../app-builder/explorers/pages.md#app-actions) onto a button, or onto an executor's output.
+Every user has an account of their own, with an email and a password or their Google account. Heisenware keeps the accounts; you do not have to create them. The browser keeps the sign-in until the user logs out or clears its data. After five wrong passwords within half an hour a user has to wait half an hour. To offer a way out, drop the Logout [App action](../app-builder/explorers/pages.md#app-actions) onto a button, or onto an executor's output.
 
 ### Users have to sign-up and provide a master password
 
@@ -99,6 +99,8 @@ Type the address and click **Invite**. What happens depends on what the address 
 * **Already a user of this App**: nothing is sent, and the Manager offers to send them a password reset instead. Use it for someone who cannot get in.
 
 A row with **Invitation pending** has never been taken up. Its icon sends the invitation again.
+
+An installation that sends no email hands you the link instead, to pass on yourself: an invitation's, or a password reset's. It works once, for 30 days.
 
 In an App whose users sign in with their company account, nobody sets a password. An invite registers the address and sends an email that says to sign in with the company account: the company email or username and its password. The Manager offers no password reset there, and no row shows **Invitation pending**.
 

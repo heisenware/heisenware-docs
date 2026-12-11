@@ -52,18 +52,32 @@ A section can become a reusable executor of its own: **Activate Subflow** on its
 
 Place documentation cards anywhere on the board with the annotation tool, for example to sketch the architecture of an App, explain a path that spans several executors, or leave instructions for other members.
 
-A card holds rich text: headings, lists, tables, quotes, code blocks, links, and pictures from the media library. Double-click a card to edit it; a code block in the `mermaid` language is drawn as a diagram. A fold hides details under a title line that opens with a click: select the blocks and press the fold button. A code block in the `svg` language is drawn as a picture. **Card colour** in the editor's header tints it, for example in the color of the section it explains. Cards keep the width you give them and grow with their content. Zoomed out, the text lifts a little to stay legible but never leaves its card.
+A card holds rich text: headings, lists, tables, quotes, code blocks, links and pictures. Double-click a card to edit it; a code block in the `mermaid` language is drawn as a diagram. A fold hides details under a title line that opens with a click: select the blocks and press the fold button. A code block in the `svg` language is drawn as a picture. **Card colour** in the editor's header tints it, for example in the color of the section it explains. Cards keep the width you give them and grow with their content. Zoomed out, the text lifts a little to stay legible but never leaves its card.
 
 Annotations say what no single node can say. Why one executor is there belongs in its comment.
 
 <figure><img src="../../.gitbook/assets/flowboard-annotation.png" alt="An annotation card with a heading, a paragraph, a mermaid flowchart and a list, tinted in the colour of its section"><figcaption><p>A card explaining a path that spans several executors, with a <code>mermaid</code> block drawn as a diagram</p></figcaption></figure>
+
+## Finding things
+
+Press **Ctrl+F** (Cmd+F on a Mac) over the Flowboard or the Page editor, or click **Find** in the toolbar. Type what you look for:
+
+* an executor by its function, class, instance or comment, or by a value typed into its inputs, such as a table's name;
+* an extension by its comment, an annotation by its text, a section by its title;
+* a widget by the text it shows or its kind, a page by its name;
+* anything by its id.
+
+Enter goes to the next match, Shift and Enter to the one before. The board or the page moves there and opens what hides the match, such as a folded section.
+
+To see what something is linked to, press Ctrl+F with the pointer on the selected widget, or on a [variable](../explorers/variables.md) in the Explorer.
 
 ## Finding your way
 
 * **Panning**: trackpad, the mouse wheel for vertical and Shift with the wheel for horizontal movement, or the WASD keys.
 * **Zooming**: pinch, Ctrl with the mouse wheel, the toolbar's **Zoom In** and **Zoom Out**, or the Q and E keys.
 * **Fit**: **F**, or the fit icon. With something selected it frames the selection.
-* **Trace**: select one executor or extension and the toolbar offers **Trace Upstream** (left Alt and click), **Trace Downstream** (right Alt and click) and **Trace Full Stream**. The board then highlights what feeds this node, what it feeds, or both.
+* **Trace**: select one executor or extension and the toolbar offers **Trace & Fit Upstream** (left Alt and click), **Trace & Fit Downstream** (right Alt and click) and **Trace & Fit Full Stream**. The board then highlights what feeds this node, what it feeds, or both, and fits it into view.
+* **Follow the assistant**: while the [assistant](../assistant.md) builds, the board keeps in view what it makes. Move or zoom the board yourself, and it stays where you put it until your next message.
 
 Pan and zoom behave the way the [App Builder settings](../README.md#settings) say.
 
@@ -80,7 +94,7 @@ The board previews every layout change before it keeps it: moved nodes turn oran
 Select at least two executors to activate **Replace** in the toolbar, then replace a string across the whole selection, for example a machine's IP address or an instance name.
 
 {% hint style="warning" %}
-The replacement runs over everything the selected executors hold, their cached values included. Search for something distinctive, and look at the result before you build on it.
+The replacement runs over every text the selected executors hold: addresses, inputs, expressions, comments and their last values. Secrets stay as they are. Search for something distinctive, and look at the result before you build on it.
 {% endhint %}
 
 <figure><img src="../../.gitbook/assets/search-and-replace.gif" alt="With two executors selected, Replace asks for the string and its replacement and rewrites both"><figcaption><p>The oven controller moved to another address, in both executors at once</p></figcaption></figure>

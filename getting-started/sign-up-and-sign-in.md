@@ -22,30 +22,34 @@ Sign up at [heisenware.cloud](https://heisenware.cloud/manager/authentication/si
 {% step %}
 ### Say who you are
 
-**Continue with Google**, or an **Email** and a **Password** of at least 8 characters with a letter and a digit. Agree to the terms, then create the account.
+Your **Work email** and a **Password** of at least 8 characters with a letter and a digit, or **Continue with Google**. Agree to the terms, then create the account.
 {% endstep %}
 
 {% step %}
 ### Verify your email
 
-You get an email with a link. Following it marks your address as verified, which is what the **Verified** column on the [Members](../app-manager/members.md) screen shows.
+You get an email with a link. Follow it to confirm that the address is yours.
 {% endstep %}
 {% endstepper %}
 
 The account starts with one [workspace](../app-manager/workspaces.md), `default`, and you are the owner of the account. What a new account gets is written on the sign-up screen: on the Heisenware cloud a trial of the Pro plan with credits for the assistant, on your own server the Free plan until a licence is uploaded.
 
+On the Heisenware cloud you land on the [Assistant page](../app-manager/planning.md#your-first-app), which leads you to your first App.
+
 ## Log in
 
 Go to your account's address, `acme.heisenware.cloud`, or to [heisenware.cloud](https://heisenware.cloud/manager/authentication/sign-in) and name the account there.
 
-1. Enter the **Account name**.
-2. **Log in with Google**, or your **Email** and **Password**.
+1. Enter the **Account name**. Your browser remembers the one it last logged in to.
+2. Enter your **Email** and **Password**, or **Continue with Google**.
+
+After five wrong passwords within half an hour the screen says *Too many tries. Please try again later.* Wait half an hour, then try again.
 
 Forgotten your password? Fill in the account name and the email, then click **Forgot password?**. The email that arrives leads to a screen where you choose a new password.
 
 The screen answers the same whether or not the address belongs to a member of the account. One address gets at most one such email a minute and five an hour per account; a request beyond that gets the same answer and sends nothing.
 
-When Heisenware is still starting up or briefly unavailable, the screens say so: *Heisenware is still starting up or briefly unavailable. Please try again in a minute.*
+When the fault is not yours, the screens say so: *Something went wrong on our side, not with what you entered. Please try again later.*
 
 ## Accept an invitation
 
@@ -61,11 +65,12 @@ An invitation to use an App is something else: it makes you an App user, not a m
 
 ## On your own server
 
-A [self-hosted](../self-hosting/README.md) installation differs in three ways:
+A [self-hosted](../self-hosting/README.md) installation differs in four ways:
 
+* **The first visit creates the first account**: as long as there is none, the installation opens on **Create the first account**. Whoever creates it becomes its owner.
 * **No Google**: the sign-in and sign-up screens offer email and password only.
 * **Sign-up may be off**: then the sign-up page says so, and the way in is an invitation from a member of an existing account.
-* **No email without a mail relay**: an installation that was given none sends no email, also not the one **Forgot password?** promises. Whoever runs the server prints the link for you instead: see [A forgotten password without email](../self-hosting/install.md#a-forgotten-password-without-email).
+* **No email without a mail relay**: an installation that was given none sends no email. **Forgot password?** then shows the command with which whoever runs the server makes you a link instead: see [A forgotten password without email](../self-hosting/install.md#a-forgotten-password-without-email).
 
 The account name is a name there, not an address: the installation has one address, the one your IT gave it.
 

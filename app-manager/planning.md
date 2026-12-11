@@ -1,28 +1,54 @@
 ---
 description: >-
-  The assistant's planning seat: bring your documents, agree what the Apps are,
-  and let it scaffold them.
+  The assistant in the App Manager: your first App, plans for several Apps, and
+  what the workspace knows.
 ---
 
-# Planning
+# The Assistant page
 
-**Planning** is the assistant's seat in the App Manager, with no App open and your whole workspace in view. It is where a set of Apps is decided before any of them is built.
+<figure><img src="../.gitbook/assets/manager-assistant.png" alt="The Assistant page in a workspace without an App: the question what to build first with four answers to click, the company's logo and colors as its website shows them, the message box, and the project knowledge at the right"><figcaption></figcaption></figure>
 
-Planning produces identity, not wiring. You bring what you have: requirement documents, a data sample, a logo, a sentence about the shift that keeps going wrong. The assistant distils that into [project notes](#project-knowledge), asks for what a plan cannot invent, and on your go creates the Apps empty. Building then continues in each App's [App Builder](../app-builder/README.md), where you watch it happen.
+**Assistant**, in the App Manager's menu, is the [assistant](../assistant/README.md) with no App open and your whole workspace in view. A new account gets its first App here. After that it is where you plan: which Apps a case needs, before any of them is built.
 
-For what the assistant is and how it works everywhere, see [The assistant](../assistant/README.md).
+It builds no content. Executors, widgets and wiring are made in the [App Builder](../app-builder/README.md), where you watch it happen.
 
 {% hint style="info" %}
-**Planning** appears only where the installation has the assistant: the platform is given an AI key, and the screens are told that it is there. The Heisenware cloud has one. A self-hosted installation has the assistant once you give it your own Anthropic key ([Install](../self-hosting/install.md#the-env-file)); without one it has no planning seat and no assistant in the Builder, and works through [your own AI client](ai-clients.md) instead.
+The page is there where the installation runs the assistant. The Heisenware cloud does. Your own server does once you give it an AI key ([Install](../self-hosting/install.md#the-env-file)); without one there is no assistant, and you work through [your own AI client](ai-clients.md) instead.
 {% endhint %}
 
-## The ritual
+## Your first App
+
+In the Heisenware cloud, a workspace without an App opens this page with one conversation, and it ends in your first App.
+
+{% stepper %}
+{% step %}
+### Say what you want
+
+The assistant asks what you two shall build. Click an answer or write your own, and hand over what you have: a list, a photo, a form on paper. If you signed up with your company's address, it has read your company's website, and your App wears its logo and colors.
+{% endstep %}
+
+{% step %}
+### Answer its questions
+
+One at a time: who uses the App, what it shows, where the data comes from. Then it proposes an App.
+{% endstep %}
+
+{% step %}
+### Open the App Builder
+
+On your go it creates the App and hands you the link. In the App Builder the build starts by itself, in three stages: the data, the pages, and what users do.
+{% endstep %}
+{% endstepper %}
+
+The first App is on the house: up to a limit, building it costs none of your credits. **Not now** leaves it for later. Once the workspace holds an App, the page is for planning.
+
+## Plan several Apps
 
 {% stepper %}
 {% step %}
 ### Bring the documents
 
-Upload them to **Project knowledge**, or hand one to a question with the paperclip. The assistant reads them and writes what it understood into the project notes: the requirements, the decisions, the shape of the data.
+Requirements, a data sample, a logo, a sentence about the shift that keeps going wrong: upload them to **Project knowledge**, or hand them over with your message. The assistant writes what it understood into the project notes: the requirements, the decisions, the shape of the data.
 {% endstep %}
 
 {% step %}
@@ -31,7 +57,7 @@ Upload them to **Project knowledge**, or hand one to a question with the papercl
 It asks, and the answers belong to you:
 
 * each App's **name** and its one-sentence role;
-* the **corporate design**: the look, the accent colour, backgrounds, radius, font, a logo if there is one;
+* the **corporate design**: the look, the accent color, backgrounds, radius, font, a logo if there is one;
 * the **devices** each App runs on. They become its screens: a kiosk terminal or an HMI panel at a machine, a desktop dashboard, a phone in a pocket, a tablet carried around.
 * the **language** the Apps speak;
 * the **navigation** that fits the device.
@@ -50,35 +76,33 @@ Open an App and build it there, with the assistant beside you. It reads the proj
 {% endstep %}
 {% endstepper %}
 
-Ask for content from the planning seat and it will say no: executors, widgets and wiring are built in an App, not here.
+## The conversation
 
-## The chat
+Hand over files with the paperclip, or drop or paste them into the conversation. The phone button brings [photos from your phone](../app-builder/assistant.md#photos-from-your-phone).
 
-The conversation runs down the middle of the screen. It shows what the assistant is doing while it works, and three kinds of card come up in it:
+Three kinds of card come up:
 
-* **Approval required**: before anything that changes something, a card names what and offers **Approve** or **Reject**. Nothing happens until you press one.
+* **Approval required**: before anything that changes something, a card names what and offers **Approve** or **Reject**. Nothing happens until you click one.
 * **Platform issue**: the assistant suspects a defect in the platform. The card shows the whole report it would send. **Inform Heisenware** files it and shows you the link; the tick **Include this conversation (credentials redacted)** decides whether the conversation rides along, and **Dismiss** folds the card and sends nothing. On a self-hosted installation nothing is sent home: the button copies the report for you to mail.
 * **Notes**: where the assistant would point at something on a canvas in the Builder, here it writes a note instead.
 
-The assistant's tool calls fold as in the Builder: the calls between two messages are one closed line that counts them, a failed call is a muted line under its call, and while a run is on, the line under the feed says what happens now. See [It works in the open](../app-builder/assistant.md#it-works-in-the-open).
+The assistant's steps fold as in the Builder, see [It works in the open](../app-builder/assistant.md#it-works-in-the-open). **Stop** ends a run; what was done is kept.
 
-**Stop** ends a run; what was done is kept. The trash icon, **Start a fresh conversation**, deletes the conversation: a reload does not bring it back, and your other open tabs of the planning seat start anew too. The project notes stay. The icon is grey while a run is on.
+At the message box you choose [where the AI runs](../assistant/README.md#where-the-ai-runs) and [how hard it thinks](../assistant/README.md#how-hard-it-thinks), and see the credits left.
 
-A conversation belongs to you and the workspace you are in. Other members do not read it, and it survives closing the tab: a run started in one tab shows in another.
+**Start over**, the round arrow at the top, forgets this conversation and begins a new one, after asking you. What was built and every project note stay. A conversation belongs to you and the workspace you are in: other members do not read it, and it survives closing the tab.
 
 ## Project knowledge
 
-Beside the chat stands **Project knowledge**, in two groups:
+Beside the conversation stands **Project knowledge**, in two groups:
 
 * **Project notes**: what the assistant distilled, as Markdown files in the workspace's `project/` folder. They are the handover to every Builder session.
 * **Uploads**: the files you brought.
 
 Both are shared with your whole team, unlike the conversations. Drop files anywhere on the rail or use **Upload**. On each file: the paperclip hands it to the next question, the arrow downloads it, and the trash deletes it for everyone. Clicking a Markdown, text, image or PDF file opens it for reading.
 
-## Switching planning off
-
-The switch at the top right turns the seat off. Nothing runs here then, and an App you open in the Builder does not greet you with what planning prepared; the assistant in the Builder still helps when you ask it. Your conversation is kept, and switching back on brings it back.
+Project notes and the files you hand the assistant open to members only. A file an App uses also opens to whoever may open your Apps.
 
 ## What it costs
 
-Planning spends the account's credits, like every run of the assistant. **Plan & Billing** shows [what was spent and by whom](plan-and-billing.md#ai-usage-and-credits) and sells more. Your own AI through the [MCP server](ai-clients.md) spends none.
+The assistant spends the account's credits, here as in the App Builder; only your first App is on the house. **Plan & Billing** shows [what was spent and by whom](plan-and-billing.md#ai-usage-and-credits). Your own AI through the [MCP server](ai-clients.md) spends none.

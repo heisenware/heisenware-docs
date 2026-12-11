@@ -2,7 +2,7 @@
 
 What VRPC puts on the wire. You need this only to write a VRPC implementation of your own, or to read a broker trace. Writing an agent or a client needs none of it: see [VRPC](README.md).
 
-VRPC agents and clients are MQTT clients of one logical broker, speaking MQTT 3.1.1. VRPC is not message oriented: it fixes both the topic and the payload, and does RPC on top. This page describes **protocol version 4**, which VRPC 3.18 speaks. Every message carries it as `v`.
+VRPC agents and clients are MQTT clients of one logical broker, speaking MQTT 3.1.1. VRPC is not message oriented: it fixes both the topic and the payload, and does RPC on top. This page describes **protocol version 4**, which VRPC for JavaScript speaks from 3.15 on. Every message carries it as `v`. The full specification is at [vrpc.io](https://vrpc.io).
 
 ## Topics
 
@@ -26,20 +26,22 @@ A **request**:
   "a": ["<arguments>"],
   "i": "<correlationId>",
   "s": "<sender>",
+  "p": "<clientId>",
   "v": 4
 }
 ```
 
-A **response**:
+A **response**, with the return value or with the error:
 
 ```json
-{
-  "a": ["<arguments>"],
-  "r": "<return value>",
-  "e": "<error message>",
-  "i": "<correlationId>",
-  "v": 4
-}
+{ "r": "<return value>", "i": "<correlationId>", "v": 4 }
+{ "e": { "message": "<error message>" }, "i": "<correlationId>", "v": 4 }
+```
+
+An **event** or a one-shot callback, with the arguments for the handler:
+
+```json
+{ "a": ["<arguments>"], "i": "<subscription or callback id>", "v": 4 }
 ```
 
 {% hint style="info" %}
@@ -54,8 +56,9 @@ A **response**:
 **Other rules**
 
 * A successful call MUST NOT carry `e` in its response.
+* `p` is optional. It says that the sender answers [probes](#probes).
 * Used for language embedding rather than remotely, a call omits `i` (correlationId) and `s` (sender).
-*   In a language with function overloading, the function carries its full signature:
+*   In a language with function overloading, the class info lists each overload with its signature, and a request names the function without it:
 
     ```
     <functionName>[-<typename arg1>:[<typename arg2>:][...]]]
@@ -76,20 +79,20 @@ A **response**:
     ```
 
     where `<agentInstance>` is a 20-character hash of the domain and the agent name.
-3.  It **publishes** the agent info, retained:
-
-    ```
-    <domain>/<agent>/__agentInfo__
-
-    { "status": "online", "hostname": "<hostname>", "version": "<userAgentVersion>", "v": 4 }
-    ```
-4.  It walks the registered classes and **subscribes** to their static functions:
+3.  It walks the registered classes and **subscribes** to their static functions:
 
     ```
     <domain>/<agent>/<class>/__static__/<function>
     ```
 
     and, on any class, to the three functions of the subscription protocol: `__unsubscribe__`, `__registrations__` and `__end__`.
+4.  Once the broker has granted these, it **publishes** the agent info, retained:
+
+    ```
+    <domain>/<agent>/__agentInfo__
+
+    { "status": "online", "hostname": "<hostname>", "version": "<userAgentVersion>", "v": 4 }
+    ```
 5.  It **publishes** two retained info messages per class. The full one carries the reflected documentation:
 
     ```
@@ -125,10 +128,10 @@ A **response**:
     <domain>/<agent>/<class>/__static__/__createShared__
     ```
 
-    the agent creates and names an instance that every client may reach, walks its instance functions and **subscribes** to each:
+    the agent creates and names an instance that every client may reach, and **subscribes** to all its functions:
 
     ```
-    <domain>/<agent>/<class>/<instance>/<function>
+    <domain>/<agent>/<class>/<instance>/+
     ```
 
     `__createIsolated__` does the same for an instance only its creator knows: no class info lists it.
@@ -184,7 +187,7 @@ By `end()` or by MQTT last will, the agent **publishes** the retained agent info
     <domain>/<mqttClientId>/<secret>/+
     ```
 
-    Answers arrive on the first, every event subscription on one topic below it.
+    Answers arrive on the first, every event subscription on one topic below it. The client sends its first request once the broker has granted both: an answer that comes earlier is lost.
 
 ### At run time
 
@@ -216,6 +219,18 @@ By `end()` or by MQTT last will, the client **publishes** its client info, not r
 
 { "status": "offline", "clientId": "<domain>/<hostname>/<identity>", "v": 4 }
 ```
+
+### Probes
+
+An agent that was away from the broker cannot know which clients went meanwhile. After its reconnect it asks those that hold a subscription or an isolated instance on it and sent `p` with their requests:
+
+```
+<domain>/<mqttClientId>/<secret>/__probe__
+
+{ "agent": "<agent>", "v": 4 }
+```
+
+The client answers with its client info, `"status": "online"`. One that stays silent, 90 seconds by default, is treated as gone: its subscriptions end and its isolated instances are deleted.
 
 ## The adapter
 

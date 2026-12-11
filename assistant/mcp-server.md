@@ -100,7 +100,7 @@ The tools describe themselves, but building a good App follows rules no single t
 * **A tool that builds asks for its sections itself.** Until your client has read the sections a tool builds on, the tool does not run. It names them, the client reads them with `get_platform_law` and calls the tool again. You see a first call that is refused and then repeated: that is the law arriving, not an error. A tool that lists, describes or reads values asks for nothing, and neither does one that only takes something away or stops.
 * **The whole text in one piece** is the prompt `platform-law` and the resource `heisenware://law/platform-law`. Claude Code turns the prompt into the command `/mcp__heisenware__platform-law` (`/mcp__heisenware-<workspace>__platform-law` outside the default workspace), Claude Desktop lists it in the attachment menu. A client that took one of them is asked for no section.
 
-What a client has read counts for its connection: for a local MCP server as long as it runs, for the workspace's MCP address until the connection has rested for ten minutes. After that a tool asks for its sections again.
+What a client has read counts for its connection: for a local MCP server as long as it runs, for the workspace's MCP address until nobody has used the connection for twelve hours. After that, or after an update of the platform, a tool asks for its sections again.
 
 Two more kinds of knowledge come as resources: a widget's binding contract as `heisenware://widgets/<type>/manifest`, and a connector's domain guide as `heisenware://connectors/<class>/guide`. The tools `get_widget_manifest` and `get_connector_guide` answer the same text for clients that read no resources.
 
@@ -130,10 +130,10 @@ On Linux `--with-deps` installs system libraries through the package manager and
 On startup the server prints one line to its error output, which your client shows in its MCP log:
 
 ```
-heisenware-mcp 93.0.0: connected to acme.default as burkhard@acme.default via mqtts://acme.heisenware.cloud:8883 (config.json) - platform v93-server, 119 tools, read-write, law served as prompt + resource
+heisenware-mcp 93.0.0: connected to acme.default as burkhard@acme.default via mqtts://acme.heisenware.cloud:8883 (config.json) - platform v93-server, 128 tools, read-write, law served as prompt + resource
 ```
 
-It names, in order: the package version, the workspace, the login, the broker, where the credentials came from, the platform's version, how many tools are served, whether the connection may change anything, and whether the law rode along. `READ-ONLY` there means 38 tools instead of 119. A mismatch between the package's major version and the platform's is reported as a warning: download the package your platform serves to resolve it.
+It names, in order: the package version, the workspace, the login, the broker, where the credentials came from, the platform's version, how many tools are served, whether the connection may change anything, and whether the law rode along. `READ-ONLY` there means 42 tools instead of 128. A mismatch between the package's major version and the platform's is reported as a warning: download the package your platform serves to resolve it.
 
 When the platform refuses the server's login, for example while it restarts, the server stays up: its next tool call logs in once more, one login per call. A call that meets the refusal answers why and what to do; a refusal that stays needs the integration's current credentials.
 

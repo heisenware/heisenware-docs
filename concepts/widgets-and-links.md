@@ -50,7 +50,7 @@ To hide several widgets together, link the same value to each of them, or to the
 
 ## Personal or shared
 
-What a user types or selects goes into that user's own [scope](scopes.md): their filter does not change anyone else's screen. Where the App is a kiosk or a team board and one person's choice is meant for everyone, set the widget to write to the shared scope instead.
+What a user types or selects goes into that user's own [scope](scopes.md): their filter does not change anyone else's screen. Where the App is a kiosk or a team board and one person's choice is meant for everyone, set the widget to write to the shared scope instead: right-click it and tick **Shared by all users**.
 
 When a page opens, a linked widget asks once for the item's current value, so it shows the last result straight away instead of staying empty. That only helps if there is a result: nothing has run yet in a freshly deployed App. A display that must show something at first sight needs an executor that runs on page load, on browser reload or at an interval. See [Reading data when the App opens](triggers-and-wires.md#reading-data-when-the-app-opens).
 

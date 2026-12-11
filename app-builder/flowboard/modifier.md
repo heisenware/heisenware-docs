@@ -6,9 +6,9 @@ To add one:
 
 1. Click the **+** on the right of an output, an event output or an extension.
 2. Choose **Modifier**.
-3. Click the new node (*Click to edit…*) to open the editor and write your expression.
+3. Click the new node (*Click to edit…*) to open the editor and write your expression. Escape closes the editor and keeps what you wrote.
 
-A modifier speaks either [JSONata](modifier.md#jsonata) or [JavaScript](modifier.md#javascript-expressions). Right-click it and pick **Jsonata** or **Expression** under *Select Modifier Type*; which one a new modifier starts in is an [App Builder setting](../README.md#settings).
+A modifier speaks either [JSONata](modifier.md#jsonata) or [JavaScript](modifier.md#javascript-expressions). Right-click it and pick **JSONata** or **Expression** under *Select Modifier Type*; which one a new modifier starts in is an [App Builder setting](../README.md#settings).
 
 Click the icon on the left of the node to evaluate the modifier while you build. Its last result shows below the expression. The right-click menu also offers **Make variable…**, **Add Comment** and **Delete**.
 

@@ -43,7 +43,7 @@ The `combine` function of the tools is not a join. It returns the latest value o
 Right-click the trigger and choose **Process One By One**, then the input that holds the list. The executor then runs once per element, one after the other.
 
 * The results come back as one list, in the same order.
-* An element that fails becomes its error message in that list. The loop goes on.
+* An element that fails becomes its error message in that list. The loop goes on. Only a loop over a [subflow](subflows.md) call ends there and fails as a whole.
 * A delay between elements paces calls to a target that accepts only so many per second.
 
 **On all inputs** is the zip loop: every input holds a list of the same length, and the lists are walked together, row by row. With a list of names in the [address](executors-and-instances.md#addresses-where-a-call-goes), row 1 runs on target 1, row 2 on target 2: ten machines, one executor, one row of inputs each.

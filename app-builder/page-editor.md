@@ -33,9 +33,11 @@ Place an element by picking it in the toolbar and clicking the page. Then:
 
 * **Move and resize**: drag the element, or use the handles on its corners and edges. Snaplines appear by themselves; hold Shift while dragging to ignore them.
 * **Nudge**: the arrow keys move the selection 10 pixels, Shift and an arrow key 1 pixel.
+* **Select several**: hold Shift and click one widget after the other, or drag across the empty page to select every widget you touch.
 * **Copy**: Ctrl+C and Ctrl+V, also onto another page of the App: a bar built once goes onto every page that needs it. A copy keeps its settings, a group its children, but no links: link the copy anew. **Delete** or Backspace deletes every selected widget, Escape drops the selection. Nothing asks before a delete; a [rollback](test-and-deploy.md) brings the widgets back.
 * **Open the settings**: double-click the widget, or select it and click the pen.
 * **Link**: drag an executor's output, input or trigger from the Flowboard onto the widget. While you drag, every widget that takes that kind of item is marked. Dropping a picture from the [Files explorer](explorers/files.md) on the page places an image widget; dropping a file on a widget that takes one, such as a media view, links the file to it.
+* **Find**: Ctrl+F finds any widget, page or executor of the App. With the pointer on the selected widget, it lists what that widget is linked to. See [Finding things](flowboard/README.md#finding-things).
 
 Geometry belongs to the screen you are editing. Moving a widget on the desktop does not move it on the phone.
 
@@ -48,7 +50,7 @@ Right-click a widget:
 * **Copy**, **Paste**, **Delete**.
 * **Order**: **Bring to front**, **Bring forward**, **Send backward**, **Send to back**. Stacking is kept dense by the platform; a card lands at the back by itself, so a widget on a card is where it belongs, not an overlap to fix.
 * **Unlink all**: removes every link of this widget at once.
-* **Toggle multitenancy**: switches the widget between writing into the user's own [scope](../concepts/scopes.md) and the shared one.
+* **Shared by all users**: ticked, the widget writes one value for all users; unticked, each user's value is their own. See [Personal or shared](../concepts/widgets-and-links.md#personal-or-shared).
 * **Widget info**: the widget's id and type, and every executor item it is linked to.
 * **Full width**: stretches the widget across the screen you are editing.
 * **Reset position to auto**: drops this screen's own layout for the widget, so it follows its reference screen again. It is offered only on a screen that has its own layout and is not the reference.
@@ -58,7 +60,7 @@ Select several widgets and the menu offers **Group** and **Delete**; on a group 
 
 ## Screens
 
-The screen icon in the toolbar is the screen you are editing. Click it to walk to the next enabled screen. The caret opens the picker with all five.
+The screen icon in the toolbar is the screen you are editing. Click it to walk to the next enabled screen. The caret opens the picker with all five; **Tablet R** is the rotated tablet.
 
 <figure><img src="../.gitbook/assets/page-editor-screens.png" alt="The screen picker with the five screens: phone, tablet, tablet rotated, laptop, desktop, and the dots of the selected widget"><figcaption></figcaption></figure>
 
@@ -72,16 +74,12 @@ A derived screen is not a scaled picture of the reference. Between two screens o
 
 Right-click a screen icon for its settings:
 
-<figure><img src="../.gitbook/assets/page-editor-screen-menu.png" alt="The context menu of a screen icon: Disable this view, Left-align app on wide screens"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/page-editor-screen-menu.png" alt="The context menu of a screen icon: Disable this screen, Left-align app on wide screens"><figcaption></figcaption></figure>
 
-* **Disable this view** and **Enable this view**: which screens the App serves. A disabled screen is never drawn for a user and cannot be designed. At least one screen has to stay on.
+* **Disable this screen** and **Enable this screen**: which screens the App serves. A disabled screen is never drawn for a user and cannot be designed. At least one screen has to stay on.
 * **Left-align app on wide screens** and **Center app on wide screens**: on the laptop and the desktop, where the page sits in a window that is wider than the screen it was designed for.
 
 The editor never stays on a disabled screen. Disable the one you are looking at and it moves to the enabled screen nearest in width.
-
-{% hint style="info" %}
-The screen picker's tooltips still name the screens **Extra Small** to **Extra Large**, the old sizes. The widget settings already call them Phone, Tablet, Tablet R, Laptop and Desktop, which is what they are.
-{% endhint %}
 
 ## Pin a setting to one screen
 
@@ -135,6 +133,8 @@ What a row shows when expanded depends on the link:
 Dashed lines on the canvas mark the folds, and the canvas' bottom edge can be dragged. The height is pinned by nature, so each screen carries its own: the phone scrolls while the desktop stays one screen.
 
 Lowering the height below the content changes nothing, because the content decides. Move or delete what sits too low first.
+
+While the App runs, the page also grows for a group or data tiles with more rows than their box holds. See [Rows that need more room](../concepts/screens-and-layouts.md#rows-that-need-more-room).
 
 ## The navigation menu takes room
 

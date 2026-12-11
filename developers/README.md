@@ -20,14 +20,14 @@ Some services run once for the whole installation. The rest run once per workspa
 | **docker** | Starts, stops and watches the containers a workspace needs. It is itself an agent on the bus, so the Manager asks it for a workspace's containers and their logs. |
 | **manager**, **builder-frontend**, **app-frontend** | The three frontends: the [App Manager](../app-manager/README.md), the [App Builder](../app-builder/README.md), the [App Player](../app-player/README.md). React, served as static builds, each a VRPC client in the browser. |
 | **theme-builder** | The theme editor's own UI, served into the Builder. The CSS it produces is compiled by the workspace's media server, so no design leaves the installation. |
-| **assistant** | The AI that plans in the Manager and builds in the Builder, and answers [Ask](../app-manager/ask.md). On an [installation of your own](../self-hosting/README.md) it runs once you give it your own Anthropic key, and idles without one. |
+| **assistant** | The AI that plans in the Manager and builds in the Builder, and answers [Ask](../app-manager/ask.md). On an [installation of your own](../self-hosting/README.md) it runs once you give it [your own AI key](../self-hosting/README.md#the-assistant-on-your-own-key), and idles without one. |
 
 ### Once per workspace
 
 | Service | What it does |
 | --- | --- |
 | **builder-backend** | The engine, holding the design version of every App in the workspace: its executors, their state and their runs. It is the agent named `builder-backend` on the bus. |
-| `app-backend-<appId>` | The same engine, one container per released App, running that release alone. Deploying an App starts one; stopping the App ends it. |
+| `app-backend-<appId>` | The same engine, one container per released App, running that release alone. It offers on the bus what runs the App, and nothing that builds it. Deploying an App starts one; stopping the App ends it. |
 | **Connectors** | The classes that talk to machines and external systems: OPC UA, S7, Modbus, MQTT, databases, HTTP, files, and the rest of the [reference](../reference/functions/connectors/README.md). |
 | **Utility Functions** | The classes that compute, convert, count, schedule and simulate. |
 | **Templates** | Renders the PDF templates of the Template editor. |

@@ -139,7 +139,7 @@ Unless you define a primary key of your own, the function adds these fields:
 * `id`: the table's primary key. A UUID on PostgreSQL, an auto-incrementing integer on the other dialects.
 * `createdAt` and `updatedAt`: when the row was created and when it last changed.
 
-The platform keeps these columns: leave them out of `fields`. A declaration of them changes nothing, whatever type it names: the column stays as it is, and the connector's log names a declaration with another type. A key of your own is declared with `primaryKey: true`, such as `id: { type: string, primaryKey: true }`. `removeField` and `changeFieldType` refuse these columns.
+The platform keeps these columns, and the column of a relation such as `customerId`: leave them out of `fields`. A declaration of them changes nothing, whatever type it names: the column stays as it is, and the connector's log names a declaration with another type. A key of your own is declared with `primaryKey: true`, such as `id: { type: string, primaryKey: true }`. `removeField` and `changeFieldType` refuse these columns.
 
 {% hint style="info" %}
 A connector running outside the platform, on a native agent, adds no `createdAt` and `updatedAt`. A table that has neither, because SQL made it, gets neither from a later definition.
@@ -150,7 +150,7 @@ A connector running outside the platform, on a native agent, adds no `createdAt`
 <table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>The name of the table (such as <code>users</code>).</td><td>string</td></tr><tr><td><code>fields</code></td><td></td><td>The table columns. Keys are the field names in camelCase. Values are either a data type string or a configuration object. Supported types: <code>string</code>, <code>text</code>, <code>integer</code>, <code>bigint</code>, <code>float</code>, <code>double</code>, <code>number</code>, <code>boolean</code> (alias <code>bool</code>), <code>date</code> (a date with a time, stored as an instant), <code>dateonly</code> (a calendar date such as <code>2026-10-01</code>), <code>time</code> (a time of day such as <code>08:30:00</code>), <code>uuid</code>, <code>json</code>, <code>jsonb</code>, <code>file</code> (one file), <code>files</code> (a list of files, see <a href="relational-database.md#files-in-a-table">Files in a table</a>), <code>uniquestring</code>, <code>uniqueinteger</code>, <code>uniquebiginteger</code>. Unknown types fall back to <code>string</code>.</td><td>object</td></tr><tr><td><code>options</code></td><td><code>auditLog</code></td><td>Records all changes to this table when <code>true</code>. See <a href="relational-database.md#audit-logging">Audit logging</a>.</td><td>boolean</td></tr><tr><td></td><td><code>actorId</code></td><td>Who made the change, for the <a href="relational-database.md#data-model">data model</a>'s history.</td><td>string</td></tr></tbody></table>
 
 {% hint style="info" %}
-Use English and camelCase for table and field names (such as `firstName` or `dateOfBirth`). Avoid spaces, dashes, and other special characters. When using PostgreSQL, prefer the `jsonb` type for JSON data: it is more efficient and allows nested properties in filter expressions.
+Use English and camelCase for table and field names (such as `firstName` or `dateOfBirth`). Avoid spaces, dashes, and other special characters. When using PostgreSQL, prefer the `jsonb` type for JSON data: it is more efficient. SQL Server has no JSON type: there `defineTable` keeps a JSON field as text and marks it, and a column without the mark, one made by SQL for example, reads as text.
 {% endhint %}
 
 
@@ -270,7 +270,7 @@ Retrieves the schema definition of a given table.
 
 #### Output
 
-Returns an object containing schema details for each field, including `type`, `primaryKey`, `allowNull`, `sqlType`, `defaultValue`, `unique`, `autoIncrement`, and any referenced foreign keys.
+Returns an object containing schema details for each field, including `type`, `primaryKey`, `allowNull`, `sqlType`, `defaultValue`, `unique`, `autoIncrement`, and any referenced foreign keys. A timestamp the platform keeps says so under `kept`.
 
 ### `deleteTable`
 
@@ -300,7 +300,7 @@ On the workspace's own database the copy is recorded in the data model.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>The name of the table to copy.</td><td>string</td></tr><tr><td><code>newName</code></td><td></td><td>The name of the new table.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>actorId</code></td><td>Who made the change, for the data model's history.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>The name of the table to copy.</td><td>string</td></tr><tr><td><code>newName</code></td><td></td><td>The name of the new table. A name that is taken is refused.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>actorId</code></td><td>Who made the change, for the data model's history.</td><td>string</td></tr></tbody></table>
 
 #### Output
 
@@ -349,7 +349,7 @@ This permanently deletes duplicate and null rows. You cannot undo this action.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>table</code></td><td></td><td>The name of the table.</td><td>string</td></tr><tr><td><code>field</code></td><td></td><td>The field to deduplicate and make unique (such as <code>barcode</code>).</td><td>string</td></tr><tr><td><code>options</code></td><td><code>keep</code></td><td>Which duplicate to keep: <code>newest</code> (latest <code>createdAt</code> or ID) or <code>oldest</code>. Default <code>newest</code>.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>table</code></td><td></td><td>The name of the table.</td><td>string</td></tr><tr><td><code>field</code></td><td></td><td>The field to deduplicate and make unique (such as <code>barcode</code>).</td><td>string</td></tr><tr><td><code>options</code></td><td><code>keep</code></td><td>Which duplicate to keep: <code>newest</code> (latest <code>createdAt</code> or ID) or <code>oldest</code>. Default <code>newest</code>.</td><td>string</td></tr><tr><td></td><td><code>actorId</code></td><td>Who deletes the rows, for the audit log. On PostgreSQL.</td><td>string</td></tr></tbody></table>
 
 #### Output
 
@@ -434,7 +434,7 @@ Returns `true` when the field or the relation is removed.
 
 ### `previewTypeChange` and `changeFieldType`
 
-`previewTypeChange` tells what a new type does to a field's values: the values it cannot take, with their rows, and the values it changes on the way, with an example (`12.5` as an integer is `12`). `changeFieldType` changes the type, converting every value; it refuses while a value cannot be taken. Between `file` and `files` it converts the cells, see [Files in a table](relational-database.md#files-in-a-table).
+`previewTypeChange` tells what a new type does to a field's values: the values it cannot take, with their rows, and the values it changes on the way, with an example (`12.5` as an integer is `12`). A type the field cannot become at all, such as a date from a boolean, comes as `refusal`. `changeFieldType` changes the type, converting every value; it refuses while a value cannot be taken. Between `file` and `files` it converts the cells, see [Files in a table](relational-database.md#files-in-a-table).
 
 #### Parameters
 
@@ -468,7 +468,7 @@ Retrieves rows from one or more tables, with options for filtering, joining, sor
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>The name of the table, or an array of table names for a multi-table join query.</td><td>string or array</td></tr><tr><td><code>options</code></td><td><code>filter</code></td><td>The conditions rows must meet. For multi-table queries, this must include the join conditions. A condition names a column, or a JSON column followed by its nested keys in dot notation (letters, digits, <code>_</code> and <code>-</code>); a read naming anything else, in a condition, <code>fields</code> or <code>order</code>, is refused.</td><td>array</td></tr><tr><td></td><td><code>fields</code></td><td>Selects specific columns. For multi-table queries, use dot notation (such as <code>users.name</code>).</td><td>array</td></tr><tr><td></td><td><code>order</code></td><td>The sort order specified as <code>['fieldName', 'DIRECTION']</code>, where direction is <code>ASC</code> or <code>DESC</code>.</td><td>array</td></tr><tr><td></td><td><code>limit</code></td><td>The maximum number of rows to return.</td><td>integer</td></tr><tr><td></td><td><code>offset</code></td><td>The number of rows to skip, useful for pagination.</td><td>integer</td></tr><tr><td></td><td><code>include</code></td><td>The relations to join besides the rows a row points to, which it always joins: child rows by their relation's name, such as <code>[orders]</code>. <code>false</code> joins nothing. See <a href="relational-database.md#related-rows-in-a-result">Related rows in a result</a>.</td><td>array or boolean</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>The name of the table, or an array of table names, in any order, for a multi-table join query.</td><td>string or array</td></tr><tr><td><code>options</code></td><td><code>filter</code></td><td>The conditions rows must meet. For multi-table queries, this must include the join conditions. A condition names a column, or a JSON column followed by its nested keys in dot notation (letters, digits, <code>_</code> and <code>-</code>); a read naming anything else, in a condition, <code>fields</code> or <code>order</code>, is refused.</td><td>array</td></tr><tr><td></td><td><code>fields</code></td><td>Selects specific columns. For multi-table queries, use dot notation (such as <code>users.name</code>).</td><td>array</td></tr><tr><td></td><td><code>order</code></td><td>The sort order specified as <code>['fieldName', 'DIRECTION']</code>, where direction is <code>ASC</code> or <code>DESC</code>.</td><td>array</td></tr><tr><td></td><td><code>limit</code></td><td>The maximum number of rows to return. <code>0</code> returns none.</td><td>integer</td></tr><tr><td></td><td><code>offset</code></td><td>The number of rows to skip, useful for pagination.</td><td>integer</td></tr><tr><td></td><td><code>include</code></td><td>The relations to join besides the rows a row points to, which it always joins: child rows by their relation's name, such as <code>[orders]</code>. <code>false</code> joins nothing. See <a href="relational-database.md#related-rows-in-a-result">Related rows in a result</a>.</td><td>array or boolean</td></tr></tbody></table>
 
 ### Filtering explained
 
@@ -476,7 +476,7 @@ The `filter` option uses an array syntax to build precise queries.
 
 Simple conditions are an array of three elements: `[fieldName, operator, value]`.
 
-* `fieldName`: The column name. For `jsonb` fields, use dot notation to access nested keys (such as `specs.dimensions.width`). For multi-table queries, always prefix with the table name (such as `users.name`).
+* `fieldName`: The column name. For JSON fields, use dot notation to access nested keys (such as `specs.dimensions.width`). For multi-table queries, always prefix with the table name (such as `users.name`).
 * `operator`: A comparison string, see the table below.
 * `value`: The value to compare against.
 
@@ -484,24 +484,32 @@ Compound conditions combine conditions with `'and'` or `'or'`:
 
 * **AND**: `[ [condition1], 'and', [condition2] ]`, both must be true.
 * **OR**: `[ [condition1], 'or', [condition2] ]`, at least one must be true.
+* **NOT**: `[ '!', [condition] ]`, the opposite.
+
+One list takes one word. To mix `'and'` and `'or'`, bracket: `[ [ [condition1], 'and', [condition2] ], 'or', [condition3] ]`. A list with both is refused.
 
 Available operators:
 
 | Operator(s)                             | Description                                        | Example value              |
 | --------------------------------------- | -------------------------------------------------- | -------------------------- |
-| `=`, `==`, `eq`, `equals`, `is`         | Equals                                             | `'John'` or `100`          |
-| `<>`, `!=`, `neq`, `notequals`, `isnot` | Not equals                                         | `'John'` or `100`          |
+| `=`, `==`, `eq`, `equals`, `is`         | Equals. `null` finds empty fields, an array any of its values | `'John'` or `100`          |
+| `<>`, `!=`, `neq`, `notequals`, `isnot` | Not equals. `null` finds filled fields, an array none of its values | `'John'` or `100`          |
 | `>`, `gt`                               | Greater than                                       | `99`                       |
 | `>=`, `gte`                             | Greater than or equal to                           | `100`                      |
 | `<`, `lt`                               | Less than                                          | `100`                      |
 | `<=`, `lte`                             | Less than or equal to                              | `100`                      |
-| `contains`                              | String field contains the value (case-insensitive) | `'oh'` (matches 'John')    |
+| `contains`                              | String field contains the value. Case-sensitive on PostgreSQL | `'oh'` (matches 'John')    |
 | `notcontains`                           | String field does not contain the value            | `'Peter'`                  |
 | `startswith`                            | String field starts with the value                 | `'J'`                      |
 | `endswith`                              | String field ends with the value                   | `'oe'` (matches 'Doe')     |
 | `between`                               | Value is between two values in an array            | `[18, 30]` or `['A', 'D']` |
 | `notbetween`                            | Value is not between two values in an array        | `[18, 30]` or `['A', 'D']` |
 | `in`                                    | Value is one of several possibilities in an array  | `['active', 'pending']`    |
+
+A filter finds the same rows on one table and on several. Two rules help:
+
+* **Keys of a JSON field** hold text. Against a number a key counts as a number, and a key that holds no number is not found. A key of digits is a position in a list: `meta.tags.0` is the first tag.
+* **Several tables** need a join each: a condition that compares a column of the table with a column of another one, at the top of the filter or in an `'and'` list. In an `'or'` list such a comparison only filters, unless every condition of the list compares the same two tables. A table without a join is refused by name.
 
 #### Examples
 
@@ -608,13 +616,24 @@ filter: [
 
 Returns an array of objects representing matching rows.
 
+Over several tables a column comes under its name. A column whose name two of the tables have, such as `id` or `createdAt`, comes under its table:
+
+```json
+{
+  "product": "Pump",
+  "name": "Alice",
+  "orders": { "id": "a1b2..." },
+  "users": { "id": "c3d4..." }
+}
+```
+
 ### `findRows`
 
 Works like `getTableData`, but returns nothing if you do not provide a filter. Use this when the filter comes from user input (such as a search field) and an empty input should not load the entire table.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>The name of the table.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>filter</code></td><td>The conditions rows must meet, as for <a href="relational-database.md#gettabledata"><code>getTableData</code></a>. Without it nothing is returned.</td><td>array</td></tr><tr><td></td><td><code>fields</code></td><td>Selects specific columns.</td><td>array</td></tr><tr><td></td><td><code>limit</code></td><td>The maximum number of rows to return.</td><td>integer</td></tr><tr><td></td><td><code>offset</code></td><td>The number of rows to skip, useful for pagination.</td><td>integer</td></tr><tr><td></td><td><code>include</code></td><td>The relations to join besides the rows a row points to, which it always joins: child rows by their relation's name, such as <code>[orders]</code>. <code>false</code> joins nothing. See <a href="relational-database.md#related-rows-in-a-result">Related rows in a result</a>.</td><td>array or boolean</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>The name of the table.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>filter</code></td><td>The conditions rows must meet, as for <a href="relational-database.md#gettabledata"><code>getTableData</code></a>. Without it nothing is returned.</td><td>array</td></tr><tr><td></td><td><code>fields</code></td><td>Selects specific columns.</td><td>array</td></tr><tr><td></td><td><code>limit</code></td><td>The maximum number of rows to return. <code>0</code> returns none.</td><td>integer</td></tr><tr><td></td><td><code>offset</code></td><td>The number of rows to skip, useful for pagination.</td><td>integer</td></tr><tr><td></td><td><code>include</code></td><td>The relations to join besides the rows a row points to, which it always joins: child rows by their relation's name, such as <code>[orders]</code>. <code>false</code> joins nothing. See <a href="relational-database.md#related-rows-in-a-result">Related rows in a result</a>.</td><td>array or boolean</td></tr></tbody></table>
 
 #### Output
 
@@ -685,6 +704,20 @@ include: [orders, payerOrders]
 ## Data manipulation
 
 Every write takes an `options.actorId`: who makes the change, for the table's [audit log](relational-database.md#audit-logging). In an App, feed it the [`$USER`](relational-database.md#referencing-the-current-user-with-usduser) variable. On a table that keeps an audit log, pass it with every write, `executeSql` included; a change made without one is logged with an empty actor.
+
+### What a field takes
+
+A value a field cannot hold is refused, and nothing is stored. The error names the field: `'1,5' is not a valid number for price in table orders`.
+
+| Field | Takes | Refuses |
+| ----- | ----- | ------- |
+| `integer`, `number` | a number, or the text of one with a decimal point | `'1,5'`, `'abc'` and empty text |
+| `date`, `dateonly` | a date with the year first, such as `2026-10-01T08:30:00+02:00`, or one that names its month | `'01.10.2026'`, whose day and month are a guess |
+| a unique field | a value no other row holds | a value that is taken: `A row with code 'P-1' already exists in table items` |
+
+* A calculation without a result, such as the average of nothing, is stored as an empty field.
+* A time without a zone counts in the zone of the agent, which is UTC on the platform. Send `Z` or an offset.
+* A key of `data` that names no field is left out, and only the agent's log says so. The answer of `addRow` shows what was stored.
 
 ### `addRow`
 
@@ -909,7 +942,9 @@ Returns `true` when the relationship is created.
 
 ### `mandatorilyHasOne`
 
-Creates a one-to-many relationship where the child record cannot exist without a parent. This adds a non-nullable foreign key column to the child table. In short: a child must have exactly one parent, a parent may have many children.
+Creates a one-to-many relationship where the child record cannot exist without a parent. This adds a non-nullable foreign key column to the child table. In short: a child must have exactly one parent, a parent may have many children. Deleting a parent deletes its children too; SQL Server refuses to delete it.
+
+A child table that holds rows already is refused, with the number of rows that have no parent. Use `optionallyHasOne` there, fill the column in every row, then call `mandatorilyHasOne`.
 
 #### Parameters
 
@@ -933,11 +968,11 @@ Returns `true` when the relationship is created.
 
 ### `associateRow`
 
-Links existing records. Use this to create links for a many-to-many relationship after defining it.
+Links existing records. Use this to create links for a many-to-many relationship after defining it. An array of target IDs replaces all links the source row has.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>sourceTable</code></td><td>The name of the source table.</td><td>string</td></tr><tr><td><code>sourceId</code></td><td>The ID of the row in the source table.</td><td>string</td></tr><tr><td><code>targetTable</code></td><td>The name of the target table.</td><td>string</td></tr><tr><td><code>targetId</code></td><td>The ID or an array of IDs of the row(s) in the target table.</td><td>string or array</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>sourceTable</code></td><td>The name of the source table.</td><td>string</td></tr><tr><td><code>sourceId</code></td><td>The ID of the row in the source table.</td><td>string</td></tr><tr><td><code>targetTable</code></td><td>The name of the target table.</td><td>string</td></tr><tr><td><code>targetId</code></td><td>The ID of the row in the target table. For a many-to-many relationship always an array, also for a single ID.</td><td>string or array</td></tr><tr><td><code>options</code></td><td>Its <code>actorId</code> says who makes the change, for the audit log.</td><td>object</td></tr></tbody></table>
 
 #### Output
 
@@ -1337,7 +1372,9 @@ An array of log entries, ordered from newest to oldest. The `diff` object varies
 
 ### `executeSql`
 
-Executes a raw SQL statement with bound parameters. A placeholder such as `{{customer.id}}` names a value of the `parameters` object. The value is bound, never written into the SQL text: quotes, types and dates come out right, and the value cannot change the statement. To use a variable such as `$customerName`, give it as a value of `parameters`. A `$variable` written in the template itself becomes SQL text. For `SELECT` statements, the query returns an array of row objects.
+Executes a raw SQL statement. A placeholder such as `{{customer.id}}` names a value of the `parameters` object. The value goes in as an escaped literal: quotes, types and dates come out right, and the value cannot change the statement. To use a variable such as `$customerName`, give it as a value of `parameters`. A `$variable` written in the template itself becomes SQL text. For `SELECT` statements, the query returns an array of row objects.
+
+A placeholder stands alone, with spaces around it and without quotes: `"qty" < {{max}}`. Glued to an operator (`"qty"<{{max}}`) it is a syntax error, and in quotes (`'{{max}}'`) it finds nothing. It names a value, never a table or a column. A name missing from `parameters` counts as `NULL`, and an array fills `IN ({{ids}})`.
 
 SQL is a full path to the data, never a side door:
 
@@ -1352,7 +1389,7 @@ Raw SQL can modify or delete database schemas and records. Run custom scripts wi
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>template</code></td><td></td><td>The SQL string containing <code>{{double.curly.braces}}</code> placeholders.</td><td>string</td></tr><tr><td><code>parameters</code></td><td></td><td>The values the placeholders name, bound into the statement. Nested values are addressed with dot notation.</td><td>object</td></tr><tr><td><code>options</code></td><td><code>type</code></td><td>Forces a specific query type (such as <code>SELECT</code>, <code>UPDATE</code>, or <code>INSERT</code>). If omitted, the function derives the type from the statement.</td><td>string</td></tr><tr><td></td><td><code>actorId</code></td><td>Who makes the change, for the audit log and the data model's history.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>template</code></td><td></td><td>The SQL string containing <code>{{double.curly.braces}}</code> placeholders.</td><td>string</td></tr><tr><td><code>parameters</code></td><td></td><td>The values the placeholders name. Nested values are addressed with dot notation.</td><td>object</td></tr><tr><td><code>options</code></td><td><code>type</code></td><td>Forces a specific query type (such as <code>SELECT</code>, <code>UPDATE</code>, or <code>INSERT</code>). If omitted, the function derives the type from the statement.</td><td>string</td></tr><tr><td></td><td><code>actorId</code></td><td>Who makes the change, for the audit log and the data model's history.</td><td>string</td></tr></tbody></table>
 
 #### Example
 
@@ -1366,7 +1403,7 @@ minAge: 30
 
 #### Output
 
-Returns the result of the query. For `SELECT` statements, this is an array of row objects.
+Returns the result of the query. For `SELECT` statements, this is an array of row objects. PostgreSQL answers an exact decimal, such as the `avg` of whole numbers or an `EXTRACT`, as text: write `avg("qty")::float8` to get a number.
 
 ### `read`
 
@@ -1376,7 +1413,7 @@ The answer names the columns once and gives each row as an array, in the order o
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>query</code></td><td></td><td>One SQL query in the database's dialect, beginning with <code>SELECT</code>, <code>WITH</code>, <code>VALUES</code> or <code>TABLE</code>. It may hold <code>{{placeholders}}</code>.</td><td>string</td></tr><tr><td><code>parameters</code></td><td></td><td>The values the placeholders name, bound into the query.</td><td>object</td></tr><tr><td><code>options</code></td><td><code>maxBytes</code></td><td>The size the rows of the answer may take. Default 1048576 (1 MB), at most 16777216 (16 MB).</td><td>integer</td></tr><tr><td></td><td><code>timeout</code></td><td>Milliseconds the whole read may take. Default 30000, at most 300000.</td><td>integer</td></tr><tr><td></td><td><code>timeZone</code></td><td>The time zone instants are written in, such as <code>Europe/Berlin</code>. Default <code>UTC</code>.</td><td>string</td></tr><tr><td></td><td><code>fileContent</code></td><td>Leaves the content of a file a row carries in the answer when <code>true</code>. Default <code>false</code>.</td><td>boolean</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>query</code></td><td></td><td>One SQL query in the database's dialect, beginning with <code>SELECT</code>, <code>WITH</code>, <code>VALUES</code> or <code>TABLE</code>. It may hold <code>{{placeholders}}</code>.</td><td>string</td></tr><tr><td><code>parameters</code></td><td></td><td>The values the placeholders name.</td><td>object</td></tr><tr><td><code>options</code></td><td><code>maxBytes</code></td><td>The size the rows of the answer may take. Default 1048576 (1 MB), at most 16777216 (16 MB).</td><td>integer</td></tr><tr><td></td><td><code>timeout</code></td><td>Milliseconds the whole read may take. Default 30000, at most 300000.</td><td>integer</td></tr><tr><td></td><td><code>timeZone</code></td><td>The time zone instants are written in, such as <code>Europe/Berlin</code>. Default <code>UTC</code>.</td><td>string</td></tr><tr><td></td><td><code>fileContent</code></td><td>Leaves the content of a file a row carries in the answer when <code>true</code>. Default <code>false</code>.</td><td>boolean</td></tr></tbody></table>
 
 #### Example
 

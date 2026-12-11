@@ -224,7 +224,7 @@ Widget events run in the user's scope, while App start and polling run in the sh
 
 **Navigation menu**: how users move between top-level pages, e.g. bottom tabs or a drawer.
 
-**App action**: an effect on the App itself: switch page, log out, reload, go back, open a link. Dropped on a button it runs on click; linked to an output it runs on every truthy value.
+**App action**: an effect on the App itself or on the device it runs on, such as switching the page, opening a link or playing a sound. Dropped on a button it runs on click; linked to an output it runs on every truthy value. Some run on a click alone.
 
 **Theme**: an App's look: a base theme plus the variables changed on it, such as accent, backgrounds, font and radius.
 

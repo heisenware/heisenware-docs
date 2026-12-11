@@ -77,7 +77,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 * **Tooltip**: Popup shown when hovering a point.
   * **Enabled**: Shows the tooltip.
-  * **Interactive**: Lets members select and copy the tooltip text.
+  * **Interactive**: Lets users select and copy the tooltip text.
   * **Color**: Background color of the tooltip; auto keeps the theme's.
   * **Arrow length**: Length of the tooltip's arrow in px.
   * **Border radius**: Rounding of the tooltip corners in px.

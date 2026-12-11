@@ -1,6 +1,6 @@
 ---
 description: >-
-  Shows a static image from the media library (dropped or by path), fitted to its box with position, corner radius and letterbox color; clicks trigger actions or switch pages
+  Shows a static image from the workspace's Files (dropped or by path), fitted to its box with position, corner radius and letterbox color; clicks trigger actions or switch pages
 ---
 
 # Image
@@ -22,7 +22,7 @@ Every widget also receives **`visible`**, which [shows or hides it](../../../con
 
 {% tabs %}
 {% tab title="Receives" %}
-**`path`** (from a file, `string`): The file-server path of the image: set by dropping a file from the media library onto the widget, or written to the staticData prop (create_widget props / upload_shared_file's sharedPath).
+**`path`** (from a file, `string`): The file-server path of the image: set by dropping a file from the Files explorer onto the widget, or written to the staticData prop (create_widget props / upload_shared_file's sharedPath).
 
 <details>
 
@@ -41,7 +41,7 @@ Every widget also receives **`visible`**, which [shows or hides it](../../../con
 
 **`onClick`** (switches to a page): Switches to the linked page when the image is clicked.
 
-**`onClick`** (runs an App action): Runs the linked app action (logout, reload, back) when the image is clicked.
+**`onClick`** (runs an App action): Runs the linked app action when the image is clicked.
 
 {% endtab %}
 
@@ -55,7 +55,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 
 <summary>Data binding</summary>
 
-* **Path**: Media library path of the picture (/shared/...) or a full http(s) URL; a linked file path wins over it.
+* **Path**: Path of the picture in the Files (/shared/...) or a full http(s) URL; a linked file path wins over it.
 * **Alternative text**: Text read by screen readers and shown when the file is missing; empty shows nothing.
 
 </details>

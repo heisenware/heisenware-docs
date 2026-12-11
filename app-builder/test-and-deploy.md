@@ -26,7 +26,7 @@ A **version** is a saved state of your App, taken on the spot. There are two kin
 
 The list opens with the **Tags** button in the top bar.
 
-<figure><img src="../.gitbook/assets/builder-versions.png" alt="The version list open from the top bar, with the App's saved versions and the field that names a new one"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/builder-versions.png" alt="The version list open from the top bar, with the App's saved versions and the field that names a new one" width="460"><figcaption></figcaption></figure>
 
 * **Save a version**: type a name and click **Save**. A name takes lower-case letters, digits and hyphens.
 * Each entry shows its name and its age. The icons rename it, export it as a bundle, or delete it.
@@ -64,10 +64,10 @@ It does not carry rows, runtime files, backups or secrets.
 
 ### Export
 
-The export icon on a version row writes the `.hwt` file to your computer and then reports what it packed: how many referenced files went along, which ones were referenced but not found, which secrets the other side will have to enter, and which tables travel.
+The export icon on a version row packs that version, writes the `.hwt` file to your computer and then reports what it packed: how many referenced files went along, which ones were referenced but not found, which secrets the other side will have to enter, and which tables travel.
 
 {% hint style="info" %}
-The export packs your App **as it is now**, not the version whose row you clicked. Save a version and export it straight away if you want the two to match.
+A version holds the App's records only. The files it references and the shape of the tables are packed as they are today. To export your App as it is now, save a version first.
 {% endhint %}
 
 ### Import
@@ -95,7 +95,8 @@ Deploying saves a release version and asks the platform for it, the same way the
 
 * Deploy is greyed out while a test runs. Stop the test first.
 * An App that has open users loses its connection for the moment the backend takes. Their pages stay on screen with their last values, under a *Restoring the connection* badge, and come back by themselves. Then the Player notices the new version and reloads itself: nothing a user has typed and not sent survives that.
-* **Nothing from the test run carries over.** The new backend starts empty: no instance exists, no value has been read. Every display needs a source of its own that runs on App start, on page load or at an interval. See [Triggers and wires](../concepts/triggers-and-wires.md#reading-data-when-the-app-opens).
+* **Nothing from the test run carries over.** No value you saw while testing is in the released App, so every display needs a source of its own that runs on App start, on page load or at an interval. See [Triggers and wires](../concepts/triggers-and-wires.md#reading-data-when-the-app-opens).
+* **A released App does not change itself.** A flow that changes how an App is built, such as one that defines a variable, works in a test and fails in the released App.
 
 Once the new release answers, after at most 45 seconds, the **Distribute Your App** dialog shows the App's link and its QR code. If it takes longer, a note says how far it got: the backend is starting, or the platform starts the release within about a minute. A note that the App still runs the version before asks you to stop and start it with the caret beside the version button. The version button in the top bar, `v1`, `v2`, …, opens it again whenever you need it. Before the first deploy it reads `v0` and does nothing.
 
@@ -106,10 +107,10 @@ Once the new release answers, after at most 45 seconds, the **Distribute Your Ap
 The caret next to the version button tells you how the deployed App is doing, and lets you act:
 
 * **RUNNING**, with **Stop App**: the App is up. Stopping it takes it off the air; its users see *Under maintenance*.
-* **EXITED**, with **Start App**: it is stopped. **Start App** brings it back.
+* **EXITED**, with **Start App**: it is stopped. **Start App** brings it back, on the platform's current version. A platform update never interrupts an App that runs: the App takes the new version at its next start or deploy.
 * **UNAVAILABLE**, **Requires Deployment**: nothing has been released yet.
 * **RESTARTING**, **Problem Encountered**: the App's backend cannot stay up. Ask the [assistant](assistant.md) to read its log.
 
 ### Your plan decides
 
-How many Apps may run at once, and whether they may run at all, is part of the account's plan. A deploy on an expired plan opens the plan dialog instead of releasing, and an expired plan starts no App, whoever asks. When the platform refuses a start, a stop or a deploy, an error bar says why, naming the plan where the plan is the reason, and the action stays on offer. A refused deploy changes nothing for your users: on Free beyond its one App, or beyond the Apps your plan allows, the release before keeps serving. On Free, the plan of an installation that runs without a licence, the App shows a small *powered by Heisenware* mark, and an owner of the account finds **Get license** in the top bar: it opens an email to Heisenware asking for a licence. For an owner of the account, the dialog of an expired plan or an ended free trial leads to **Plan & Billing**, or to **Plan & License** where the plan comes from a licence; every other member reads that an owner of the account can start a plan or renew it. See [Plan and billing](../app-manager/plan-and-billing.md).
+How many Apps may run at once, and whether they may run at all, is part of the account's plan. A deploy on an expired plan opens the plan dialog instead of releasing, and an expired plan starts no App, whoever asks. When the platform refuses a start, a stop or a deploy, a notice says why, naming the plan where the plan is the reason, and the action stays on offer. A refused deploy changes nothing for your users: on Free beyond its one App, or beyond the Apps your plan allows, the release before keeps serving. On Free, the plan of an installation that runs without a licence, the App shows a small *powered by Heisenware* mark, and an owner of the account finds **Get license** in the top bar: it opens an email to Heisenware asking for a licence. For an owner of the account, the dialog of an expired plan or an ended free trial leads to **Plan & Billing**, or to **Plan & License** where the plan comes from a licence; every other member reads that an owner of the account can start a plan or renew it. See [Plan and billing](../app-manager/plan-and-billing.md).

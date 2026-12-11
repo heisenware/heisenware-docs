@@ -1,6 +1,8 @@
 // The App Builder's panels and dialogs the docs point at, in one pass on
 // the "Line 2 monitor" demo app. The Pages and actions explorer has a
 // storyboard of its own, builder-page-tree.js.
+const { maskPrivate } = require('../lib')
+
 module.exports = {
   name: 'builder-panels',
   description: 'Builder: explorer tabs, settings dialog, version list, theme editor (PNGs)',
@@ -39,6 +41,7 @@ module.exports = {
       // pointer rests on the icon that opened it
       await page.mouse.move(900, 400)
       await page.waitForTimeout(1500)
+      await maskPrivate(page)
       await m.still(asset)
     }
 
@@ -47,7 +50,10 @@ module.exports = {
     if (await tags.count()) {
       await tags.click()
       await page.waitForTimeout(1800)
+      await maskPrivate(page)
+      m.clip = { x: 1220, y: 0, width: 460, height: 470 }
       await m.still('builder-versions')
+      m.unfocus()
       await page.keyboard.press('Escape')
       await page.waitForTimeout(600)
     }
@@ -57,7 +63,10 @@ module.exports = {
     if (await gear.count()) {
       await gear.click()
       await page.waitForTimeout(1500)
+      // the dialog alone: the window behind it names the member and their notes
+      await m.focus(page.locator('.MuiDialog-paper').first(), 0)
       await m.still('builder-settings')
+      m.unfocus()
       await page.keyboard.press('Escape')
       await page.waitForTimeout(600)
     }

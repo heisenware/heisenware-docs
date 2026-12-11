@@ -24,6 +24,8 @@ Outside `uploads` and `project`, leave things as they are unless you know what y
 
 Nobody deletes in `files`: the platform's clean-up removes a file thirty days after the last row let go of it.
 
+What you hand the [assistant](../assistant.md) lies in `uploads/assistant`. It opens to members only, like the project notes and the backups. A file an App uses also opens to whoever may open your Apps.
+
 ## Uploading
 
 1. Go to `uploads` and click the upload icon (<i class="fa-cloud-arrow-up">:cloud-arrow-up:</i>) at the top of the panel.

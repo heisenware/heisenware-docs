@@ -148,7 +148,7 @@ Returns `true` once the blink pattern is sent to the device, `false` when the co
 
 ### `setLightIntensity`
 
-Changes the brightness of the light. The device knows no brightness of its own: the connector scales the color it sends. The new intensity takes effect at once, with the color last set, and holds for every command that follows.
+Changes the brightness of the light. The device knows no brightness of its own: the connector scales the color it sends. The new intensity takes effect at once: a steady, blinking or pulsing light goes on as it is, dimmed or brightened, and a light that is off stays off. It holds for every command that follows.
 
 #### Parameters
 
@@ -171,7 +171,7 @@ Plays one of the device's built-in sounds once. The connector stops the tone whe
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td>The name of the tone to play, matching an item from the list returned by <code>getTones</code>.</td><td>string</td></tr><tr><td><code>volume</code></td><td>Optional volume level. Given, it becomes the volume for the tones that follow as well. Omitted, the instance's current volume applies, which starts at 3.</td><td>integer</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td>The name of the tone to play, matching an item from the list returned by <code>getTones</code>.</td><td>string</td></tr><tr><td><code>volume</code></td><td>Optional volume level from 0 (silent) to 7 (loudest). Given, it becomes the volume for the tones that follow as well. Omitted, the instance's current volume applies, which starts at 3.</td><td>integer</td></tr></tbody></table>
 
 #### Example
 
@@ -190,7 +190,7 @@ Sets the volume for the sounds played after it.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>value</code></td><td>The volume level. The device has seven steps, <code>1</code> to <code>7</code>; <code>0</code> plays the tone inaudibly. Higher values wrap around (<code>8</code> acts as <code>0</code>, <code>9</code> as <code>1</code>).</td><td>integer</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>value</code></td><td>The volume level, from <code>0</code> (silent) to <code>7</code> (loudest). A higher value plays at 7.</td><td>integer</td></tr></tbody></table>
 
 #### Example
 

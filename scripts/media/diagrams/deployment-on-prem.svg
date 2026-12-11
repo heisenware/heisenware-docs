@@ -36,8 +36,8 @@
   <!-- the internet, outside -->
   <rect x="506" y="56" width="186" height="68" rx="10" class="out"/>
   <text x="599" y="82" class="t" text-anchor="middle">Internet</text>
-  <text x="599" y="104" class="s" text-anchor="middle">only to fetch a release,</text>
-  <text x="599" y="118" class="s" text-anchor="middle">or for remote support</text>
+  <text x="599" y="104" class="s" text-anchor="middle">a release, remote support,</text>
+  <text x="599" y="118" class="s" text-anchor="middle">the AI on your own key</text>
   <path d="M599,124 L599,140" class="dash"/>
 
   <!-- your network -->
@@ -55,9 +55,9 @@
   <rect x="194" y="212" width="130" height="44" rx="8" class="card"/>
   <text x="259" y="232" class="t" text-anchor="middle">App Builder</text>
   <text x="259" y="249" class="s" text-anchor="middle">one App</text>
-  <rect x="334" y="212" width="130" height="44" rx="8" class="off"/>
-  <text x="399" y="232" class="tx" text-anchor="middle">Assistant · Ask</text>
-  <text x="399" y="249" class="sx" text-anchor="middle">not in v93</text>
+  <rect x="334" y="212" width="130" height="44" rx="8" class="card"/>
+  <text x="399" y="232" class="t" text-anchor="middle">Assistant · Ask</text>
+  <text x="399" y="249" class="s" text-anchor="middle">with your own key</text>
 
   <rect x="54" y="266" width="130" height="40" rx="8" class="card"/>
   <text x="119" y="291" class="t" text-anchor="middle">App 1</text>

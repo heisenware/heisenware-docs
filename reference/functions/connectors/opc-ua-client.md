@@ -256,6 +256,41 @@ None.
 
 Returns `true` if connected, or `false` if disconnected.
 
+### `getData`
+
+Tells what the client has counted since `connect`. Use it to find out why a connection is slow or keeps breaking. A `disconnect` or a new `connect` starts every count at 0.
+
+#### Parameters
+
+None.
+
+#### Output
+
+Returns the counts as one object:
+
+```json
+{
+  "connected": true,
+  "session": { "since": "2026-12-04T09:48:38.000Z", "timedOutRequests": 412 },
+  "monitoredItems": 2,
+  "timedOutRequestCount": 1404,
+  "sessionRenewalCount": 1,
+  "connectionRenewalCount": 0,
+  "reconnectionCount": 0,
+  "tokenRenewalCount": 3,
+  "backoffCount": 0,
+  "transactionCount": 52117,
+  "sentBytes": 4821930,
+  "receivedBytes": 6120448,
+  "sentChunks": 52120,
+  "receivedChunks": 50716
+}
+```
+
+* `session`: when the session that stands now was opened, and how many of its requests timed out. `null` without one.
+* `sessionRenewalCount`, `connectionRenewalCount`: how often the client opened a fresh session by itself, and how often it needed a new connection for it. It does so when the server refuses a request for a single value as too many operations, at most every ten minutes. Every monitoring listener then receives the current values once more.
+* `reconnectionCount`: how often a lost connection was re-established.
+
 ### `delete`
 
 Removes the client instance and closes the connection.
@@ -463,7 +498,7 @@ Invokes a method on an OPC UA object.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>methodAddress</code></td><td>The <code>nodeId</code> or browse path of the method to call.</td><td>string</td></tr><tr><td><code>inputValues</code></td><td>An array of input arguments; a single value is taken as the one argument. The client infers each argument's data type from the method's metadata on the server. Default [].</td><td>array or any</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>methodAddress</code></td><td>The <code>nodeId</code> or browse path of the method to call.</td><td>string</td></tr><tr><td><code>inputValues</code></td><td>An array of input arguments; a single value is taken as the one argument. The client infers each argument's data type from the method's metadata on the server. A structure is given as a plain object with the names of its fields. Default [].</td><td>array or any</td></tr></tbody></table>
 
 #### Output
 
@@ -627,7 +662,7 @@ Recursively browses a directory structure on the server.
 
 #### Output
 
-Returns the directory's entries as `{ id, name }`. A folder among them carries its own entries as `children`, so one call describes the whole tree below the node.
+Returns the directory's entries as `{ id, name }`. A folder among them carries its own entries as `children`, so one call describes the whole tree below the node. A folder met a second time is listed without them.
 
 ### `readFile`
 
@@ -650,15 +685,15 @@ ns=2;s=Demo.Files.TextFile
 
 ### `writeFile`
 
-Creates a file on the server and uploads content to it.
+Writes a file on the server. A file of that name is replaced, and then holds exactly what you sent.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>folderAddress</code></td><td>The <code>nodeId</code> or browse path of the target folder.</td><td>string</td></tr><tr><td><code>newFileName</code></td><td>The name of the new file.</td><td>string</td></tr><tr><td><code>pathOrBase64</code></td><td>The file content, specified as a base64 string or local file path.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>folderAddress</code></td><td>The <code>nodeId</code> or browse path of the target folder.</td><td>string</td></tr><tr><td><code>newFileName</code></td><td>The name of the file to write.</td><td>string</td></tr><tr><td><code>pathOrBase64</code></td><td>The file content, specified as a base64 string or local file path.</td><td>string</td></tr></tbody></table>
 
 #### Output
 
-Returns the `nodeId` of the file written to. A file of that name that exists already is reused, not created a second time.
+Returns the `nodeId` of the file written to.
 
 #### Example
 
@@ -706,7 +741,7 @@ Registers a callback to receive client lifecycle events.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>listener</code></td><td>Callback evaluated on client lifecycle events. Receives one of the following event strings: <code>Connected</code>, <code>Connection Failed</code>, <code>Connection Lost</code>, <code>Started Reconnection</code>, <code>Connection Re-Established</code>, <code>Back Off</code>, <code>Security Token Renewed</code>, <code>Request Timed Out</code>, <code>Session Closed</code>, <code>Subscription Started</code>, <code>Subscription Keep Alive</code>, <code>Subscription Terminated</code>.</td><td>callback</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>listener</code></td><td>Callback evaluated on client lifecycle events. Receives one of the following event strings: <code>Connected</code>, <code>Connection Failed</code>, <code>Connection Lost</code>, <code>Started Reconnection</code>, <code>Connection Re-Established</code>, <code>Session Renewed</code>, <code>Session Renewal Failed</code>, <code>Connection Renewed</code>, <code>Connection Renewal Failed</code>, <code>Back Off</code>, <code>Security Token Renewed</code>, <code>Request Timed Out</code>, <code>Session Closed</code>, <code>Subscription Started</code>, <code>Subscription Keep Alive</code>, <code>Subscription Terminated</code>.</td><td>callback</td></tr></tbody></table>
 
 #### Output
 

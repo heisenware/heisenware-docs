@@ -179,7 +179,7 @@ true
 
 **`onClick`** (switches to a page): Switches to the linked page when the button is clicked.
 
-**`onClick`** (runs an App action): Runs the linked app action (logout, reload, back) when the button is clicked.
+**`onClick`** (runs an App action): Runs the linked app action when the button is clicked.
 
 {% endtab %}
 

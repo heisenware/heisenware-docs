@@ -32,7 +32,7 @@
 * [App Manager tour](app-manager/README.md)
   * [Apps](app-manager/apps.md)
   * [App users and access](app-manager/users-and-access.md)
-  * [Planning](app-manager/planning.md)
+  * [Assistant](app-manager/planning.md)
   * [Agents](app-manager/agents/README.md)
     * [Native agent](app-manager/agents/native-agent.md)
     * [Docker agent](app-manager/agents/docker-agent.md)

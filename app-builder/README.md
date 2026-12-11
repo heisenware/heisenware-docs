@@ -18,6 +18,8 @@ The footer along the bottom edge names who is signed in, the App, the workspace,
 
 While a test run is on, the four editors are locked. Stop the test to go on building.
 
+When the platform refuses something you did, a notice says what failed and why, and stays until you close it. On the Flowboard, a red box says it for a moment at the spot.
+
 ## How the pieces fit
 
 Logic and pages are built separately and joined by **links**. A button's click fires an executor's trigger, an input field writes an executor's input, an executor's output feeds a gauge, a chart or a widget's color. There is no glue code: a value that arrives moves on by itself.
@@ -37,17 +39,17 @@ The gear in the top bar opens **App Builder Settings**. They belong to you and t
 
 Under **Flowboard Settings**:
 
-* **Viewport Controls**: how the board pans and zooms. `design-tool-like` behaves like Figma or Miro, `google-maps-like` like a map.
-* **Grid Size**: the grid nodes snap to. `0` switches snapping off.
+* **Viewport Controls**: how the board pans and zooms. **Like a design tool**: the mouse wheel pans, a drag selects, the right mouse button pans. **Like a map**: a drag pans, the wheel zooms.
+* **Grid Size**: the grid that nodes snap to, also in the Database editor. `0` switches snapping off.
 * **Invert WASD Controls**: by default W is up and S is down. Inverted, they swap.
 * **WASD Pan Speed** and **WASD Zoom Speed**: how far the WASD keys move the board, and the Q and E keys zoom it.
-* **Default Modifier Type**: which language a new [modifier](flowboard/modifier.md) starts in, JSONata or JavaScript.
+* **Default Modifier Type**: which language a new [modifier](flowboard/modifier.md) starts in: **JSONata**, or **Expression** for JavaScript.
 * **Show Mini Map**: the overview in the bottom right corner of the board.
 
 Under **Developer Settings**:
 
 * **Debug Backend**: shows the platform's own agents and control classes in the Functions explorer. They run the platform, they are not building blocks.
-* **Show Database Visualizer**: whether the Database editor's icon sits in the top bar.
+* **Show Database editor**: whether the Database editor's icon sits in the top bar.
 * **Auto expand sections during spotlight effect**: experimental.
 
 {% hint style="danger" %}

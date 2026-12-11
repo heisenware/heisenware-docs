@@ -42,6 +42,18 @@ The table lists the options in everyday use. Every other key is passed on to the
     </tr>
     <tr>
       <td></td>
+      <td><code>scaleX</code></td>
+      <td>The scaling factor of the width alone.</td>
+      <td>integer</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>scaleY</code></td>
+      <td>The scaling factor of the height alone. Default <code>scaleX</code>.</td>
+      <td>integer</td>
+    </tr>
+    <tr>
+      <td></td>
       <td><code>width</code></td>
       <td>Bar width in millimeters.</td>
       <td>integer</td>
@@ -57,6 +69,12 @@ The table lists the options in everyday use. Every other key is passed on to the
       <td><code>includeText</code></td>
       <td>Shows the human-readable text below the barcode. Default false.</td>
       <td>boolean</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>textXAlign</code></td>
+      <td>Where the human-readable text stands, shown with <code>includeText</code>: <code>offleft</code>, <code>left</code>, <code>center</code>, <code>right</code>, <code>offright</code> or <code>justify</code>. Default center.</td>
+      <td>string</td>
     </tr>
     <tr>
       <td></td>
@@ -85,7 +103,7 @@ The table lists the options in everyday use. Every other key is passed on to the
     <tr>
       <td></td>
       <td><code>textColor</code></td>
-      <td>Text color as an RGB, RRGGBB, or CCMMYYKK hex value.</td>
+      <td>Color of the human-readable text, shown with <code>includeText</code>, as an RGB, RRGGBB, or CCMMYYKK hex value.</td>
       <td>string</td>
     </tr>
     <tr>
@@ -94,13 +112,29 @@ The table lists the options in everyday use. Every other key is passed on to the
       <td>Background color as an RGB, RRGGBB, or CCMMYYKK hex value.</td>
       <td>string</td>
     </tr>
+    <tr>
+      <td></td>
+      <td><code>showBorder</code></td>
+      <td>Draws a border around the barcode. Default false.</td>
+      <td>boolean</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>borderWidth</code></td>
+      <td>Width of the border, drawn with <code>showBorder</code>.</td>
+      <td>number</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>borderColor</code></td>
+      <td>Color of the border, drawn with <code>showBorder</code>, as an RGB, RRGGBB, or CCMMYYKK hex value.</td>
+      <td>string</td>
+    </tr>
   </tbody>
 </table>
 
-{% hint style="warning" %}
-#### Options without effect
-
-The executor also offers `scaleX`, `scaleY`, `textAlign` and `borderColor`, and none of them changes the image in this version. Use `scale` for the size, `textsize` and `textgaps` from the BWIPP reference for the human-readable text, and `padding` with `backgroundColor` instead of a border.
+{% hint style="info" %}
+A color may also be written as in CSS, such as `'#0F7180'`. Then it needs the quotes: without them YAML reads a comment.
 {% endhint %}
 
 #### Output

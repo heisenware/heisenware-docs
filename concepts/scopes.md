@@ -21,7 +21,7 @@ A [backend event](backend-events.md), such as a message from a machine, arrives 
 
 **A user's input is personal.** Two operators filter the same order list by different machines, and each sees an own result. Nothing has to be configured for that: a widget writes into its user's scope, and the executor a click runs reads and answers there.
 
-**Two windows of one user are apart, too.** A user who opens the App in a second window, or on a second device, gets a second user scope. Each window shows the record it opened, and a button acts on the record its own window shows. A reload keeps the window's values. A duplicated window starts empty, like a new one.
+**Two windows of one user are apart, too.** A user who opens the App in a second window, or on a second device, gets a second user scope. Each window shows the record it opened, and a button acts on the record its own window shows. A reload keeps the window's values. A duplicated window starts empty, like a new one. Only in the App Builder do all your windows count as one.
 
 **What the App does by itself is common.** An executor that polls the filler's speed every two seconds runs in the shared scope, and every open App Player shows the same value.
 
@@ -33,7 +33,7 @@ A [backend event](backend-events.md), such as a message from a machine, arrives 
 
 ## Sharing on purpose
 
-* **A shared widget.** A widget's values go to its user's scope unless you set the widget to write to the shared scope. Use this for a kiosk or a team board, where one person's choice is meant for everyone.
+* **A shared widget.** A widget's values go to its user's scope unless you tick **Shared by all users** in its context menu. Use this for a kiosk or a team board, where one person's choice is meant for everyone.
 * **State for everyone** lives in a named instance, such as a `DataStore` or a database table, or in a [variable](variables-and-endpoints.md). An instance is the same object for every user and every App.
 
 * **State for all windows of one user** lives in an [instance of that user](executors-and-instances.md#one-instance-per-user), named with `<client>`, or in a table keyed by `$USER`.

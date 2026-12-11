@@ -4,7 +4,7 @@ A page is one screen of your App, built from widgets. The Pages and actions expl
 
 Open it with the **Pages and actions** icon (<i class="fa-location-arrow-up">:location-arrow-up:</i>) in the Explorer's icon rail.
 
-<figure><img src="../../.gitbook/assets/builder-pages-explorer.png" alt="The Pages and actions explorer: the pages numbered in their order, each with its pencil and its drag handle, the navigation-menu icon beside the title, and the App actions at the foot" width="259"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/builder-pages-explorer.png" alt="The Pages and actions explorer: the pages numbered in their order, each with its pencil and its drag handle, the pencil of the navigation menu beside the title, and the App actions at the foot" width="259"><figcaption></figcaption></figure>
 
 ## Pages and subpages
 
@@ -49,7 +49,7 @@ Under its tile, the explorer says what a panel is:
 
 ## The navigation menu
 
-The navigation menu is how users move between top-level pages. To configure it, click the menu icon next to the **Pages** title at the top of the panel (*Configure the navigation menu*).
+The navigation menu is how users move between top-level pages. To configure it, click the pencil next to the **Pages** title at the top of the panel (*Configure the navigation menu*).
 
 <figure><img src="../../.gitbook/assets/builder-menu-settings.png" alt="The menu settings with the Type list open: None, Bottom Tabs, Burger Menu, Fixed Left Menu"><figcaption></figcaption></figure>
 
@@ -87,7 +87,7 @@ The App actions sit at the foot of the Pages and actions explorer. Those marked 
 * **Speak**: reads a text aloud in the App's language. A new text waits until the one before is finished.
 * **Copy** (*click only*): puts the text you set on the device's clipboard.
 * **Share** (*click only*): hands a link, with a title and a text, to the device's share sheet. Nothing opens where the browser has none.
-* **Print** (*click only*): opens the print dialog for the page as the window shows it, on one sheet. The rest of a page that scrolls is cut off.
+* **Print** (*click only*): opens the print dialog. It prints the whole page, as wide as the sheet, on as many sheets as it takes and without the menu. While a panel is open, it prints that panel alone.
 * **Full screen** (*click only*): shows the App without the browser's bars, or leaves that again. Esc leaves it too.
 * **Go to**: brings a widget of the page into view and puts the cursor in its first field. After a scan, it moves the user on to the next field; on an error handler, it shows the field that needs a look.
 
@@ -120,7 +120,7 @@ Your backend logic can also switch pages and run actions on its own.
 Toast, Speak, Play sound, Open link, Go to and Switch page have one main setting: the message, the text, the sound, the URL, the widget, the page. Dropped on an output, the dialog offers *Take … from the live value* above that setting. Switched on, the value the output produces becomes the setting, and the field in the dialog goes grey:
 
 * A **Toast** on an error handler shows the error itself: "Saving failed, because: connection lost". On an output it shows the text (or number) your logic produced.
-* An **Open link** opens the URL your logic built. Only web addresses (`https://`), `mailto:` and addresses on this platform open; anything else does not.
+* An **Open link** opens the URL your logic built. Only web addresses (`https://`), `mailto:` and addresses on this platform open, among them a file by its `/shared/` path; anything else does not.
 * A **Switch page** opens the page your logic named, by its id or its name.
 * A **Speak** reads the text or number, or an error handler's error.
 * A **Play sound** plays the tone your logic named, or the file by its `/shared/` path.
@@ -130,7 +130,7 @@ The other settings (type, position, volume, new tab) still come from the dialog.
 
 <figure><img src="../../.gitbook/assets/switch-page-link.png" alt="A filter on the Flowboard carrying a Switch page chip that takes the page from the live value"><figcaption><p>Switch page link</p></figcaption></figure>
 
-The browser's back and forward buttons, and the back gesture of a phone, walk your App's pages the same way the Back action does. The App's URL never changes.
+The browser's back and forward buttons, and the back gesture of a phone, walk your App's pages the same way the Back action does. The App's URL never changes. To link to one page from outside, add `?page=` and the page's name: see [The App's link](../../app-player/README.md#the-apps-link).
 
 {% hint style="info" %}
 Need more vertical space on a page? Use the page height setting in the [Page editor toolbar](../page-editor.md#the-toolbar).

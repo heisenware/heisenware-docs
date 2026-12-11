@@ -220,7 +220,7 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
   **Now:** A byte column answers `[binary, 1234 bytes]`, over one table and over several: a row never carries bytes. A file a flow needs is kept as a file - its entry in a `file` field, its content in the file store (`Files.store`).
 
 * **Was:** On SQL Server a `json`, `file` or `files` field came as its text in every process but the one that defined the table - in a deployed App, and in the App Builder after a restart -, and a write of an object to it was refused (`string violation`).
-  **Now:** On SQL Server a `json`, `file` or `files` field is its value in every process, over one table and over several: `defineTable` marks its TEXT column with the extended property `hwFieldType`. A field whose column carries no mark - a table defined before v93-3, or made by SQL - is text, and refuses an object, until `defineTable` defines the table again. A flow that parsed the field's text takes its value.
+  **Now:** On SQL Server a `json`, `file` or `files` field is its value in every process, over one table and over several: `defineTable` marks its TEXT column with the extended property `hwFieldType`. A field whose column carries no mark - a table defined before v94-0, or made by SQL - is text, and refuses an object, until `defineTable` defines the table again. A flow that parsed the field's text takes its value.
   *The records cannot show this one: check it yourself.*
 
 * **Was:** `onChange` heard the writes of the platform's row functions.

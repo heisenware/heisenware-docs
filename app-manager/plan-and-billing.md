@@ -26,6 +26,8 @@ One card with the plan and everything that follows from it:
 * **Billing**: when the plan renews, and **Stripe customer portal** for invoices, receipts and the card on file.
 * **Payment method**: card or manual invoice. On a manual invoice you cannot change the plan, its Apps or its credits yourself; write to us instead.
 
+Prices are net. Before you confirm a change, the dialog shows what is charged with the VAT as a line of its own, or the reverse charge for a business with a VAT ID in another EU country. A yearly plan is paid up front: giving back Apps, workspaces or credits counts at once, and nothing of the year is paid back.
+
 **Cancel your subscription** sits at the foot of the page. A cancelled plan runs to the end of the period it was paid for, then stops; until it ends, **Reactivate** takes the cancellation back.
 
 ### What the quotas do
@@ -45,7 +47,7 @@ A self-hosted installation runs on a licence file instead of a subscription, and
 
 On Free, once its App is in use, the banner across the Manager tells an owner of the account the same: *You're on Free: one app in one workspace.*, the mark, and what a licence adds, with **Get license**. The App Builder offers the owners **Get license** in its top bar too.
 
-A licence that ends is a hard cut, announced by a banner some days ahead: the installation falls back to **Free**, where the first deployed App keeps running and the others are stopped. Nothing is deleted, and a new licence brings them back.
+A licence that ends is a hard cut, announced by a banner some days ahead. A self-hosted installation falls back to **Free**, where the first deployed App keeps running and the others are stopped. On a dedicated server every App stops. Nothing is deleted, and a new licence brings the Apps back.
 
 ## Workspaces
 
@@ -57,9 +59,9 @@ The same dialog deletes a workspace, which cannot be undone. [Workspaces](worksp
 
 ## AI usage and credits
 
-The assistant runs on **credits**: one credit is one euro, and the account pays for every run, whether it was made in the [planning seat](planning.md) or in the Console of the App Builder. Your own AI connected through the [MCP server](ai-clients.md) spends none, because it runs on your own subscription.
+The assistant runs on **credits**: one credit is one euro, and the account pays for every run, on the [Assistant page](planning.md) and in the Console of the App Builder alike. What a run costs depends on the [AI it runs on](../assistant/README.md#where-the-ai-runs). An account's first App is on the house: up to a limit, planning and building it costs no credits. Your own AI connected through the [MCP server](ai-clients.md) spends none, because it runs on your own subscription.
 
-In the cloud, Pro brings ten credits a month, on a yearly plan too. They arrive month by month, counted from the day the plan started, and end with that month; unused ones do not carry over. The free trial brings its credits once. More are booked under **Credits a month** in the **Subscription** card. When nothing is left, the assistant says so and stops.
+In the cloud, Pro brings ten credits a month, on a yearly plan too. They arrive month by month, counted from the day the plan started, and end with that month; unused ones do not carry over. A renewal's credits arrive with its payment. The free trial brings its credits once. More are booked under **Credits a month** in the **Subscription** card. Every member sees at the message box what the account has left and what the last run cost. When nothing is left, the assistant stops and says what brings more; what it did up to there is kept.
 
 **AI usage** shows what was spent:
 
@@ -67,7 +69,7 @@ In the cloud, Pro brings ten credits a month, on a yearly plan too. They arrive 
 * The monthly charge over the last six months.
 * **By member**: who spent it, with their runs and charge.
 
-The figures are the account's own, in euros. The card shows only where the installation runs the assistant. A self-hosted installation that runs it does so on its own Anthropic key and counts no credits: there the card shows what the assistant and Ask cost on that key, in euros at the provider's price, with **Cost** where the cloud says **Credits**. Your own AI clients through the MCP server are not counted.
+The figures are the account's own, in euros. The card shows only where the installation runs the assistant. A self-hosted installation that runs it does so on its own AI key and counts no credits: there the card shows what the assistant and Ask cost on that key, in euros at the provider's price, with **Cost** where the cloud says **Credits**. Your own AI clients through the MCP server are not counted.
 
 ## Asking for something else
 

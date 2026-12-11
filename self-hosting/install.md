@@ -158,7 +158,8 @@ Values you may want to set yourself:
 
 | Key | What it does |
 | --- | --- |
-| `HW_ANTHROPIC_API_KEY` | your own Anthropic API key. With it the installation runs the [assistant](../app-builder/assistant.md): **Planning** in the App Manager, the assistant in the App Builder, and [Ask](../app-manager/ask.md). Without it there is no assistant. |
+| `HW_HETZNER_API_KEY`, `HW_ANTHROPIC_API_KEY` | your own key of an AI provider: Hetzner's Inference API, which runs the AI in the EU, or Anthropic. Either one, or both. With it the installation runs the [assistant](../assistant/README.md): **Assistant** in the App Manager, the assistant in the App Builder, and [Ask](../app-manager/ask.md). Without one there is no assistant. See [The assistant on your own key](README.md#the-assistant-on-your-own-key). |
+| `HW_ASSISTANT_ALLOW_VALUE_READS` | `false` keeps your data (values, rows, files, logs, screenshots) from every AI: the assistant, Ask, the workspaces' MCP servers, and each local MCP server built from then on. Unset means they may read it. |
 | `HW_ALLOW_SIGN_UP` | `false` refuses new accounts on this installation. Invited members still join. Unset means sign-up is allowed. |
 | `HW_EMAIL_USER`, `HW_EMAIL_HOST`, `HW_EMAIL_PORT`, `HW_EMAIL_PASSWORD` | the SMTP relay invitations and password resets go out through. An installation without one starts anyway, with a warning, and sends no email. |
 | `HW_FILES_MAX_MB` | the largest file a workspace's file store takes, in MB. Default 250. |
@@ -167,7 +168,7 @@ Values you may want to set yourself:
 
 `./start.sh keys` lists every key with what it does and its default, `./start.sh keys email` only the keys with that word in their name.
 
-After editing `.env`, run `./start.sh`: it recreates only the containers whose configuration changed. `docker compose restart` never re-reads `.env`.
+After editing `.env`, run `./start.sh`: it recreates only the containers whose configuration changed, those of the workspaces included. Deployed Apps keep running. `docker compose restart` never re-reads `.env`.
 
 ### Certificates
 
@@ -198,7 +199,7 @@ A wrong pair stops the ingress and with it every port, which is why nothing is c
 
 #### Trust the certificate
 
-A client trusts the installation's own certificate once it is told to, by the file. On the installation's machine it is `certs/heisenware-fullchain.pem` in the installation's folder. On any other computer, take a copy from the App Manager: **AI clients**, under the MCP address, **Download the certificate** saves it as `heisenware.crt`. The file holds the certificate only, never its key.
+A client trusts the installation's own certificate once it is told to, by the file. On the installation's machine it is `certs/heisenware-fullchain.pem` in the installation's folder. On any other computer, take a copy from the App Manager: **MCP**, under the MCP address, **Download the certificate** saves it as `heisenware.crt`. The file holds the certificate only, never its key.
 
 * **Node programs**, Claude Code among them: start them with `NODE_EXTRA_CA_CERTS=<the file>`, see [Claude Code on-premise](../app-manager/ai-clients.md#claude-code-on-premise).
 * **macOS**: open the file; Keychain Access adds it to the login keychain. Open it there, unfold **Trust** and set **When using this certificate** to **Always Trust**. Safari, Chrome and every app that asks macOS then trust it.
@@ -217,7 +218,7 @@ After an update that made the certificate anew, download it again and trust the 
 
 `start.sh` checks every value the platform needs, generates the internal secrets that are missing, refuses to start when a required value is absent, and runs the services in the background. The first start takes a few minutes while the services initialize.
 
-`./start.sh status` prints one line per value: `ok` when it is set, `default` when the platform fills it, `would generate` for an internal secret it will mint, and `missing` for a value you have to supply.
+`./start.sh status` prints one line per value: `ok` when it is set, `default` when the platform fills it, `would generate` for an internal secret it will mint, and `missing` for a value nobody has set. `missing` is fine for the mail password, the AI keys and the Stripe keys, which only the Heisenware cloud uses: the platform starts without them and says so. Without any other it does not start.
 
 `./stop.sh --now` kills the processes instead of stopping them, without a grace period.
 
@@ -247,7 +248,7 @@ Without a mail relay in `.env` the installation sends no email, also not the one
 ./start.sh password-link <account> <email>
 ```
 
-`<account>` is the name of the account, `<email>` the address of one of its members. The platform has to be running. The command sends nothing and changes nothing: it prints the link, or says in one line why there is none, for example that the address belongs to a user of the account's Apps, who is no member.
+`<account>` is the name of the account, `<email>` the address of one of its members. The platform has to be running. The command sends nothing and changes nothing: it prints the link, or says in one line why there is none, for example that the address belongs to a user of the account's Apps, who is no member. Such a user gets a link from a member instead, who invites the address again in the App Manager (see [Inviting users](../app-manager/users-and-access.md#inviting-users)).
 
 On that link the member sets a new password. It works once, within 30 days, and whoever opens it sets the password, so give it to that member alone. The present password stays good until a new one is set. A newer link for the same member ends it, and so does the member logging in with the present password.
 
@@ -284,11 +285,14 @@ A version with a newer Postgres moves each workspace's database at its first sta
 
 ### An installation in another folder
 
-An installation made before the installation folder existed lives where its installer was run, often the folder its package was downloaded to or unpacked in. While it runs, the new installer finds it and offers to move it into `/opt/heisenware` (on a Mac `/Users/Shared/heisenware`): after the backup, its `.env`, `certs/`, `backup/` and `docker-compose.yml` are copied there. The room check before the stop counts what is copied, the earlier backups above all.
+An installation can live in another folder: one you named with `--dir`, or, where it was made before the installation folder existed, the one its installer was run in. While it runs, the new installer finds it and asks where to update it:
 
-The old folder keeps its files. Its `docker-compose.yml` is renamed to `docker-compose.yml.moved`, so that the old version is not started there again on the same data, and a note, `INSTALLATION-MOVED.txt`, says where the installation went.
+1. **Where it is.**
+2. **Moved to `/opt/heisenware`** (on a Mac `/Users/Shared/heisenware`). After the backup, its `.env`, `certs/`, `backup/` and `docker-compose.yml` are copied there, and a `docker-compose.override.yml` of your own if it has one. The room check before the stop counts what is copied, the earlier backups above all.
 
-To update it where it is instead, name its folder, at this update and at every later one:
+After a move the old folder keeps its files. Its `docker-compose.yml` is renamed to `docker-compose.yml.moved`, so that the old version is not started there again on the same data, and a note, `INSTALLATION-MOVED.txt`, says where the installation went.
+
+The installer asks this at every update. To keep the installation where it is without being asked, name its folder:
 
 ```bash
 ./install.sh --dir <its folder>
@@ -306,7 +310,7 @@ Every update makes a backup first. To make one at any time:
 ./install.sh backup
 ```
 
-A backup is one timestamped `.tar.gz` in `backup/`, readable by its owner only. It holds the data volumes of this installation, the platform's own and each workspace's, plus the `docker-compose.yml`, the `.env`, `start.sh` and `stop.sh` of that moment: data, version and secrets roll back together. The logs the broker and the ingress keep in volumes of their own are left out.
+A backup is one timestamped `.tar.gz` in `backup/`, readable by its owner only. It holds the data volumes of this installation, the platform's own and each workspace's, plus the `docker-compose.yml`, the `.env`, `start.sh` and `stop.sh` of that moment, and a `docker-compose.override.yml` of your own if there is one: data, version and secrets roll back together. The logs the broker and the ingress keep in volumes of their own are left out.
 
 A backup you start yourself copies the volumes while the platform runs. The one an update makes is taken after the stop. For a backup of databases at rest, run `./stop.sh` first and `./start.sh` afterwards.
 

@@ -183,8 +183,8 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Help text**: Hint shown under the field; empty shows none.
     * **Column span**: Columns the field spans (see column count); empty spans one.
     * **Required**: Marks the field required; validation fails while it is empty.
-    * **Disabled**: Greys the editor out; members cannot change it.
-    * **Read only**: Shows the value without letting members change it.
+    * **Disabled**: Greys the editor out; users cannot change it.
+    * **Read only**: Shows the value without letting users change it.
     * **Browser autofill**: What the browser may fill this field with, whatever the form says: one kind of saved data (Email address, Phone number, New password), On for whatever fits, Off to ask it not to; empty follows the form. Acts on text, password, number and text area fields. Choices: Form's setting, Off, On, Full name, Name prefix (Dr.), Given name, Middle name, Family name, Name suffix (Jr.), Nickname, Job title, Organization, Email address, Phone number, Phone: country code, Phone: national number, Phone: area code, Phone: local number, Phone: local prefix, Phone: local suffix, Phone: extension, Messaging address, Web address, Photo (web address), Street address, several lines, Address line 1, Address line 2, Address line 3, Address level 4 (most local), Address level 3, City (address level 2), State or province (address level 1), Postal code, Country code, Country name, Preferred language, Birthday, Birthday: day, Birthday: month, Birthday: year, Gender, Username, Current password, New password, One-time code, Card holder, Card holder: given name, Card holder: middle name, Card holder: family name, Card number, Card expiry, Card expiry: month, Card expiry: year, Card security code, Card type, Transaction currency, Transaction amount.
     * **Editor type**: Kind of input shown for the field; a spacer leaves its cell empty. Choices: Text box, Select box, Number box, Check box, Password, Tag box, Date/Time select, Date range select, Color select, Location select, Radio group, Text area, Slider, Range slider, Switch, Calendar, Rating (stars), Segmented choice (buttons), Duration (hours and minutes), Tree select (options in a hierarchy), Position (where the device is), Rich text (formatted text), Code (JSON, YAML, JavaScript), File (upload and preview), Native agent, Spacer.
     * **Validation rules**: Rules the value must keep, checked in order; the first broken one shows its message. Required is the field's own setting.
@@ -205,9 +205,9 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Mask rules**: Extra mask characters: { "<character>": "<regular expression one character must match>" }. Only when Editor type is Text box.
     * **Mask message**: Message shown while the input does not fill the mask; empty shows the default. Only when Editor type is Text box.
     * **Options**: Options offered, comma separated; an entry label:value shows label and writes value. A linked options value replaces them. Only when Editor type is Select box.
-    * **Enable searching**: Lets members type to filter the options. Only when Editor type is Select box.
+    * **Enable searching**: Lets users type to filter the options. Only when Editor type is Select box.
     * **Search mode**: Whether the typed text matches anywhere in an option or at its start. Choices: Contains, Starts with. Only when Editor type is Select box.
-    * **Accept custom value**: Lets members enter a value that is not among the options. Only when Editor type is Select box.
+    * **Accept custom value**: Lets users enter a value that is not among the options. Only when Editor type is Select box.
     * **Show drop down button**: Shows the arrow that opens the list. Only when Editor type is Select box.
     * **Minimum**: Lowest value the editor accepts; empty sets no limit. Only when Editor type is Number box.
     * **Maximum**: Highest value the editor accepts; empty sets no limit. Only when Editor type is Number box.
@@ -238,7 +238,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Start placeholder**: Text shown in the empty start date; empty shows none. Only when Editor type is Date range select.
     * **End placeholder**: Text shown in the empty end date; empty shows none. Only when Editor type is Date range select.
     * **Two months**: Shows two months side by side in the picker. Only when Editor type is Date range select.
-    * **Edit transparency**: Lets members set the transparency (alpha) of the color too. Only when Editor type is Color select.
+    * **Edit transparency**: Lets users set the transparency (alpha) of the color too. Only when Editor type is Color select.
     * **Location type**: What the Google Places lookup completes: address a street address, establishment a named place with its address. Choices: Full address, Place. Only when Editor type is Location select.
     * **Layout**: Stacks the options vertically or lays them out in a row. Choices: Vertical, Horizontal. Only when Editor type is Radio group.
     * **Grow with the text**: Grows the text area with its content, between the minimum and maximum height. Only when Editor type is Text area.
@@ -259,9 +259,9 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Selection**: One date, several dates (a list) or a range (start and end) the calendar writes. Choices: One date, Several dates, Range. Only when Editor type is Calendar.
     * **Unit**: Unit of the value, which is a number, never a text or a time of day: 90 in minutes, 1.5 in hours and 5400 in seconds all show 1:30 h. Typed as hours and minutes (1:30); a number without a colon is hours. Choices: Minutes, Hours, Seconds. Only when Editor type is Duration (hours and minutes).
     * **Show seconds**: Shows and takes seconds too (1:30:15 h); off, the value shows rounded to the minute. Only when Editor type is Duration (hours and minutes).
-    * **Allow selecting parents**: Lets members pick an option that has options under it; off, only the options at the ends of the hierarchy can be picked. Only when Editor type is Tree select (options in a hierarchy).
+    * **Allow selecting parents**: Lets users pick an option that has options under it; off, only the options at the ends of the hierarchy can be picked. Only when Editor type is Tree select (options in a hierarchy).
     * **Language**: Language the text is highlighted as. JSON also checks that the text parses: a text that does not is marked invalid. The value is the text either way. Choices: Plain text, JSON, YAML, JavaScript. Only when Editor type is Code (JSON, YAML, JavaScript).
-    * **Restrictions**: Limits on the files members may add. Only when Editor type is File (upload and preview).
+    * **Restrictions**: Limits on the files users may add. Only when Editor type is File (upload and preview).
       * **Allowed file types**: File categories the picker allows; empty allows every category. On phones and tablets Photo adds the camera, or alone replaces the picker with it. Sound recording and Video recording each add a recorder where they are ticked, never by an empty list: sound where the browser can record, video on phones and tablets. A device that cannot record shows the picker instead. Choices: Photo, Sound recording, Video recording, Text, Documents, Spreadsheets, Presentations, Images, Audio, Video, Archives, Web. Only when Editor type is File (upload and preview).
       * **Maximum number of files**: Number of files the field holds; a larger selection takes the first ones, and the button disables once reached. With 1 (the default) the value is that one file's entry, null while empty (a file field); with more a list of entries (a files field). Only when Editor type is File (upload and preview).
       * **Aspect ratio**: Crops every added image to this width-to-height ratio, centered; original keeps the picture as it is. Choices: Original, 16/9, 4/3, 7/5 (DIN A4). Only when Editor type is File (upload and preview).

@@ -1,5 +1,7 @@
 // The App Builder on the "Line 2 monitor" demo app: the whole workbench,
 // with the Flowboard fitted and the Console open on the assistant.
+const { maskPrivate } = require('../lib')
+
 module.exports = {
   name: 'builder-tour',
   description: 'The App Builder workbench (PNG)',
@@ -44,6 +46,7 @@ module.exports = {
     }
     await page.waitForTimeout(1200)
 
+    await maskPrivate(page)
     await m.still('builder-tour')
   }
 }

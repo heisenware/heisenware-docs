@@ -63,12 +63,14 @@ When a call fails:
 * every error handler on its return receives `{ message, cause, originalPayload }`;
 * the executor produces **no output**. Nothing behind it runs, and the branch ends there.
 
+A modifier or a filter that fails is another matter, because the call itself has worked. The executor turns red all the same and nothing behind that extension runs, but the return's other branches do. Inside a subflow it fails the subflow's call.
+
 So an error does not travel down the flow as a strange value. It either reaches an error handler or stops.
 
 * **Prevent** where you can: give inputs defaults, or put a filter in front, where a missing value would make the function fail.
 * **Report** where a person must know: link the error handler to a toast. See [Pages and App actions](pages-and-app-actions.md#on-a-value).
 * **Retry** with a `Timer`, not by wiring an output back to its start.
 
-Inside a [loop](when-streams-meet.md#loops-once-per-element) a failing element becomes its error message in the list of results, and the loop goes on. A failure inside a [subflow](subflows.md) that no error handler took there fails the call, and the caller's error handler receives it.
+Inside a [loop](when-streams-meet.md#loops-once-per-element) a failing element becomes its error message in the list of results, and the loop goes on; a loop over a subflow call fails as a whole. A failure inside a [subflow](subflows.md) that no error handler took there fails the call, and the caller's error handler receives it.
 
 A released App's failures are written to its log, each with the executor and the message.

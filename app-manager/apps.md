@@ -57,7 +57,9 @@ When the engine is reachable but does not answer, the screen says *The apps of t
 
 ### Development
 
-The version the App runs, when it was created, its state, and a switch that runs or stops it. Stopping takes the App offline for its users; starting brings it back. A switch is only there once the App has been deployed. When the platform refuses a start or a stop, a message names the App and says why, for example that the plan has expired or that the Free plan runs one App, and stays until you close it; the switch stays as it was. **Start App Builder** opens the App in the [App Builder](../app-builder/README.md).
+The version the App runs, when it was created, its state, and a switch that runs or stops it. Stopping takes the App offline for its users; starting brings it back. The switch works once the App has been deployed, and as long as the plan runs. When the platform refuses a start or a stop, a message names the App and says why, for example that the Free plan runs one App or that the server's disk is full, and stays until you close it; the switch stays as it was. **Start App Builder** opens the App in the [App Builder](../app-builder/README.md).
+
+An update of the platform leaves a running App as it is. A stopped App starts on the platform's current version, so to bring a running one up to it, stop the App and start it again.
 
 ### Distribution
 
@@ -68,7 +70,8 @@ The link users open, and the same link as a QR code to scan with a phone. The li
 * **App Name**: the title on home screens, in browser tabs and in the Player. At most 20 characters, and no two Apps of a workspace share a name. Keep it short: a long name is cut off under a home-screen icon.
 * **Language**: the one language the App speaks, including the texts of its widgets, the Player's own screens (sign-in, connection notices, the install prompt) and the documents it makes. The browser's language plays no role once the App is known. This is the only place it is set; the App Builder and the assistant read it.
 * **Description**: one line, at most 120 characters. It travels in the App's web manifest, so it is what a user reads when they install the App.
-* **Icon**: the favicon and home-screen icon. A square image works best, with padding around the logo, since phones often cut it to a circle.
+* **Icon**: the favicon and home-screen icon. A square image works best, with padding around the logo, since phones often cut it to a circle. PNG, JPEG, WebP, GIF, AVIF, TIFF and SVG will do; a website's `favicon.ico` does too, if it holds a PNG.
+* **Load third-party content without asking**: maps and address search come from Google, which receives the user's IP address. Off, the App asks each user before it loads them. Switch it on only where consent is covered otherwise, such as by a works agreement.
 * **Delete app**: removes the App and everything in it. When the platform cannot remove the App's deployed backend, nothing is deleted: a message says *The app could not be deleted* and why, and you can try again.
 
 {% hint style="danger" %}
@@ -79,7 +82,7 @@ The App, its pages and flows, its data and its deployed backend go, and so do th
 
 ### Access Settings
 
-Who may open the App, the master password where one is needed, and the **Ask** switch. See [App users and access](users-and-access.md) and [Ask](ask.md).
+Who may open the App and how they sign in, the master password where one is needed, and the **Ask** switch. See [App users and access](users-and-access.md) and [Ask](ask.md).
 
 An App built outside the App Manager, by the assistant or a local MCP server, may not be registered for access yet. The card then says so and offers **Register app**; until you press it, nobody can open the App.
 

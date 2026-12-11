@@ -90,6 +90,18 @@ Checks whether a file exists at the specified path.
 
 Returns `true` if the file exists, or `false` if it does not.
 
+### File encodings
+
+The encoding says which bytes of a text file stand for which letters. `readCsv`, `readTxt`, `readMd`, `readHtml` and `readXml`, and `read` for such a file, find it in this order:
+
+1. The `encoding` you name in the options.
+2. A byte order mark at the start of the file, for UTF-8 and UTF-16.
+3. UTF-8, where the content is UTF-8.
+4. What the file says itself: the `charset` of an HTML page, the declaration of an XML file.
+5. Windows-1252, which many Windows programs in Western Europe write. A CSV file saved by a German Excel keeps its umlauts.
+
+Name the encoding of a file in another alphabet, such as `windows-1251` or `iso-8859-5` for Cyrillic. A name the agent does not know is refused.
+
 ## Working with buffers
 
 ### `readFileToBuffer`
@@ -494,6 +506,12 @@ Reads CSV data and converts it into an array of JSON objects. The function autom
       <td></td>
       <td><code>ignoreColumns</code></td>
       <td>A regular expression specifying which columns to ignore.</td>
+      <td>string</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>encoding</code></td>
+      <td>The encoding of the file or its base64 content, such as <code>windows-1251</code>. Without it the function finds it, see <a href="file-i-o.md#file-encodings">File encodings</a>. A CSV string needs none.</td>
       <td>string</td>
     </tr>
   </tbody>
@@ -960,6 +978,12 @@ Reads an XML file and converts it into a JSON object.
       <td>If false, the root XML element is excluded from the result.</td>
       <td>boolean</td>
     </tr>
+    <tr>
+      <td></td>
+      <td><code>encoding</code></td>
+      <td>The encoding of the file. Without it the function finds it, see <a href="file-i-o.md#file-encodings">File encodings</a>.</td>
+      <td>string</td>
+    </tr>
   </tbody>
 </table>
 
@@ -972,6 +996,8 @@ Returns a JSON representation of the XML content.
 ### `readDocx`, `readPptx`, `readHtml`, `readTxt`, `readMd`
 
 These functions read their respective file types and extract the plain text content. They take the same `options`, and each picks its extractor by the function you call, not by the file's name: `readTxt` on a `.docx` file reads the Word document's bytes as text. Use `typeOverride` for a file whose ending does not match its content.
+
+`readTxt` reads any plain text file, such as `.txt`, `.sql` or `.log`, and changes nothing: every blank, tab and quote comes as the file holds it. The other four extract the text of a document.
 
 #### Parameters
 
@@ -1015,10 +1041,16 @@ These functions read their respective file types and extract the plain text cont
       <td>Reads the file as this media type instead of the function's own: <code>application/vnd.openxmlformats-officedocument.wordprocessingml.document</code> (Word), <code>application/vnd.openxmlformats-officedocument.presentationml.presentation</code> (Powerpoint), <code>text/html</code>, <code>text/markdown</code>, <code>text/plain</code> or <code>application/xml</code>. Any other type is refused.</td>
       <td>string</td>
     </tr>
+    <tr>
+      <td></td>
+      <td><code>encoding</code></td>
+      <td>The encoding of the file, for <code>readHtml</code>, <code>readTxt</code> and <code>readMd</code>. Without it the function finds it, see <a href="file-i-o.md#file-encodings">File encodings</a>. A Word or Powerpoint file says itself how it is written: there the option is refused.</td>
+      <td>string</td>
+    </tr>
   </tbody>
 </table>
 
-These four are all the options a text read takes. Any other key is refused, naming it (`Refused text read option 'x'`).
+These are all the options a text read takes. Any other key is refused, naming it (`Refused text read option 'x'`).
 
 #### Output
 

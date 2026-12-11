@@ -78,7 +78,7 @@ Executes a GET request against standard SAP Digital Manufacturing REST endpoints
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>path</code></td><td>The relative API path of the endpoint, such as <code>/order/v1/orders</code>.</td><td>string</td></tr><tr><td><code>params</code></td><td>Query parameters as key-value pairs, appended to the URL. Give an empty object <code>{}</code> where you need none: the input must carry a value.</td><td>object</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>path</code></td><td>The relative API path of the endpoint, such as <code>/order/v1/orders</code>.</td><td>string</td></tr><tr><td><code>params</code></td><td>Optional query parameters as key-value pairs, appended to the URL.</td><td>object</td></tr></tbody></table>
 
 #### Output
 

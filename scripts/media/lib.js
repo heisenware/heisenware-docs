@@ -76,6 +76,26 @@ async function login (page, env) {
   await page.waitForLoadState('networkidle')
 }
 
+/**
+ * Takes out of a page what belongs in no public picture: mail addresses, and
+ * the card in the assistant's panel that lists the workspace's project notes.
+ * Call it right before a still.
+ */
+async function maskPrivate (page) {
+  await page.evaluate(() => {
+    const walker = document.createTreeWalker(document.body, window.NodeFilter.SHOW_TEXT)
+    const texts = []
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) texts.push(node)
+    for (const node of texts) {
+      node.textContent = node.textContent.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '')
+      if (!/^project\/\S+\.md/.test(node.textContent.trim())) continue
+      let card = node.parentElement
+      while (card.parentElement && !/Planning context|project notes?/i.test(card.innerText)) card = card.parentElement
+      card.style.display = 'none'
+    }
+  })
+}
+
 // --- cursor overlay --------------------------------------------------------
 
 // Runs inside the page before any of its own scripts, on every navigation.
@@ -331,6 +351,7 @@ module.exports = {
   DEFAULT_VIEWPORT,
   CURSOR_INIT,
   Recorder,
+  maskPrivate,
   loadEnv,
   launchBrowser,
   login,

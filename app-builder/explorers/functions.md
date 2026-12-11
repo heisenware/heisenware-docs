@@ -29,6 +29,6 @@ The platform's own agents and its control classes are not building blocks and st
 The icons at the top of the panel:
 
 * **Add agent**: agents are built, updated and rolled out in the Manager. The icon opens its [Agents](../../app-manager/agents/README.md) screen in a new tab, ready to build one.
-* **Install Extension**: adds an [add-on](../../reference/functions/add-ons/README.md), an optional module that runs as its own container and brings new classes. It asks for the image and its environment.
+* **Install add-on**: adds an [add-on](../../reference/functions/add-ons/README.md), an optional module that runs as its own container and brings new classes. It asks for the image and its environment.
 * **Start onboarding new agents**: pairs external clients, such as IoT devices, with your workspace. See [agent onboarding](../../app-manager/integrations.md#agent-onboarding).
 * **Collapse All**: folds every open entry.

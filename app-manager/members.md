@@ -1,6 +1,10 @@
 # Members
 
-Members are the people who build and manage Apps in a Heisenware account. The **Members** screen lists them in groups: first the owners of the account, then each [workspace](workspaces.md) you reach with the people who hold it.
+Members are the people who build and manage Apps in a Heisenware account. The **Members** screen lists everyone who signs in to the account, one row each: what they reach and when they were last here. Click a row to open the member's card.
+
+<figure><img src="../.gitbook/assets/manager-members.png" alt="The Members screen: what the account and a workspace are, the filters by workspace, and one row per member with what they reach and when they were last seen"><figcaption></figcaption></figure>
+
+Above the list you narrow it to one [workspace](workspaces.md), or search by name or email. A row marked **Invited** has not signed up yet.
 
 {% hint style="info" %}
 #### Members vs. users
@@ -18,30 +22,26 @@ Every member owns the account, or holds one or more workspaces:
 | **Owner of a workspace** | Builds in that workspace and chooses who else does. |
 | **Editor** | Builds in that workspace, its integrations included. |
 
-**Plan & Billing** is shown to owners of the account only. Everyone sees the owners of the account, since those reach their workspace too. A workspace nobody has been invited to yet says so: only the account's owners reach it.
-
-Each row shows the member's name, their email, their **Access** in that workspace, and whether their address is **Verified**.
+**Plan & Billing** is shown to owners of the account only.
 
 ## Invite someone
 
-Enter an email address in the box at the top right, choose what the invitation grants, and click **Invite**. An owner of the account can grant any of its workspaces or the account itself; an owner of a workspace only their own workspaces.
+Click **Invite someone**, enter their email address, choose where they work and what they may do there, and click **Invite**. An owner of the account can let someone into any workspace or make them an owner of the account; an owner of a workspace only into their own workspaces. An editor invites nobody.
 
 What the invited address already has decides what happens:
 
-* **New to the platform**: an invitation email with a link that sets a password. Taking it up asks for a first and last name and a password, or for a Google account under the invited address.
-* **A user of one of your Apps, but no member**: the same invitation email. Being a user of an App gives nobody the App Manager.
-* **A member already**: the access is added to what they hold, at once and without an email. This is how someone reaches a second workspace: it is there at their next look.
-* **A member who never took up their invitation**: a fresh invitation email. The row shows the resend icon until they do.
+* **New to the platform**: an invitation email with a link that sets a password. Taking it up asks for a first and last name and a password, or for a Google account under the invited address. An installation that sends no mail shows you the link instead, to hand over yourself.
+* **A user of one of your Apps, but no member**: the same invitation. Being a user of an App gives nobody the App Manager.
+* **A member already**: the access is added to what they hold, at once and without an email. Nobody loses anything by being invited again.
+* **A member who never took up their invitation**: a fresh invitation. Any link sent before stops working.
 
-## Change what someone holds
+## Change what someone reaches
 
-* **Access**: choose **Owner** or **Editor** on a member's row in a workspace.
-* **Send invitation again**: the circular arrow on the row, for a member who never took up their invitation. Any link sent before stops working.
-* **Remove from a workspace**: the trash icon on a member's row in a workspace. They lose that workspace at once, with the connections they have open, and keep whatever else they hold. A member left holding nothing is no member any more; if they are still a user of an App, they stay that, without the App Manager.
-* **Delete member**: the trash icon on a member's row under the owners of the account. This removes them from the platform and from every App where their address was the username. It cannot be undone; you can always invite them again.
+Open the member's card:
 
-Every change bites at once, however long the member's sign-in would otherwise last.
+* **Owner of the account**: the switch under the account's name. Only an owner of the account sees it as a switch.
+* **Workspaces**: **No access**, **Editor** or **Owner** for each workspace you own.
+* **Invite again**: for a member who has not signed up yet.
+* **Remove from the account**: they lose every workspace at once, and the connections they have open. Their Apps stay, and so does their login to every App they are a user of. You can invite them again at any time.
 
-An account keeps at least one owner. There is no way to take account ownership away again in the Manager: delete the member and invite them back with the access they should have.
-
-<figure><img src="../.gitbook/assets/manager-members.png" alt="The Members screen: the owners of the account, the members of a workspace, and the box that invites one"><figcaption></figcaption></figure>
+Every change takes effect at once. Taking away the last thing somebody holds removes them from the account, so the card asks first. Nobody changes their own access, and an account keeps at least one owner.

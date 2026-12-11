@@ -14,7 +14,7 @@ The invited users of an App connect their AI client by the App's own address ins
 
 ## The MCP address
 
-Open **AI clients** in the App Manager. The first card shows the workspace's MCP address:
+Open **MCP** in the App Manager's menu. The first card shows the workspace's MCP address:
 
 ```
 https://<your platform host>/<account>.<workspace>/mcp

@@ -151,6 +151,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **End value**: Value at the end of the scale.
   * **Label**: The numbers written along the scale.
     * **Visible**: Shows the numbers along the scale.
+    * **Format**: How the gauge's numbers are written - along the scale, in a text cloud: a named format (fixedPoint, percent) or a pattern (#,##0.0, 0' %'); auto lets the gauge choose.
     * **Size**: Font size of the scale numbers in px.
     * **Weight**: Font weight of the scale numbers, 100 (thin) to 900 (black). Range 100 to 900.
     * **Color**: Color of the scale numbers; empty or auto keeps the theme's.

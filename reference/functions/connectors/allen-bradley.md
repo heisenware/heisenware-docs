@@ -204,7 +204,7 @@ Returns `true` when all writes complete, also for an empty object. Throws an err
 
 ### `getDiscoveredTags`
 
-Returns the tags this instance knows: every tag it has read, written or subscribed to. The PLC's own tag list is not browsed. Use this for debugging.
+Returns the tags this instance knows: every tag it has read, written or subscribed to. A tag whose read or write failed is not listed, and the PLC's own tag list is not browsed. Use this for debugging.
 
 #### Parameters
 

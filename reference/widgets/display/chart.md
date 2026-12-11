@@ -220,10 +220,10 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Position**: Side of the pane the axis is drawn on; top and bottom apply to a rotated plot. Choices: Left, Right, Top, Bottom.
     * **Width**: Thickness of the axis line in px.
     * **Color**: Color of the axis line; auto keeps the theme's.
-    * **Start value**: Lowest value shown on the axis; empty fits the data.
-    * **End value**: Highest value shown on the axis; empty fits the data.
+    * **Start value**: Lowest value shown: the axis starts exactly there. Empty fits the data.
+    * **End value**: Highest value shown: the axis ends exactly there. Empty fits the data.
     * **Visible**: Draws the value axis line.
-    * **End on tick**: Ends the axis on a major tick instead of at the data edge (always on while scaling to constant lines).
+    * **End on tick**: Ends the axis on a major tick instead of at the data edge. Always on while scaling to constant lines; off with a start or end value other than 0.
     * **Inverted**: Reverses the axis direction.
     * **Label**: Labels along the value axis: layout, format and font.
       * **Visible**: Shows the value labels along the axis.
@@ -278,8 +278,8 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
 * **Zoom and pan**: disabled: fixed view; enabled: wheel and pinch zoom, drag pans (Shift+drag while Zoom by dragging a window is on); selectable: a lock button above the chart turns zoom on and off. Once zoomed or panned, a reset button above the chart brings the start view back. Choices: Disabled, Enabled, Selectable. *Set per screen.*
 * **Zoom along**: The axes zoom and pan act on: both; argument - the argument axis alone (horizontal, vertical in a rotated plot); value - the value axes alone. Zoomed along the argument axis alone, each value axis fits the points in view while Adjust on zoom is on. Choices: Both axes, Horizontal, Vertical. *Set per screen.*
 * **Zoom by dragging a window**: While zoom and pan is on, a mouse drag draws a window and zooms into it along the axes Zoom along names; Shift+drag pans. Mouse only: on touch, pinch zooms and a drag pans. *Set per screen.*
-* **Scale to fit constant lines**: Extends every value axis to include its constant lines, with 8 % padding so labels never clip.
-* **Synchronize value axes**: Twin axes in one pane share tick positions (grid lines coincide); a range may stretch beyond its data to match. Off: each axis keeps its own range and ticks.
+* **Scale to fit constant lines**: Extends every value axis to include its constant lines, with 8 % padding so labels never clip. A start or end value holds: the axis ends there, and a line beyond it is not drawn.
+* **Synchronize value axes**: Twin axes in one pane share tick positions (grid lines coincide); a range may stretch beyond its data to match. A start or end value other than 0 on one of them wins: every axis keeps its own range and ticks, as in a Pareto and with this off.
 * **Show tooltips**: Shows a value popup when hovering a point.
 * **Adjust on zoom**: Fits each value axis to the points in view after a zoom or pan along the argument axis; a value axis zoomed itself keeps its range, and so does a start or end value set on it.
 * **Auto hide point markers**: Hides point markers when points get too dense.

@@ -39,7 +39,7 @@ A placeholder is a box that your logic fills at run time.
 
 * **Add Text Variable** and **Add Image Variable** in the toolbar place one: pick the tool, then click the page.
 * Select a placeholder and its **Settings** open beside the page: give it a **Variable Name**. For text there are also the font, its size, the line height, the text colour and a background colour. The line height is in points, from one line's baseline to the next; left empty, the lines stand 1.2 times the font size apart.
-* Resize the box to say how much room the value has. A text starts at the box's left edge and is centred between its top and bottom, a text of several lines as one block. A value wider than its box breaks into lines at its spaces.
+* Resize the box to say how much room the value has. A text starts at the box's left edge and is centred between its top and bottom, a text of several lines as one block. A value wider than its box breaks into lines at its spaces, and a single word that is too long breaks at the box's edge. Empty lines print as you wrote them.
 
 {% hint style="info" %}
 #### The name is the contract
@@ -58,6 +58,10 @@ The variable name is the key your logic hands over: a placeholder named `invoice
 * Right-click an element for its stacking: **Bring to front**, **Send to back**, **Move up**, **Move down**. A placeholder has to lie above the background to be seen.
 * **Scaling** in the toolbar zooms the canvas, between 10 and 200 %. Its **auto-scale** fits the page into the panel, and the checkbox next to it keeps it fitted while you work.
 
+## When a template cannot be drawn
+
+If something in a template cannot be drawn, such as a picture whose file was deleted from the Files explorer, the editor says why and shows the elements as outlines. Correct or delete the one that breaks it. Until then, filling the template fails with the same reason.
+
 ## Filling it from a flow
 
 Place an executor for the template's `fillTemplate` on the [Flowboard](flowboard/README.md): **Utilities** > **PDF Templates** > your template > `fillTemplate`. Wire one object into `values`, with a key per placeholder, and trigger it once when the document is due. The executor shows the rendered page on its output, so you see the result while you build.
@@ -68,7 +72,7 @@ See [PDF templates](../reference/functions/utilities/pdf-templates.md) for the f
 
 ## Deleting a template
 
-Open the list again from the template's name at the editor's top right. The trash icon next to a template removes it, after a question; the pencil renames it.
+Open the list again from the template's name at the editor's top right. The trash icon next to a template removes it, after a question; the pencil renames it. An executor that calls the template keeps the old name, so correct it after a rename.
 
 {% hint style="danger" %}
 Removing a template removes its instance. Every executor on the Flowboard that calls it stops working, so check the Functions explorer for who uses it first.

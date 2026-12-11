@@ -7,7 +7,7 @@ description: >-
 
 <figure><img src="../../../.gitbook/assets/widget-map.png" alt="Map of Germany with four acme sites as factory markers in their status colors: Hamburg, Berlin, Düsseldorf and Munich" width="688"><figcaption></figcaption></figure>
 
-A map shows places on a Google map: plants, warehouses, vehicles or machines in the field. Your logic delivers the markers with their coordinates, and each marker can bring its own icon, color and label, for example the status color of a site. **Show labels** writes the labels beside the markers; otherwise they show on hover. The map can center itself on the markers, and users zoom and pan as they know it from Google Maps. A user who has moved the map keeps that view while markers come and go, until they press its reset button. A click on a marker gives your logic that marker with everything it carries, such as an id (`onMarkerClick`).
+A map shows places on a Google map: plants, warehouses, vehicles or machines in the field. Your logic delivers the markers with their coordinates, and each marker can bring its own icon, color and label, for example the status color of a site. **Show labels** writes the labels beside the markers; otherwise they show on hover. The map can center itself on the markers, and users zoom and pan as they know it from Google Maps. A user who has moved the map keeps that view while markers come and go, until they press its reset button. A click on a marker gives your logic that marker with everything it carries, such as an id (`onMarkerClick`). The map loads from Google, so the App [asks each user first](../../../app-player/README.md#maps-from-google).
 
 **Good for:** site and fleet overviews, tracking vehicles and containers, service calls in the field.
 
