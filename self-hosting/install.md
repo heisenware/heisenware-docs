@@ -170,6 +170,8 @@ Values you may want to set yourself:
 
 After editing `.env`, run `./start.sh`: it recreates only the containers whose configuration changed, those of the workspaces included. Deployed Apps keep running. `docker compose restart` never re-reads `.env`.
 
+To give the platform's internal secrets fresh values, run `./start.sh rotate`. It writes them into `.env` and restarts the services that use them.
+
 ### Certificates
 
 The ingress serves exactly two files from the `certs` folder:
@@ -183,7 +185,6 @@ The first install generates a self-signed pair there for this machine alone, val
 
 A later update keeps the pair it finds, but makes a pair an earlier installer made anew, with the names above, when
 
-* it names `heisenware.local` alone,
 * it was made valid for ten years, longer than a Mac trusts, or
 * it has 90 days left or fewer, or has ended.
 
@@ -225,7 +226,7 @@ After an update that made the certificate anew, download it again and trust the 
 {% hint style="warning" %}
 #### Why `docker compose down` is not enough
 
-The platform starts a container at run time for each workspace (its backend, media server, MCP server and databases) so that workspaces stay separated. Those belong to the `heisenware` Compose project as one-off containers, which a plain `docker compose down` skips by Compose's own rules. `./stop.sh` takes the services and the workspace containers down together, including containers a platform before v93 spawned, which carry no project labels yet.
+The platform starts a container at run time for each workspace (its backend, media server, MCP server and databases) so that workspaces stay separated. Those belong to the `heisenware` Compose project as one-off containers, which a plain `docker compose down` skips by Compose's own rules. `./stop.sh` takes the services and the workspace containers down together.
 {% endhint %}
 
 {% hint style="info" %}
@@ -285,7 +286,7 @@ A version with a newer Postgres moves each workspace's database at its first sta
 
 ### An installation in another folder
 
-An installation can live in another folder: one you named with `--dir`, or, where it was made before the installation folder existed, the one its installer was run in. While it runs, the new installer finds it and asks where to update it:
+An installation can live in another folder: one you named with `--dir`. While it runs, the new installer finds it and asks where to update it:
 
 1. **Where it is.**
 2. **Moved to `/opt/heisenware`** (on a Mac `/Users/Shared/heisenware`). After the backup, its `.env`, `certs/`, `backup/` and `docker-compose.yml` are copied there, and a `docker-compose.override.yml` of your own if it has one. The room check before the stop counts what is copied, the earlier backups above all.
@@ -298,9 +299,7 @@ The installer asks this at every update. To keep the installation where it is wi
 ./install.sh --dir <its folder>
 ```
 
-Leave the platform running for such an update. Once its containers are gone, after `./stop.sh` or `docker compose down`, nothing on the machine says where the installation lives: the installer finds its data without its folder, changes nothing and names the ways on. Start the installation in its folder (`./start.sh`, before v93 `docker compose up -d`) and run the installer again, or name the folder with `--dir`.
-
-Coming from v92, the installer also moves your secrets out of the old `docker-compose.yml` into `.env`: see [Upgrading from v92](upgrading-from-v92.md).
+Leave the platform running for such an update. Once its containers are gone, after `./stop.sh` or `docker compose down`, nothing on the machine says where the installation lives: the installer finds its data without its folder, changes nothing and names the ways on. Start the installation in its folder (`./start.sh`) and run the installer again, or name the folder with `--dir`.
 
 ## Back up and restore
 

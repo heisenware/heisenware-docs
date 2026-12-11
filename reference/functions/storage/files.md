@@ -105,19 +105,3 @@ Runs the clean-up now, as it runs every night.
 #### Output
 
 Returns the same report as `report`: `{ at, graceDays, asked, failed, released, blocked, files, held, waiting, removed, removes }`.
-
-## Files from before the file store
-
-### `convertLegacy`
-
-Converts the files of rows written before the file store existed: a file named by its path on the volume becomes a reference, and content a cell carries becomes one where it is larger than a cell holds. A value keeps its shape, one file stays one file and a list a list, and the file a path named stays on the volume. A cell whose file is gone is left as it is and named in the answer.
-
-The Media Server runs this by itself, ten minutes after it starts. Running it again is safe: what is converted is not found again.
-
-#### Parameters
-
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>options</code></td><td><code>agent</code></td><td>The agent the database's instance runs on. Without it, every database of the workspace that answers.</td><td>string</td></tr><tr><td></td><td><code>instance</code></td><td>The instance of the relational database class.</td><td>string</td></tr></tbody></table>
-
-#### Output
-
-Returns one entry per database: `{ database, cells, converted, retyped, failed, checks }`. `retyped` names the fields that became `files` fields because a cell held more than one file.

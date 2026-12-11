@@ -84,6 +84,6 @@ When you self-host, you are the platform operator. A wrong configuration can cos
 
 ## Install it
 
-The download is free at [heisenware.com/download](https://heisenware.com/download): one package with everything in it. [Install](install.md) is the step-by-step guide. Coming from v92, read [Upgrading from v92](upgrading-from-v92.md) first.
+The download is free at [heisenware.com/download](https://heisenware.com/download): one package with everything in it. [Install](install.md) is the step-by-step guide.
 
 Heisenware can help with an installation it has no way into: the installation dials out to Heisenware's support account for as long as you allow it, and not a moment longer. See [Remote support](remote-support.md).

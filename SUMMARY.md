@@ -176,7 +176,6 @@
 
 * [Cloud or on-prem](self-hosting/README.md)
   * [Install](self-hosting/install.md)
-  * [Upgrading from v92](self-hosting/upgrading-from-v92.md)
   * [Remote support](self-hosting/remote-support.md)
 
 ## Labs

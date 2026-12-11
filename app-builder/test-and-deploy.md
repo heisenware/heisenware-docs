@@ -81,7 +81,7 @@ The import report says what happened:
 * **Secrets to enter**: secret variables and secret inputs arrive empty, named one by one.
 * **Agents not present on this server**: the agents the App addresses that this platform does not know yet.
 
-A bundle exported by a platform older than v93 is upgraded to the current record schema while it is imported. What such an App still does the old way is a separate question: ask the assistant to check it. See [Upgrading from v92](../self-hosting/upgrading-from-v92.md).
+An App built on an older version may still lean on what has changed since: ask the assistant to check it. See [What older Apps must change](../reference/older-apps.md).
 
 {% hint style="info" %}
 Save a version of your App before you switch to an imported one. It is your way back if the bundle is not what you expected.

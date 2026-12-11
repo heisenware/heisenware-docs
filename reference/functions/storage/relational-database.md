@@ -392,7 +392,7 @@ Returns the changes of the model, newest first: when, which table, the function 
 
 ### `getDataModelDrift`
 
-Returns where the model and the database differ, per table: a table, field or relation made outside the model (by SQL from elsewhere, such as another system or a database console, by an import, or by an App built before the model was kept), one dropped outside it, a field the database holds with another type. Compared are tables, fields and their types, relations and the audit log.
+Returns where the model and the database differ, per table: a table, field or relation made outside the model (by SQL from elsewhere, such as another system or a database console, or by an import), one dropped outside it, a field the database holds with another type. Compared are tables, fields and their types, relations and the audit log.
 
 #### Parameters
 
@@ -1559,21 +1559,6 @@ The callback receives the affected row as an object, as it is now; a deleted row
 Returns `true` once the executor is listening. The rows arrive on the event outputs. Deleting the table ends the subscription.
 
 Triggering an event executor subscribes it; triggering it again with the same inputs changes nothing. The subscription pauses while the App is stopped and ends with its scope: a user's with the user's last connection, a shared one never by itself. To end it by hand, choose **Stop listening** on the executor's event input; the next trigger subscribes again. See [Backend events](../../../concepts/backend-events.md).
-
-## Removed functions
-
-These functions are gone since v93. Use their replacements.
-
-| Removed | Use instead |
-| ------- | ----------- |
-| `autoUpsertRow` | declare the table with [`defineTable`](relational-database.md#definetable), then [`upsertRow`](relational-database.md#upsertrow) |
-| `autoAddRows` | declare the table, then [`addRows`](relational-database.md#addrows) |
-| `changeRow` | [`updateRow`](relational-database.md#updaterow) with the `id` option |
-| `patchRow`, `changeRow` with `patch` | [`updateRow`](relational-database.md#updaterow) with `merge: true` |
-| `getTableRowCount` | [`countRows`](relational-database.md#countrows) |
-| `findOne` | [`findRow`](relational-database.md#findrow) |
-| `getHistoricalData`, the `trackHistory` option | [`getAuditLog`](relational-database.md#getauditlog), the `auditLog` option |
-| the `autoJoin` option | the [`include`](relational-database.md#related-rows-in-a-result) option |
 
 ## Tips and tricks
 

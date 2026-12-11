@@ -10,11 +10,10 @@
  * a change breaks what older Apps do, never as a "was" in the platform law
  * - so this page must never be written by hand either.
  *
- * Which rules the page carries: those in force at the release the docs
- * describe. A rule retires at `retiresAt`, and the six that retire at
- * `v93-0` changed during the v93 beta phase only - a v92 App never had that
- * behaviour, and v93 as it ships no longer has the rule. `--all` renders
- * them too, for a beta reader.
+ * Which rules the page carries: those of a change after v93-0 (OLDEST), the
+ * oldest version still in the field (Burkhard, 2026-12-11). The registry
+ * keeps the older ones, for an App file from then that is imported; `--all`
+ * renders them too.
  *
  * `refs` (issue numbers) is deliberately left out: it is internal.
  *
@@ -36,7 +35,7 @@
  *   node scripts/reference/migrations.mjs [--cloud <path>] [--check] [--all]
  * --cloud  the heisenware-cloud checkout (default: ../heisenware-cloud)
  * --check  write nothing; exit 1 when the page is stale
- * --all    include the rules that retire at this release (beta phase)
+ * --all    include the changes up to v93-0
  */
 
 import fs from 'node:fs'
@@ -56,8 +55,16 @@ const SOURCE = path.join(CLOUD, 'mcp', 'src', 'core', 'migrationRules.json')
 const START = '<!-- generated -->'
 const END = '<!-- /generated -->'
 
-/** The release this documentation describes; rules retiring here are spent. */
-const RELEASE = 'v93-0'
+/** The oldest version in the field: what changed up to it, no App has to change any more. */
+const OLDEST = [93, 0]
+
+/** Whether a version comes after OLDEST: `v93-1` and `v94-0` do, `v93-0` and every `v93-beta34` do not. */
+function isLater (version) {
+  const [, major, pre, minor] = /^v(\d+)-([a-z]*)(\d+)$/.exec(version) ?? []
+  if (major === undefined) throw new Error(`migrations: cannot read the version '${version}'`)
+  if (Number(major) !== OLDEST[0]) return Number(major) > OLDEST[0]
+  return pre === '' && Number(minor) > OLDEST[1]
+}
 
 /**
  * The areas in the order a reader meets them, with the heading each one
@@ -75,7 +82,7 @@ const AREAS = [
 ]
 
 function render (registry) {
-  const rules = registry.rules.filter(r => ALL || r.retiresAt !== RELEASE)
+  const rules = registry.rules.filter(r => ALL || isLater(r.changedIn))
   const out = [
     START,
     '<!-- Source: heisenware-cloud/mcp/src/core/migrationRules.json.',
@@ -136,7 +143,7 @@ function main () {
     return
   }
   fs.writeFileSync(OUT, next)
-  const kept = registry.rules.filter(r => ALL || r.retiresAt !== RELEASE).length
+  const kept = registry.rules.filter(r => ALL || isLater(r.changedIn)).length
   console.log(`migrations: wrote ${path.relative(DOCS, OUT)} (${kept} of ${registry.rules.length} rules)`)
 }
 

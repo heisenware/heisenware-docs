@@ -131,4 +131,5 @@ redirects:
   tutorials/integration-guides/connectivity-setup-guide: concepts/agents-and-where-code-runs.md
   tutorials/on-premise-installation: self-hosting/install.md
   tutorials/on-premise-remote-support: self-hosting/remote-support.md
-  tutorials/upgrading-from-v92-to-v93: self-hosting/upgrading-from-v92.md
+  self-hosting/upgrading-from-v92: self-hosting/install.md
+  tutorials/upgrading-from-v92-to-v93: self-hosting/install.md

@@ -1,15 +1,15 @@
 ---
 description: >-
-  Everything an App built on an older version has to change in v93, and how to find the places that need it.
+  What an App built on an older version has to change, from v93-0 on, and how to find the places that need it.
 ---
 
 # What older Apps must change
 
-An App built on v92 keeps running in v93, and the platform converts what it can by itself. What it cannot convert is on this page: one entry per change, what it **was** and what it **is now**.
+An App built on v93 keeps running in later versions, and the platform converts what it can by itself. What it cannot convert is on this page: one entry per change since v93-0, what it **was** and what it **is now**.
 
 You do not have to read it. Ask the assistant, or your own AI client, to check the App:
 
-> Check this App for what v93 changed.
+> Check this App for what has changed.
 
 It applies the same list to that App's records and names the executors, modifiers, triggers, inputs and widgets that have to change. The App Builder says in one line that an App leans on something older, so you find out without asking.
 
@@ -19,7 +19,7 @@ Change a place only where it leans on the old behavior. Most entries describe so
 
 Some changes cannot be seen in an App's records at all, because nothing in them says which behavior the App expected. Those are marked, and they are the ones worth reading even when the check comes back clean.
 
-The platform side of an upgrade, the installation itself, is in [Upgrading from v92](../self-hosting/upgrading-from-v92.md). What is new in v93, rather than changed, is in the [release note](../release-notes/v93-blue-meth.md).
+What is new, rather than changed, is in the [release notes](../release-notes/v94-three-dimensional.md).
 
 <!-- generated -->
 <!-- Source: heisenware-cloud/mcp/src/core/migrationRules.json.
@@ -27,35 +27,11 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 
 ## Flows, triggers and values
 
-* **Was:** A filter's value was its verdict, true or false.
-  **Now:** Its value is what it lets through; the verdict is `passed`.
-
-* **Was:** A trigger source on a filter fired on every evaluation, false included, and `onChange` when the verdict flipped.
-  **Now:** It fires on a pass only. An edge that must hear "became false" hangs on a modifier with the same expression.
-
-* **Was:** A user's values were kept for good.
-  **Now:** They are dropped 3 hours after the user's browser left, and at a backend restart.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** `onChange` compared a user's first value with the shared one.
-  **Now:** It compares per user: a user's first value is a change, the target runs once more per new user.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** `$USER` in a modifier or filter was spliced in as text, so it was written quoted (`x.owner === "$USER"`).
-  **Now:** It is a binding: bare `$USER`; the quoted one stays the text.
-
-* **Was:** `$USER` in a static value was replaced wherever the letters stood, object keys included, and stayed as it was without a user.
-  **Now:** It is a token only (`$USER`, `${USER}`; `$USERS` stays text), in values only, and `null` without a user.
-
 * **Was:** A `$token` resolved in whatever value an input or an address part held, one that arrived at run time too: over a wire, from a widget, as a call's parameter or an endpoint's argument. Before v93-beta25 `set_dynamic_address` kept its value there.
   **Now:** A `$token` resolves only in a value set at design time (`set_input_default`, `set_address`, `set_dynamic_address`); a value that arrives is taken as it came. Set the address part again with `set_dynamic_address`; where arriving text has to carry a variable, a modifier builds it (`$name` is a binding there).
 
 * **Was:** A variable that held nothing - no default, nothing written - read as nothing, and its `$token` stayed as written: a function received the text `$name`, an expression `undefined`. A default of `null` was stored as a value.
   **Now:** It is `null`, as `$USER` is without a client: where it is read and where its token is used; a name that is no variable stays as written. A default of `null` is none: `update_variable` with `defaultValue: null` removes it, and `''` is a value.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** A trigger's "Delay by 0.1 s ... 2 s".
-  **Now:** An import drops it: set the delay on the trigger source that should wait.
   *The records cannot show this one: check it yourself.*
 
 * **Was:** The tabs of one user were one client: a value one tab wrote and a `$variable` it set were every tab's of that user.
@@ -65,52 +41,13 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 * **Was:** A constructor created a shared instance whose name begins with `__` and six hex characters (`__0a1b2c`), typed or from data. Its agent dropped it at its next restart: that shape is a per-user instance's name.
   **Now:** A constructor refuses such a name. A shared instance takes another name; one instance per user is named with `<client>`.
 
-* **Was:** An error handler's payload was `{ message, cause }`, `cause` as the function threw it.
-  **Now:** It is `{ message, cause, originalPayload }`, `cause` the reason as text: a modifier that read into it (`x.cause.code`) reads `x.originalPayload.cause`.
-
 * **Was:** A failure that came over the bus began with the call that failed, `[vrpc <agent>-<Class>-<function>]: <reason>`: in an executor's status `message` and in an error handler's `message` and `cause`.
   **Now:** They hold the reason alone; the backend's log names the call (`get_container_log`). A modifier that cut off or matched the `[vrpc ...]: ` part reads the reason as it is.
-
-* **Was:** The tablet screens were 768x1024 and 1024x768.
-  **Now:** They are 800x1280 and 1280x800; an import centres a v92 tablet layout on them.
-  *The records cannot show this one: check it yourself.*
 
 * **Was:** A release took every function the App Builder's backend takes: a flow could call a function that builds an App on the Variables, Endpoints or Themes of a release, its own App's or another's (`define`, `update`, `rename`, `remove`, `applyData`, `reveal`), and the release wrote the change into its records.
   **Now:** A release takes what runs an App: every read, `Executor.trigger` and `setInputValue`, the endpoints' `trigger`, `triggerWith`, `setInput1` to `setInput10`, `getInput1` to `getInput10`, `getOutput` and `getStatus`, and `Application.reportClient`; no request creates or deletes an instance. Any other function answers `Could not find function` in the deployed App, while Test in the App Builder still runs it. A flow writes a runtime variable by an output or extension, and calls another App through its endpoints.
 
 ## Widgets and pages
-
-* **Was:** Data grid, list and tiles sent `onUpdate` beside `onChange` and `onDelete`.
-  **Now:** `onChange` carries the whole row, `onDelete` the key; `onUpdate` is gone: bind `onChange`.
-
-* **Was:** A form wrote `formData` on every change.
-  **Now:** `formData` goes out 1 s after the last keystroke; once per entry is `submitted`.
-
-* **Was:** Dates came from form, grid, list and tiles as timestamps.
-  **Now:** They come as a calendar date `2026-10-01`, an instant `2026-10-01T06:30:00Z` or a time of day `08:30:00`, never a raw timestamp.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** A nested field was named with a dash (`address-street`): a form's and a grid's events, a chart's series.
-  **Now:** A nested field is named by dot (`address.street`); a dash is a plain character.
-
-* **Was:** In a timeline a null value carried a block on; tracks were drawn bottom-up.
-  **Now:** A null value ends a block; the first track is the top row.
-
-* **Was:** A widget framed itself as a tile (`viewAsTile`).
-  **Now:** A Card behind the widget frames it; an import drops the setting.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** The top bar.
-  **Now:** A sticky group of a Card, a Text and a Button with the Logout action; an import drops the bar.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** A v92 App carried its icon.
-  **Now:** An import leaves it out: set the icon once more (`set_app_identity`).
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** `autoTranslate`, `supportedLanguages`, a widget's `translate` list and its props per language.
-  **Now:** An import drops them: one App speaks one language (`props.locale`), another language is a translated copy.
-  *The records cannot show this one: check it yourself.*
 
 * **Was:** A map and a form's Location fields loaded Google Maps at once.
   **Now:** They load it after the user agrees: until then a map is an offer in its place and a Location field a plain text box with the offer beside it, and the browser keeps the choice per App. An App whose consent is covered otherwise (a works agreement, its own banner) loads at once: `set_app_identity` `thirdPartyConsent: 'covered'`, on the member's word only.
@@ -153,37 +90,6 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 
 ## Databases
 
-* **Was:** `autoUpsertRow` and `autoAddRows` made the table as they wrote.
-  **Now:** Declare the table (`define_table`), then `upsertRow` / `addRows`.
-
-* **Was:** `changeRow(table, id, data)`.
-  **Now:** `updateRow(table, data, { id })`.
-
-* **Was:** `patchRow`.
-  **Now:** `updateRow` with `merge: true`.
-
-* **Was:** `findOne`.
-  **Now:** `findRow`.
-
-* **Was:** `getHistoricalData` and the table option `trackHistory` kept and read a history.
-  **Now:** A table's `auditLog` keeps it (`define_table`), `getAuditLog` reads it.
-
-* **Was:** `autoJoin` joined related rows.
-  **Now:** `include` names what to join. A row carries what it points to by the relation's name (`order.customer`), children only when `include` names them (`customer.orders`); wires reading joined rows take those names.
-
-* **Was:** `getTableData`, `getHistoricalData` and `executeSql` took `locale`, `dateStyle` and `timeStyle` and answered dates as text.
-  **Now:** Dates come as data, widgets format them in the viewer's zone; the options are gone (an import removes them from an options object).
-
-* **Was:** `executeSql` answered rows for a statement starting with SELECT and `[results, metadata]` for any other read (WITH ...).
-  **Now:** It answers the rows of every read: drop the `[0]`.
-
-* **Was:** A filter, `fields` or `order` went into the SQL as written.
-  **Now:** Each names a column, else `Unknown field`.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** The workspace's database was Postgres 11: `EXTRACT(field FROM ...)` answered a floating-point number.
-  **Now:** It is Postgres 18: `EXTRACT` answers an exact numeric, which `executeSql` answers as text and `read` as a number up to 15 digits. `date_part('field', ...)` answers the number.
-
 * **Was:** Text that is no number (`'1,5'` with a decimal comma, `'abc'`) written into a `number` field was stored as NaN: it read back null and made `sum` and `avg` over the column NaN.
   **Now:** A row function refuses it: `'1,5' is not a valid number for price in table orders`. A modifier turns such text into a number (decimal point) before the write; a computed NaN is stored as null.
   *The records cannot show this one: check it yourself.*
@@ -223,74 +129,12 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
   **Now:** On SQL Server a `json`, `file` or `files` field is its value in every process, over one table and over several: `defineTable` marks its TEXT column with the extended property `hwFieldType`. A field whose column carries no mark - a table defined before v94-0, or made by SQL - is text, and refuses an object, until `defineTable` defines the table again. A flow that parsed the field's text takes its value.
   *The records cannot show this one: check it yourself.*
 
-* **Was:** `onChange` heard the writes of the platform's row functions.
-  **Now:** On PostgreSQL it calls once per row, for every write: a bulk insert and SQL included.
-
-* **Was:** `ssl: true` did nothing.
-  **Now:** `ssl: true` encrypts and wants a certificate the system or the workspace trusts (Trusted Certificates); omitted, the database decides.
-
-* **Was:** A relation without a role named its parent by cutting one `s` (`batches`: `batche`, `batcheId`).
-  **Now:** The English singular (`batch`, `batchId`). An App that declares such a relation again gets a second column.
-
-## Time series
-
-* **Was:** A recorder tagged every point with its App (`app`).
-  **Now:** Points carry no `app` tag.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** A numeric `timestamp` was read as nanoseconds.
-  **Now:** A numeric `timestamp` is epoch milliseconds.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** Connecting an Influx created Heisenware's storage tiers in it.
-  **Now:** An Influx the workspace connected is written only with `ladder: true` or after `adoptLadder()`; without them it is read as it is.
-
 ## Files
-
-* **Was:** An upload or photo widget that holds one file (`restrictions.maxFiles`, `maxPhotos` 1, the default) wrote a list of one, an empty list when cleared.
-  **Now:** It writes the file's entry, nothing once it is empty: drop the `[0]` where its value is read. A widget that holds several writes a list.
-
-* **Was:** A file was `{ name, type, path }`, a path in runtime-files, or carried `base64` of any size.
-  **Now:** A file is an entry: a reference `{ id, name, type, size }`, or content up to 64 kB. Stored rows are converted; a flow that read `path` hands the entry on.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** A signature widget wrote a base64 string.
-  **Now:** It writes an entry; the string is its `base64`.
-
-* **Was:** A `file` field held any shape, a list included.
-  **Now:** A `file` field holds one file, a `files` field a list; `changeFieldType` converts between the two.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** `upsertRow` wrote a row's file content into runtime-files.
-  **Now:** It writes no file: a file a flow produced goes to the store with `Files.store`, the row keeps its entry.
-  *The records cannot show this one: check it yourself.*
-
-* **Was:** A user of an App read the whole file server, uploaded and deleted on it.
-  **Now:** A user reads runtime-files/, uploads into the file store and deletes nothing. A flow that showed a user a file from another folder moves it.
-  *The records cannot show this one: check it yourself.*
 
 * **Was:** An upload widget took a picture whatever file categories were ticked (`restrictions.accept`).
   **Now:** It takes files of the ticked categories only. Where users add pictures too, tick `Images`, or `Photo` for the camera.
 
 ## Utility functions
-
-* **Was:** `CircularBuffer`.
-  **Now:** `Buffer`.
-
-* **Was:** `SiloSimulator`.
-  **Now:** `SignalSimulator` with preset `silo`.
-
-* **Was:** DataStore `push`, `pop`, `length`, `update(data, where)`, `indexOf`, `includes`.
-  **Now:** `pushBack`, `popBack`, `getSize`, `update(where, fields)`; select by condition (`find`, `filter`) for `indexOf` and `includes`.
-
-* **Was:** `accumulate(value)` took any value.
-  **Now:** Accumulator takes an object of fields only.
-
-* **Was:** `offX`, `removeListener`, `removeAllListeners` (`removeListeners`) ended listening.
-  **Now:** They are gone: listening ends at the executor.
-
-* **Was:** Timer `start`, Stopwatch `start` and `stop` answered nothing and took any input.
-  **Now:** They answer a state or a boolean; invalid input fails.
 
 * **Was:** PdfTemplate `fillTemplate` answered nothing, without an error, when the document could not be drawn: a value with a letter its text variable's font lacks (`č`, `ı`) or with a line break, a file that is gone. A variable handed an object, as a file entry for a picture, printed nothing. Its editing functions (`addElement`, `changeElement`, ...) reported success the same way, also for an element the template does not hold.
   **Now:** They fail naming why, so the error handler runs: a check for an empty answer behind `fillTemplate` never holds. A value with a letter its font lacks is drawn whole in Roboto; what Roboto lacks too (an emoji) fails the fill, naming the variable and the characters; so does a variable handed an object: hand a picture's `base64`. A text variable made without a font is written in Roboto, not Helvetica.
@@ -309,33 +153,6 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 
 ## Connectors
 
-* **Was:** Http `post`, `put`, `patch`, `delete`, `head`, `options` answered the raw response; unknown options passed.
-  **Now:** Every verb but `get` answers `{ status, statusText, headers, data }`; unknown options are refused.
-
-* **Was:** `readVariable` answered nothing for an unknown node.
-  **Now:** It fails on an unknown node; a list of addresses answers `[{ address, nodeId, value }]`.
-
-* **Was:** Email `send` answered nothing when the email did not go out - login refused, server not reachable, recipient refused - and its output fired as if sent.
-  **Now:** It fails naming why, so its error handler runs and its output does not fire; with one recipient of several refused it fails too, the others got the email. `canCommunicate` checks the login without sending.
-
-* **Was:** `readAllItems` asked the PLC without looking at the connection.
-  **Now:** It needs a connection first; a bad item stands as `'BAD 255'`.
-
-* **Was:** A text read handed its options to textract.
-  **Now:** It takes four options - `preserveLineBreaks`, `preserveOnlyMultipleLineBreaks`, `includeAltText`, `typeOverride` - and refuses any other.
-
-* **Was:** An unknown `securityMode` or `securityPolicy` (the once documented `'unauthorized'`) was ignored.
-  **Now:** It fails at creation: `None`, or a mode and a policy the server offers.
-
-* **Was:** GpioCounter `onCount`, `onStateChange`, `getCount`, `getState`.
-  **Now:** `onEvent`, `getEvents`, `getData`.
-
-* **Was:** The OPC UA server of v92.
-  **Now:** It changed throughout: rebuild each call from `describe_class OpcuaServer`.
-
-* **Was:** The MIP connector of v92.
-  **Now:** It changed throughout: rebuild each call from `describe_class Mip`.
-
 * **Was:** Mip `read` called whatever method `<Service>.<method>` named: `read('MDUnits.delete', ...)` deleted.
   **Now:** `read`, `getReadParameters` and `getReadableFields` take a service's `list...` methods only and refuse any other: `create`, `update`, `delete` and `execute` call those, `rawServiceCall` answers as MIP sends it.
 
@@ -345,12 +162,6 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 * **Was:** Mip `read` sent a filter on a field the service neither filters by nor returns to MIP, which ignored it and answered every row.
   **Now:** `read` refuses it, naming the field and the service: `getReadParameters` and `getReadableFields` name what it takes. A filter on a field MIP returns but does not filter by is applied by the connector to the rows.
   *The records cannot show this one: check it yourself.*
-
-* **Was:** The SensorThings connector.
-  **Now:** It is gone.
-
-* **Was:** The Process Simulations extension (`EnergySimulator`, `SiloSimulator`).
-  **Now:** It is no longer offered: `SignalSimulator` with a preset (`energyMeter`, `silo`, `cncMachine`).
 
 * **Was:** A plain text read (`File.readTxt`, `File.read` of a .txt, a text read with `typeOverride` 'text/plain') decoded a file that is not UTF-8 by the encoding a detection guessed: Windows-1252 text often arrived as Cyrillic or Greek, a Cyrillic or Greek file arrived as written.
   **Now:** Without `encoding` a byte order mark names UTF-8 or UTF-16, other UTF-8 reads as UTF-8 and the rest as Windows-1252. A file in another encoding is read with its WHATWG label in `encoding`: 'windows-1251', 'iso-8859-5', 'iso-8859-7'.

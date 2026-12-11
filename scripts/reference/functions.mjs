@@ -108,6 +108,7 @@ const INTERNAL = {
   'Database.getFileHolds': 'platform helper: which columns hold files',
   'Database.getLegacyFileCells': 'platform helper for the file migration',
   'Database.checkFileCells': 'platform helper for the file migration',
+  'Files.convertLegacy': 'platform helper for the file migration: rows from before v93-0, run by itself',
   'Database.getSource': 'platform helper: names the data source for the data tools',
   'Influx.getSource': 'platform helper: names the data source for the data tools',
   'Serial.getBinding': 'diagnostic: answers the serial library binding, unusable in a flow',
