@@ -18,6 +18,7 @@
  *   dark      true to open the manager in dark mode
  *   viewport  optional { width, height }, default 1280x800
  *   scale     optional device pixel ratio, default 1 (2 for small text)
+ *   onePalette  true to give all frames of the GIF the same colors (for a filmed one)
  *   run       async ({ page, m, env }) => { ... }   m is the Recorder, see lib.js
  *
  * More than one frame gives <name>.gif; exactly one frame gives <name>.png;
@@ -87,7 +88,7 @@ async function record (file, opts, env, browser) {
   const written = []
   if (m.frames.length > 1) {
     const out = path.join(opts.out, `${story.name}.gif`)
-    fs.writeFileSync(out, lib.encodeGif(m.frames))
+    fs.writeFileSync(out, lib.encodeGif(m.frames, { onePalette: story.onePalette }))
     const optimized = lib.optimizeGif(out)
     written.push(`${out} (${m.frames.length} frames, ${mb(out)}${optimized ? ', gifsicle' : ''})`)
   } else if (m.frames.length === 1) {

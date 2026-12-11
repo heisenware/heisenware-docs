@@ -76,6 +76,8 @@ module.exports = {
 | `click(target?)` | move there, press (ring shows), release |
 | `dragTo(target, { steps, delay, settle })` | press, arm the drag with a small nudge, glide, drop |
 | `type(text, { delay })` | type into the focused element |
+| `film(run, { fps })` | film in real time while `run` acts: for what moves by itself, such as a 3D model; pair it with the storyboard's `onePalette: true`, set `clip` by hand |
+| `glide(target, ms)` | move the pointer in real time, inside `film` |
 | `focus(target, padding)` / `unfocus()` | crop every following capture to that element or box |
 | `still(name, { cursor })` | a PNG of its own, pointer hidden unless asked for |
 

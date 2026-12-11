@@ -130,8 +130,8 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 * **Was:** A form's number field put its `prefix` and `suffix` into the number pattern as written: a `%` showed the value times 100 (0.5 read `50 %`) and took a typed 50 as 0.5; `#`, `0`, `,`, `.`, `;` and `'` acted as digits, separators and pattern signs.
   **Now:** Prefix and suffix are text, shown as written: with the suffix `%`, 50 reads `50 %` and a typed 50 is 50. A field that held a fraction for a `%` suffix holds the percent number: convert in the flow (`x * 100` into the form, `x / 100` out of it).
 
-* **Was:** A group's row handed its members values alone: a command bound to a member (a form's `readOnly` and `disabled`, a data list's `searchValue`, a button's `done`, a toast's `message`) never ran, the other commands ran by their value, and a button's `disable` lost against its setting at the mount.
-  **Now:** A member takes a command from its row as every widget takes one: it runs when the row hands it a new value, the first one included, after the setting at the mount. A row binding of a command that did nothing acts now: take it out with `set_group_bindings` where it must not act.
+* **Was:** A group's row handed its children values alone: a command bound to a child (a form's `readOnly` and `disabled`, a data list's `searchValue`, a button's `done`, a toast's `message`) never ran, the other commands ran by their value, and a button's `disable` lost against its setting at the mount.
+  **Now:** A child takes a command from its row as every widget takes one: it runs when the row hands it a new value, the first one included, after the setting at the mount. A row binding of a command that did nothing acts now: take it out with `set_group_bindings` where it must not act.
 
 * **Was:** A chat message's `content` was read as HTML: tags in it took effect - a link, a picture, a handler that runs -, beside `**bold**` and line breaks. So were a chart point's argument, value and tag and a timeline's category in their tooltips.
   **Now:** They are text: HTML in them shows as written. A chat message's only markup is `**bold**` and line breaks. A flow that wrote HTML into a chat message or into what a tooltip shows writes text.
@@ -268,6 +268,9 @@ The platform side of an upgrade, the installation itself, is in [Upgrading from 
 * **Was:** A user of an App read the whole file server, uploaded and deleted on it.
   **Now:** A user reads runtime-files/, uploads into the file store and deletes nothing. A flow that showed a user a file from another folder moves it.
   *The records cannot show this one: check it yourself.*
+
+* **Was:** An upload widget took a picture whatever file categories were ticked (`restrictions.accept`).
+  **Now:** It takes files of the ticked categories only. Where users add pictures too, tick `Images`, or `Photo` for the camera.
 
 ## Utility functions
 

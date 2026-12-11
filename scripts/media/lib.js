@@ -209,6 +209,50 @@ class Recorder {
     await this.frame(hold)
   }
 
+  /**
+   * Films what the page does by itself, in real time, while `run` acts on it:
+   * for what moves without us (a 3D model that follows its values), where
+   * frame() is too slow. Takes `fps` frames a second, cut to the clip.
+   */
+  async film (run, { fps = 12 } = {}) {
+    const cdp = await this.page.context().newCDPSession(this.page)
+    const taken = []
+    cdp.on('Page.screencastFrame', e => {
+      taken.push({ data: e.data, at: e.metadata.timestamp * 1000 })
+      cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }).catch(() => {})
+    })
+    await cdp.send('Page.startScreencast', { format: 'png' })
+    try {
+      await run()
+    } finally {
+      await cdp.send('Page.stopScreencast')
+      await cdp.detach()
+    }
+    if (!taken.length) throw new Error('Nothing moved while filming')
+    const step = 1000 / fps
+    const end = taken[taken.length - 1].at
+    for (let at = taken[0].at, i = 0; at <= end; at += step) {
+      while (i + 1 < taken.length && taken[i + 1].at <= at) i++
+      this.frames.push({ png: cut(Buffer.from(taken[i].data, 'base64'), this.clip), delay: Math.round(step / 10) * 10 })
+    }
+  }
+
+  /** Glides the mouse in real time, for use inside film(). */
+  async glide (target, ms = 800) {
+    const from = { ...this.cursor }
+    const to = await this.point(target)
+    this.cursorVisible = true
+    const start = Date.now()
+    for (let t = 0; t < 1;) {
+      t = Math.min(1, (Date.now() - start) / ms)
+      const k = ease(t)
+      this.cursor = { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k }
+      await this.page.mouse.move(this.cursor.x, this.cursor.y)
+      await this.draw()
+      await this.page.waitForTimeout(25)
+    }
+  }
+
   /** Crops every following capture to the element (plus padding) or a box. */
   async focus (target, padding = 16) {
     if (typeof target.boundingBox === 'function') {
@@ -241,11 +285,29 @@ class Recorder {
 
 // --- encoding --------------------------------------------------------------
 
-function encodeGif (frames) {
+/** Cuts a PNG to a box of it; the whole PNG without one. */
+function cut (png, clip) {
+  if (!clip) return png
+  const [x, y, width, height] = [clip.x, clip.y, clip.width, clip.height].map(Math.round)
+  const out = new PNG({ width, height })
+  PNG.bitblt(PNG.sync.read(png), out, x, y, width, height, 0, 0)
+  return PNG.sync.write(out)
+}
+
+/** The colors a whole film shares: what stands still then stays the same from frame to frame. */
+function sharedPalette (frames) {
+  const samples = []
+  const every = Math.max(1, Math.floor(frames.length / 8))
+  for (let i = 0; i < frames.length; i += every) samples.push(PNG.sync.read(frames[i].png).data)
+  return quantize(Buffer.concat(samples), 256, { format: 'rgb565' })
+}
+
+function encodeGif (frames, { onePalette = false } = {}) {
   const gif = GIFEncoder()
+  const shared = onePalette && sharedPalette(frames)
   frames.forEach((f, i) => {
     const { data, width, height } = PNG.sync.read(f.png)
-    const palette = quantize(data, 256, { format: 'rgb565' })
+    const palette = shared || quantize(data, 256, { format: 'rgb565' })
     const index = applyPalette(data, palette, 'rgb565')
     gif.writeFrame(index, width, height, { palette, delay: f.delay, repeat: i === 0 ? 0 : undefined })
   })

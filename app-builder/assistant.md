@@ -25,10 +25,24 @@ The chips in the Console header say what the assistant takes as context besides 
 
 * **Executor Selected** or **Extension Selected**: the node you clicked on the Flowboard.
 * **Widget**: the widget you selected in the Page editor, with its type.
-* **File**: the file you selected in the [Files explorer](explorers/files.md). That is how a document reaches the assistant: select it, then ask. There is no attachment button here. A file that is not in the workspace yet goes up with **Upload** in the Files explorer first.
+* **File**: the file you selected in the [Files explorer](explorers/files.md). Select it, then ask.
 * **Global Context**: nothing selected, the whole App.
 
 It also knows the page and the screen you are on. "Make this red" works because the selection travels with your message.
+
+A file that is not in the workspace yet, you hand over with the paperclip, or you drop or paste it into the Console.
+
+### Photos from your phone
+
+What the assistant should see is often somewhere else: a machine, a cabinet, a type plate. The phone button beside the paperclip brings it here.
+
+1. Click the phone button. A code appears.
+2. Scan it with your phone's camera. A page opens, without an app and without a sign-in.
+3. Take the photos. They land in the Console, with your next message.
+
+The assistant can ask for photos too: it offers the code itself, and the phone lists what it would like to see.
+
+Is the machine with somebody else? **Copy link** and send it to them. The code works for a day and can only add files to this conversation: pictures and documents, up to 15 MB each. **Turn it off now** ends it sooner. [Planning](../app-manager/planning.md) has the same button.
 
 ## It works in the open
 

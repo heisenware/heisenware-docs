@@ -198,6 +198,7 @@
 
 ## Release notes
 
+* [v94 — Three Dimensional](release-notes/v94-three-dimensional.md)
 * [v93 — Blue Meth](release-notes/v93-blue-meth.md)
 * [v92 — Hotel](release-notes/v92-hotel.md)
 * [v91 — Worth It](release-notes/v91-worth-it.md)
