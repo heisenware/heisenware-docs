@@ -23,7 +23,7 @@ description: >-
 | [Kanban](kanban.md) | Board of cards grouped into stage columns, with drag-and-drop moves and click events. |
 | [Linear Gauge](linear-gauge.md) | Horizontal or vertical bar gauge for a numeric value with sub-value marker and colored scale ranges. |
 | [Live View](live-view.md) | Shows a drawing (SVG) or a 3D model (X3D) from the workspace's Files and changes its parts, named by element id, from one bound object of values: fill and line color, text, shown or hidden, rotation, movement, fill level, opacity; a click on a clickable part writes its id. |
-| [Map](map.md) | Google map plotting bound lat/lng markers with custom icons and labels, auto-centering on them; a click on a marker writes that marker as delivered. |
+| [Map](map.md) | Google map plotting bound lat/lng markers with custom icons and labels, auto-centering on them; each kind of marker may have a look of its own, users may move them; a click on a marker writes that marker as delivered. |
 | [Media View](media-view.md) | Displays bound media — pdf, image or svg, and a video (mp4, webm, mov) or sound (mp3, wav, ogg) in the browser's player — from a file object, file-server path or URL. |
 | [Pie Chart](pie-chart.md) | Pie, doughnut, funnel or pyramid chart of categorical shares or narrowing stages from data rows, with clickable slices and stages. |
 | [Pivot Table](pivot-table.md) | Pivot table of raw rows, one object per record: sums, counts, averages, minimums or maximums by the fields in its rows and columns, with totals, a field chooser for the user and Excel export. |

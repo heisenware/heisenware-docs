@@ -38,7 +38,7 @@ Beside the file store, the workspace has a volume with folders for different pur
 
 A picture on a page comes from an uploaded file; an image widget fits it into its box, so size the box to the layout and not to the file.
 
-Where a flow builds file names itself, give those files a folder of their own. An exported [bundle](../app-builder/test-and-deploy.md) carries the files an App refers to and a referenced folder as a whole, but never the loose files at the top of a zone.
+Where a flow builds file names itself, give those files a folder of their own. An exported [bundle](../app-builder/test-and-deploy.md) carries the files an App refers to, and the whole folder a built name lies in, but never the loose files at the top of a zone.
 
 ## Reading data while you build
 

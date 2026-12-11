@@ -300,7 +300,7 @@ On the workspace's own database the copy is recorded in the data model.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>The name of the table to copy.</td><td>string</td></tr><tr><td><code>newName</code></td><td></td><td>The name of the new table. A name that is taken is refused.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>actorId</code></td><td>Who made the change, for the data model's history.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th width="120">Key</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>name</code></td><td></td><td>The name of the table to copy.</td><td>string</td></tr><tr><td><code>newName</code></td><td></td><td>The name of the new table. A name that is taken, or under which another copy is being made, is refused.</td><td>string</td></tr><tr><td><code>options</code></td><td><code>actorId</code></td><td>Who made the change, for the data model's history.</td><td>string</td></tr></tbody></table>
 
 #### Output
 

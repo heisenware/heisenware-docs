@@ -57,7 +57,7 @@ A **bundle** is an App in a file, with the extension `.hwt`. It is how an App mo
 A bundle carries:
 
 * the App's records, as a version holds them;
-* every file in `uploads/` and `project/` that the App references, and the App's icons. Code that builds a file name at run time, such as `'/shared/uploads/icons/' + name`, takes the whole `icons` folder along, so keep such files in a folder of their own rather than directly under `uploads`;
+* every file in `uploads/` and `project/` that the App references, and the App's icons. Code that builds a file name at run time takes the whole folder along that stands before the built part: `'/shared/uploads/icons/' + name` and `/shared/uploads/icons/${name}.png` both take `icons`. Keep such files in a folder of their own rather than directly under `uploads`, from where none goes along;
 * the shape of the tables the App's functions name, with the tables they relate to.
 
 It does not carry rows, runtime files, backups or secrets.

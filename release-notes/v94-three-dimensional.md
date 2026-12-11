@@ -46,7 +46,7 @@ v94 is about what your users see. Your plant appears in 3D, seven new widgets jo
 * **Charts**: the [chart](../reference/widgets/display/chart.md) draws Paretos, histograms, box plots, waterfalls and candlesticks, hands over the point a user clicks and keeps its window in step with others. The [pie chart](../reference/widgets/display/pie-chart.md) draws funnels and pyramids, and a [timeline](../reference/widgets/display/timeline.md) keeps the user's zoom.
 * **Gauges and values**: the [circular gauge](../reference/widgets/display/circular-gauge.md) shows several values as rings, and a gauge's numbers take a format. A [value box](../reference/widgets/display/value-box.md) shows a change, a clock, a countdown or formatted text.
 * **Grids, lists and groups**: a [data grid](../reference/widgets/display/data-grid.md) cell shows a bar, a lamp or a trend line, users drag a [data list](../reference/widgets/display/data-list.md) into order, and a [group](../reference/widgets/layout/group.md) can be one row that scrolls sideways.
-* **Chat, map and iframe**: users write in the [chat](../reference/widgets/display/chat.md) and click [map](../reference/widgets/display/map.md) markers, and the [iframe](../reference/widgets/display/iframe.md) takes its address from a value.
+* **Chat, map and iframe**: users write in the [chat](../reference/widgets/display/chat.md), click [map](../reference/widgets/display/map.md) markers and move them, each kind of marker has a look of its own, and the [iframe](../reference/widgets/display/iframe.md) takes its address from a value.
 * **Buttons and icons**: [buttons](../reference/widgets/trigger/button.md) and [icons](../reference/widgets/trigger/icon.md) carry a badge, and a button a shortcut key.
 
 ## In the Page editor
@@ -67,7 +67,8 @@ v94 is about what your users see. Your plant appears in 3D, seven new widgets jo
 * **Files stay with whom they concern**: what you hand the assistant, project notes and backups open to members only. A file an App uses also opens to whoever may open your Apps.
 * **Time series**: what was recorded is kept and read back right: daily values stand on their day, a text among the numbers no longer stops the downsampling, and large backups restore. See [Timeseries database](../reference/functions/storage/timeseries-database.md).
 * **Files in their own encoding**: text, CSV, HTML, Markdown and XML files keep their umlauts, also those written by Excel on Windows. See [File I/O](../reference/functions/connectors/file-i-o.md).
-* **Copied tables**: a duplicated table takes rows and reads like its original at once.
+* **Copied tables**: a duplicated table takes rows and reads like its original at once. Of two copies made at the same moment under one name, the first one stays.
+* **An App takes its files along**: an exported App carries the folder of files it names while it runs, such as a picture per machine. They stayed behind before. See [Bundles](../app-builder/test-and-deploy.md#bundles).
 
 ## Running Apps
 
@@ -78,8 +79,8 @@ v94 is about what your users see. Your plant appears in 3D, seven new widgets jo
 
 * **Secret inputs**: a credential typed into an input before choosing **Secret Input** was saved in plain text in the App's versions. It is now sealed, in the Apps you already have too. Versions saved before this one still hold it: change such credentials at their source.
 * **Data grid columns on large windows**: in a window larger than the page's design size, a [data grid](../reference/widgets/display/data-grid.md)'s columns came out wider than the grid, and the last ones hid behind a scrollbar. They fit now, so a grid in a deployed App can look different.
-* **Data grid filters**: a filter comes back as its user left it, and a filter the App presets is a start the user can change or clear.
-* **Data grid rows**: a selected row shows as selected where a formatting rule colors it, and a pinned column no longer covers the last one when users edit by cell.
+* **Data grid filters**: a filter comes back as its user left it, and a filter the App presets is a start the user can change or clear. The line under the grid names every value of a filter; on a column with options it left some blank or named the wrong one.
+* **Data grid rows**: a selected row shows as selected where a formatting rule colors it, and a pinned column no longer covers the last one when users edit by cell. Rows with pictures stand level with a pinned column, and the item count shows in every grid that asks for it.
 * **Chart axes**: a value axis ends where its start and end value say, and a user's zoom stays while new rows arrive.
 * **After a lost connection**: a tab that reconnects many times no longer slows down.
 * **One language**: what the App Player says on its own, such as why an upload failed or why an App is not available, is in the App's language too.
