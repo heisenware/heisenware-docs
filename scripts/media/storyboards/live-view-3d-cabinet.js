@@ -42,13 +42,8 @@ module.exports = {
       await press()
       await page.waitForTimeout(1200)
       await m.glide([800, 700], 700)
-      // something has to move for the film to go on
-      for (let i = 0; i < 25; i++) {
-        await page.mouse.move(800, 700 + i % 2)
-        await m.draw()
-        await page.waitForTimeout(100)
-      }
-    })
+      await page.waitForTimeout(600)
+    }, { hold: 3500 })
     // the Lab as we found it
     await page.mouse.click(...ALL_FINE)
     await page.waitForTimeout(1500)

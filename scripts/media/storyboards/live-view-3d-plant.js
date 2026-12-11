@@ -37,7 +37,7 @@ module.exports = {
       await page.mouse.up()
       m.pressed = false
       await m.draw()
-      await page.waitForTimeout(2600)
-    })
+      await page.waitForTimeout(1500)
+    }, { hold: 3200 })
   }
 }

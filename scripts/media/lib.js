@@ -233,10 +233,15 @@ class Recorder {
    * Films what the page does by itself, in real time, while `run` acts on it:
    * for what moves without us (a 3D model that follows its values), where
    * frame() is too slow. Takes `fps` frames a second, cut to the clip.
+   *
+   * The browser hands over a picture only when something changes, and a last
+   * one late or never: what stands at the end is photographed, and stays for
+   * `hold` ms before the film begins again.
    */
-  async film (run, { fps = 12 } = {}) {
+  async film (run, { fps = 12, hold = 0 } = {}) {
     const cdp = await this.page.context().newCDPSession(this.page)
     const taken = []
+    let last
     cdp.on('Page.screencastFrame', e => {
       taken.push({ data: e.data, at: e.metadata.timestamp * 1000 })
       cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }).catch(() => {})
@@ -244,6 +249,8 @@ class Recorder {
     await cdp.send('Page.startScreencast', { format: 'png' })
     try {
       await run()
+      await this.draw()
+      last = await this.page.screenshot({ type: 'png' })
     } finally {
       await cdp.send('Page.stopScreencast')
       await cdp.detach()
@@ -255,6 +262,7 @@ class Recorder {
       while (i + 1 < taken.length && taken[i + 1].at <= at) i++
       this.frames.push({ png: cut(Buffer.from(taken[i].data, 'base64'), this.clip), delay: Math.round(step / 10) * 10 })
     }
+    this.frames.push({ png: cut(last, this.clip), delay: Math.max(hold, step) })
   }
 
   /** Glides the mouse in real time, for use inside film(). */
