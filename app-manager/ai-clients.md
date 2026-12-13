@@ -4,11 +4,7 @@
 
 Connect your own AI to a workspace: Claude, ChatGPT, Microsoft Copilot, Gemini, Le Chat or any client that speaks the [Model Context Protocol](https://modelcontextprotocol.io). It gets the same tools the [assistant](../assistant/mcp-server.md) uses, creating Apps, wiring executors, placing widgets, verifying the result, and works in the workspace **as you, with your rights**, until you disconnect it. You spend your own AI subscription; nothing runs through Heisenware's models.
 
-Nothing is installed: your AI client reaches the workspace at its **MCP address** and you sign in with your App Manager login. For an AI client on your own computer that should work with your local files, a [local MCP server](integrations.md#integration-types) is the alternative.
-
-{% hint style="info" %}
-Connecting AI clients is in **beta**, and the **Connect your AI client** card says so.
-{% endhint %}
+Nothing is installed: your AI client reaches the workspace at its **MCP address** and you sign in with your App Manager login. This holds for a client on your own computer too, such as Claude Code or Claude Desktop.
 
 The invited users of an App connect their AI client by the App's own address instead, with a reach of its own: see [Ask](ask.md).
 
@@ -47,7 +43,7 @@ The card below lists the vendors by their logo: Anthropic, OpenAI, Microsoft, Go
 
 A client that cannot sign in at all, a script or an automation tool, cannot connect yet.
 
-On an on-premise installation that is not published, the card leaves out the products their vendor's cloud calls, and Claude Desktop connects through a local MCP server instead: see [Reach from outside](#reach-from-outside-on-premise).
+On an on-premise installation that is not published, the card leaves out the products their vendor's cloud calls, and Claude Desktop connects through mcp-remote on your computer instead: see [Claude Desktop inside your network](#claude-desktop-inside-your-network).
 
 {% hint style="info" %}
 #### The server is named after its workspace
@@ -71,6 +67,16 @@ NODE_EXTRA_CA_CERTS=/opt/heisenware/certs/heisenware-fullchain.pem claude
 
 To keep it, add `export NODE_EXTRA_CA_CERTS=/opt/heisenware/certs/heisenware-fullchain.pem` to your shell profile. The file is `certs/heisenware-fullchain.pem` in the installation's folder: `/opt/heisenware` on Linux and WSL, `/Users/Shared/heisenware` on a Mac, where the path changes accordingly. On another computer, use a copy: **Download the certificate** under the MCP address saves it as `heisenware.crt`, and its path takes the place of the one above. With a certificate of your own from a publicly trusted authority ([Certificates](../self-hosting/install.md#certificates)), Claude Code needs none of this.
 
+### Other clients on-premise
+
+Codex, GitHub Copilot in VS Code, Antigravity and most other clients take the certificates your computer trusts. On an installation with its own self-signed certificate, their steps start with one more: **Download the certificate** under the MCP address, then, in the folder you saved `heisenware.crt` to, put it among your computer's trusted certificates:
+
+* on a Mac: `sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain heisenware.crt`
+* on Windows: `certutil -user -addstore Root heisenware.crt`
+* on Debian or Ubuntu: `sudo cp heisenware.crt /usr/local/share/ca-certificates/ && sudo update-ca-certificates`
+
+Then restart the client. Leave Codex's `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE` unset: with them, Codex refuses this certificate. A client built on Node.js takes `NODE_EXTRA_CA_CERTS` with the file's path instead, as Claude Code does.
+
 ## Sign in and allow
 
 The first time your AI client needs the workspace, your browser opens Heisenware's own page: it names the AI client, the workspace, your login and where the browser returns afterwards. You choose what it may do:
@@ -91,9 +97,15 @@ The tools tell your client which of them only read and which cannot be undone, s
 
 ## Connected AI clients
 
-The table at the bottom of the page lists the connections: the AI client and where it returns after a sign-in, its access (**Full access**, **Read-only access**, or _Ask in app_ for an [Ask](ask.md) connection of an App user), when it was connected and when it was last used. You see your own connections; owners of the workspace see every member's, with the login beside each.
+The table at the bottom of the page lists the connections: the AI client and where it returns after a sign-in, its access (**Full access**, **Read-only access**, or _Ask in app_ for an [Ask](ask.md) connection of an App user), when it was connected and when it was last used. You see your own connections; owners of the workspace see every member's, with the login beside each. **Refresh** reads the list again.
 
 **Disconnect** ends a connection at once: the next call of that client is refused, and it can connect again only after someone signs in and allows it anew. A connection nobody has used for 90 days is dropped the next time the member's access changes, and a member holds at most 20 at a time: the least recently used goes first.
+
+### App sign-ins
+
+An App that asks its users to sign in does not open for an AI client by itself: the client builds as you, and you are no user of the App. A connection with full access has **App sign-ins** on its row, with the number of sign-ins it holds. The dialog takes an **App** and the user it **Signs in as**, and **Add** grants it: from then on the AI client opens the App's released version as that user, and what it renders, clicks and reads there is that user's. A kiosk login names its device.
+
+No password is needed and none is kept: the platform hands the user's short session to the client each time it opens the App, so removing a sign-in closes the App to it at once. The connection's member and the owners of the workspace grant and remove them. A sign-in whose App no longer asks for one, or whose user is no user of the App any more, is marked so. A read-only connection has no App sign-ins.
 
 ## Files
 
@@ -124,16 +136,88 @@ The page then shows the published MCP address beside the inside one, and hands t
 
 Until the installation is published, the **Connect your AI client** card offers only what reaches it from where it runs: Claude Desktop and Claude Code, Codex, GitHub Copilot, Antigravity and Other. claude.ai, ChatGPT, Copilot Studio, Microsoft 365 Copilot, Gemini and Le Chat are called from their vendor's cloud, which cannot reach the installation, so they are not offered; the card says they show once the installation is published. A vendor left with fewer products names the ones left.
 
-Claude Desktop is offered with a local MCP server on your computer in place of its connector, since its connector too would call from Anthropic's cloud:
+Claude Desktop is offered with mcp-remote in place of its connector, since its connector too would call from Anthropic's cloud.
 
-1. Create your local MCP server under **Integrations**, **Add Integration**, **Local MCP server**. **Create it** in the step leads there and starts a new one.
-2. Copy its Claude Desktop lines from there into Claude Desktop: **Settings**, **Developer**, **Edit Config**. Claude Desktop starts the server with npx, so your computer needs Node.js.
-3. Quit and reopen Claude Desktop.
+### Claude Desktop inside your network
+
+[mcp-remote](https://www.npmjs.com/package/mcp-remote) is a widely used open-source helper: Claude Desktop starts it on your computer, and it speaks to the workspace's MCP address from there, sign-in included. Your computer is inside the network, so it reaches the installation where Anthropic's cloud cannot. The **Claude Desktop** tab gives the steps:
+
+1. Open Claude Desktop's settings file: **Settings**, **Desktop app**, **Extensions**, **Manage**, then **Edit config** under Local MCP servers. Add the lines the step shows, beside what the file holds:
+
+   ```json
+   {
+     "mcpServers": {
+       "heisenware": {
+         "command": "npx",
+         "args": ["-y", "mcp-remote", "https://heisenware.plant.local/acme.default/mcp"]
+       }
+     }
+   }
+   ```
+
+   Claude Desktop starts mcp-remote with npx, so your computer needs [Node.js](https://nodejs.org). On an installation with its own self-signed certificate the lines also carry `NODE_EXTRA_CA_CERTS`, so that mcp-remote trusts it. The path they name, `/opt/heisenware/certs/heisenware-fullchain.pem`, is the one on the installation's own machine: on your computer, name a copy instead, which **Download the certificate** under the MCP address saves as `heisenware.crt`.
+2. Quit Claude Desktop completely and open it again.
+3. A browser opens with this workspace: sign in, allow Claude Desktop once, and its tools are there.
+
+The file lies in `~/Library/Application Support/Claude/claude_desktop_config.json` on a Mac and in `%APPDATA%\Claude\claude_desktop_config.json` on Windows.
 
 ## Microsoft 365 Copilot
 
-Microsoft 365 Copilot is the one AI client that does not connect by the address alone: it does not register itself, so an admin of your Microsoft 365 registers its sign-in once, by hand, for your whole organization. Any member who builds in the workspace sets it up in [Integrations](integrations.md#set-up-microsoft-365-copilot), together with that admin. On an on-premise installation it is offered once the installation is published ([Reach from outside](#reach-from-outside-on-premise)). Picking **Microsoft 365 Copilot** under **Microsoft** on the AI clients page shows where it stands:
+Microsoft 365 Copilot is the one AI client that does not connect by the address alone: it does not register itself, so an admin of your Microsoft 365 registers its sign-in once, by hand, for your whole organization. Every member who builds in the workspace can set it up, best together with that admin; it takes a few minutes. On an on-premise installation it is offered once the installation is published ([Reach from outside](#reach-from-outside-on-premise)): Microsoft 365 Copilot calls from Microsoft's cloud.
 
-* **Not set up yet**: the reason, the four steps, and **Set it up**.
-* **Setup not finished**: the registration ID from Microsoft is still missing; **Continue the setup** opens it.
-* **Ready**: your organization has the agent. Once your Microsoft 365 admin has deployed it to you, open it among your agents in Microsoft 365 Copilot and sign in here the first time it asks.
+Everything about it is in one place: pick **Microsoft** on the AI clients page, then the tab **Microsoft 365 Copilot**. It says where your organization stands:
+
+* **Not set up yet**: why it needs a setup, the four steps, and **Set it up**.
+* The setup isn't finished: the registration ID from Microsoft's Teams Developer Portal is still missing.
+* Your organization has set up the agent: it reaches you once your Microsoft 365 admin has deployed it to you: open it among your agents in Microsoft 365 Copilot and sign in here the first time it asks. Your connection then shows under [Connected AI clients](#connected-ai-clients).
+
+Each agent is listed with **Ready to deploy** or **Registration ID missing**. **Continue the setup** or **Open** opens its setup again. **Remove** stops the agent at once for everyone who uses it and ends their connections; in Microsoft 365, remove its registration in the Teams Developer Portal and the agent in the admin center too. **Set up another agent** starts a second one, such as a new agent after an update that changed Heisenware's tools.
+
+### Set it up
+
+**Set it up** asks for the agent's name in Microsoft 365 Copilot, as your users will see it, and **Create** opens the setup with its four steps.
+
+{% stepper %}
+{% step %}
+#### Register the agent's sign-in
+
+In Microsoft's [Teams Developer Portal](https://dev.teams.microsoft.com/tools/oauth-configuration), Tools, **OAuth client registration**, register a client. The setup shows every value under the portal's own field names, each with a copy button:
+
+| Portal field | Value |
+| --- | --- |
+| Registration name | the agent's name and the workspace |
+| Base URL | the workspace's MCP address |
+| Restrict usage by org | My organization only |
+| Restrict usage by app | **Any Teams app**. With an existing Teams app ID, Copilot answers every tool call with an error |
+| Client ID, Client secret | issued by the workspace (the secret is hidden until you choose Show) |
+| Authorization endpoint, Token endpoint, Refresh endpoint | the workspace's MCP server |
+| Scope | `build` |
+| Enable Proof Key for Code Exchange (PKCE) | **on**. The portal has it off: switch it on, Heisenware refuses a sign-in without it |
+
+Save. The portal then shows an **OAuth client registration ID**.
+{% endstep %}
+
+{% step %}
+#### Enter the registration ID
+
+Paste that ID into the setup and save it.
+{% endstep %}
+
+{% step %}
+#### Deploy the agent
+
+**Download the agent package**, a zip file Heisenware builds for this agent. In the [Microsoft 365 admin center](https://admin.microsoft.com), open Agents, All agents, **Add agent**, choose the file, check the name and the icon, finish the deployment and choose the users or groups who build with Heisenware.
+
+The agent works one to two days after its first upload; until then Copilot says the Heisenware tools aren't available. A new Microsoft 365 needs more than a day before it runs custom agents at all.
+
+After a Heisenware update, download the package again and upload it the same way. Where the update changed Heisenware's tools, the package is a new agent: keep the old one until the new one works, then remove it.
+{% endstep %}
+
+{% step %}
+#### Sign in once
+
+Everyone chosen finds the agent among their agents in Microsoft 365 Copilot. The first time it needs Heisenware, each of them signs in on Heisenware's page and decides what it may do. Their connections show under [Connected AI clients](#connected-ai-clients), where each can be ended.
+
+They sign in in the browser Copilot runs in: Copilot opens Heisenware's page in a window of its own, and a sign-in finished in another browser never reaches it.
+{% endstep %}
+{% endstepper %}

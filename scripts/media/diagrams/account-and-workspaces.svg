@@ -66,8 +66,8 @@
   <text x="326" y="391" class="s" text-anchor="middle">your machines and hosts</text>
 
   <rect x="44" y="410" width="374" height="46" rx="8" class="card"/>
-  <text x="231" y="430" class="t" text-anchor="middle">Integrations</text>
-  <text x="231" y="447" class="s" text-anchor="middle">MQTT clients · VRPC clients · a local MCP server</text>
+  <text x="231" y="430" class="t" text-anchor="middle">Logins and topics</text>
+  <text x="231" y="447" class="s" text-anchor="middle">devices · programs · a tree of MQTT topics with its UNS</text>
 
   <!-- the barrier -->
   <path d="M441,160 L441,460" class="bar"/>
@@ -80,7 +80,7 @@
   <rect x="462" y="206" width="214" height="124" rx="8" class="card"/>
   <text x="569" y="236" class="t" text-anchor="middle">Everything of its own</text>
   <text x="569" y="262" class="s" text-anchor="middle">Apps · databases · files</text>
-  <text x="569" y="282" class="s" text-anchor="middle">agents · integrations</text>
+  <text x="569" y="282" class="s" text-anchor="middle">agents · logins · topics</text>
   <text x="569" y="310" class="s" text-anchor="middle">nothing of it is shared</text>
 
   <text x="569" y="362" class="n" text-anchor="middle">A member reaches it</text>

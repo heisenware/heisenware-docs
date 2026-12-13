@@ -113,7 +113,9 @@ redirects:
   app-builder/build-frontend/theme-editor: app-builder/theme-editor.md
   app-builder/deploy-and-maintain: app-builder/test-and-deploy.md
   app-builder/overview: app-builder/README.md
-  app-manager/inbound-integrations: app-manager/integrations.md
+  app-manager/inbound-integrations: app-manager/access.md
+  # 2026-12-13: Integrations gave way to MQTT & UNS, Access and Developers
+  app-manager/integrations: app-manager/access.md
   app-manager/overview: app-manager/README.md
   miscellaneous/waveshare-industrial-hmi: app-player/waveshare-kiosk.md
   production-apps/overview: app-player/README.md

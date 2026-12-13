@@ -1,6 +1,6 @@
 # Workspaces
 
-A workspace is an isolated area inside your [account](account.md) with its own Apps, databases, files, agents and integrations. Nothing in one workspace reaches another. Use several to separate teams, sites or the clients you build for.
+A workspace is an isolated area inside your [account](account.md) with its own Apps, databases, files, agents and logins. Nothing in one workspace reaches another. Use several to separate teams, sites or the clients you build for.
 
 Every account starts with one, named **Default**, whose id is `default`. How many it can hold is part of your [plan](plan-and-billing.md).
 
@@ -11,11 +11,12 @@ You can build as many Apps in a workspace as your plan allows. Every App in a wo
 * **Databases**: A [timeseries database](../reference/functions/storage/timeseries-database.md) (InfluxDB) for high-frequency sensor data, and a [relational database](../reference/functions/storage/relational-database.md) (PostgreSQL) for structured data.
 * [**Files**](../app-builder/explorers/files.md): The files your Apps use, managed in the App Builder's Files explorer.
 * [**Agents**](agents/README.md): The agents that connect your machines and hosts.
-* [**Integrations**](integrations.md): Shared connections to external systems.
+* [**Logins**](access.md): what signs in from outside, devices and programs, each with a login of its own.
+* [**Topics**](mqtt-and-uns.md): a tree of MQTT topics of its own, where the workspace's Apps and devices share their values under the plant's names, its UNS.
 
 The diagram below illustrates this structure:
 
-<figure><img src="../.gitbook/assets/account-and-workspaces.png" alt="An account with its members and plan, holding two workspaces; each workspace has its own Apps, databases, files, agents and integrations, and nothing crosses between them" width="720"><figcaption><p>Every App of a workspace reaches that workspace's own resources, and nothing else.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/account-and-workspaces.png" alt="An account with its members and plan, holding two workspaces; each workspace has its own Apps, databases, files, agents, logins and topics, and nothing crosses between them" width="720"><figcaption><p>Every App of a workspace reaches that workspace's own resources, and nothing else.</p></figcaption></figure>
 
 ## Switch workspaces
 
@@ -56,7 +57,7 @@ The same dialog changes the workspace's name.
 | ---------------------- | ------------------------------------------------------------------------------------------------ |
 | **Owner of the account** | Every workspace, the plan and billing, all members, and adding and deleting workspaces. |
 | **Owner of a workspace** | Builds in that workspace and chooses who else does. |
-| **Editor** | Builds in that workspace, its integrations included. |
+| **Editor** | Builds in that workspace, its logins included. |
 
 See [Members](members.md) for how to give and take access.
 
@@ -74,7 +75,7 @@ What goes:
 
 * Its Apps with their data and their deployed backends, and the App users who hold no other App.
 * Its databases and files.
-* Its agents' and integrations' logins. Whatever is connected loses its connection and cannot return.
+* The logins of its agents, devices and programs. Whatever is connected loses its connection and cannot return.
 * Its AI client connections and the assistant's conversations in it.
 * Members who hold nothing else leave the account. Someone who is still a user of an App stays that, without the App Manager.
 

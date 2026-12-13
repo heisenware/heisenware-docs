@@ -63,7 +63,7 @@ An INSYS LXC container behaves like a small virtual machine, so the web interfac
 
 1. Reach the container's file system over SSH or SFTP, at the address you gave it.
 2. Create a file `config.env` in the persistent `/data/` folder.
-3. Put the credentials of a **VRPC client** [integration](../integrations.md#integration-types) of your workspace into it:
+3. Put the username and password of an **API key** of your workspace into it, made under [Developers](../developers.md):
 
 ```
 HW_DOMAIN=<account>.<workspace>

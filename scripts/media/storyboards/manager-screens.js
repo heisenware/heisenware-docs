@@ -37,20 +37,34 @@ function mask ([apps, notes]) {
   }
 }
 
+/** Opens the workspace by its name in the switcher, unless it is open. */
+async function openWorkspace (page, name) {
+  const switcher = page.getByRole('button', { name: /^Workspace:/ }).first()
+  // the menu fills from the bus after the first paint
+  await switcher.waitFor({ timeout: 60000 })
+  if ((await switcher.getAttribute('aria-label')).endsWith(name)) return
+  await switcher.click()
+  await page.getByRole('menuitemradio', { name: new RegExp(`^${name}`) }).first().click()
+  await page.waitForTimeout(3000)
+}
+
 module.exports = {
   name: 'manager-screens',
-  description: 'The App Manager: dashboard, assistant, apps, agents, integrations, MCP, members (PNGs)',
+  description: 'The App Manager in acme.default: dashboard, assistant, apps, agents, MCP, members (PNGs)',
   login: true,
   viewport: { width: 1680, height: 950 },
 
   async run ({ page, m, env }) {
+    // the Manager may come up in another workspace: manager-uns shoots acme.labs
+    await page.goto(`${env.baseUrl}/manager/dashboard`, { waitUntil: 'networkidle' })
+    await page.waitForTimeout(1500)
+    await openWorkspace(page, 'Default')
     // a route, its asset, and how much of the window's height the picture takes
     const screens = [
       ['dashboard', 'manager-dashboard', 950],
-      ['planning?first-app=heisenware.com', 'manager-assistant', 790],
+      ['planning?first-app=heisenware.com', 'manager-assistant', 860],
       ['apps', 'manager-apps-overview', 664],
       ['agents', 'agents-panel', 544],
-      ['integrations', 'manager-integrations', 514],
       ['ai-clients', 'manager-ai-clients', 950],
       ['members', 'manager-members', 524]
     ]

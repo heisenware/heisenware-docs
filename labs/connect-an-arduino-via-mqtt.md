@@ -11,17 +11,17 @@ An ESP32 is the cheapest sensor you can put on a machine. This lab gets one to p
 
 {% stepper %}
 {% step %}
-#### Make the credentials
+#### Make the login
 
-A device publishes directly to the workspace's broker, so it needs its own login. In the App Manager, open [Integrations](../app-manager/integrations.md) and click **Add Integration** > **MQTT client**. Rename it to something you recognize and copy the whole username and the password.
+A device publishes directly to the workspace's broker, so it needs its own login. In the App Manager, open [MQTT & UNS](../app-manager/mqtt-and-uns.md) and click **Add** on the card **Devices and systems**. Type the username `arduino`, keep the password the dialog proposes or type your own, click **Add**, and copy the username and the password from the sign-in details.
 
 A username always ends in its workspace: `arduino@acme.default`. The part after the `@` is the **domain**: your account name, a dot, and the workspace. An account `acme` with only the standard workspace has the domain `acme.default`.
 {% endstep %}
 
 {% step %}
-#### Know the topic rule
+#### Choose a topic
 
-Every topic a client of `acme.default` uses begins with that domain. `acme.default/arduino` is a good first topic. Avoid a topic of exactly five levels and any level named `__something__`: those belong to the platform's own traffic. See [Connect an external MQTT client](connect-an-external-mqtt-client.md) for the whole rule.
+The workspace's topics are yours to name, with nothing in front: `line2/arduino` is a good first topic. See [Connect an external MQTT client](connect-an-external-mqtt-client.md#choose-a-topic) for the few rules.
 {% endstep %}
 
 {% step %}
@@ -33,7 +33,7 @@ In the Arduino IDE's library manager: **PubSubClient** (Nick O'Leary) and **Ardu
 
 ## The sketch
 
-Replace the four capitalized placeholders. For the account `acme` with the standard workspace, `ACCOUNT` is `acme` and the topic reads `acme.default/arduino`.
+Replace the four capitalized placeholders. For the account `acme` with the standard workspace, `ACCOUNT` is `acme`.
 
 ```cpp
 // Use <ESP8266WiFi.h> for ESP8266
@@ -48,15 +48,15 @@ const char* ssid = "YOUR_WIFI_SSID";
 const char* password = "YOUR_WIFI_PASSWORD";
 
 // 2. The workspace's broker.
-//    Port 8884 is MQTT over TLS; in the Heisenware cloud it is the only
-//    way in, because the address is read from the TLS handshake.
+//    Port 8883 is MQTT over TLS; in the Heisenware cloud TLS is the only
+//    way in, because the account is read from the TLS handshake.
 const char* mqtt_server = "ACCOUNT.heisenware.cloud";
-const int mqtt_port = 8884;
+const int mqtt_port = 8883;
 const char* mqtt_user = "arduino@ACCOUNT.default";
 const char* mqtt_pass = "YOUR_HW_MQTT_PASSWORD";
 
-// 3. The topic always starts with the workspace's domain
-const char* mqtt_topic = "ACCOUNT.default/arduino";
+// 3. The topic: the workspace's own, nothing in front
+const char* mqtt_topic = "line2/arduino";
 
 // 4. Publishing interval
 unsigned long lastMsgTime = 0;
@@ -107,7 +107,7 @@ void reconnect() {
   while (!client.connected()) {
     Serial.print("Attempting MQTT connection...");
 
-    // On port 8884 the client id is yours to choose freely
+    // The client id is yours to choose
     const char* clientID = "esp32-line2";
 
     if (client.connect(clientID, mqtt_user, mqtt_pass)) {
@@ -163,16 +163,16 @@ void loop() {
 
 ## See the data in an App
 
-The messages arrive on the workspace's own broker, where every App can hear them.
+The messages arrive on the workspace's own broker, where every App can hear them. The App Manager's [MQTT & UNS](../app-manager/mqtt-and-uns.md) page shows the topic `line2/arduino` with the last reading, and the login's dot turns green while the ESP32 is online.
 
 1. In the Builder's [Functions explorer](../app-builder/explorers/functions.md), open **Connectors** > **MQTT Client** > **internal-mqtt** and drag [`onJsonMessage`](../reference/functions/connectors/mqtt-client.md#onjsonmessage) onto the Flowboard. That instance is already connected.
-2. Set its `topic` input to `acme.default/arduino`.
+2. Set its `topic` input to `line2/arduino`.
 3. Right-click its trigger and add **App Start** > **once on deploy**, then click **Test**.
 4. The payloads appear on the executor's **event outputs**. The return only says that the executor is listening. Link an output to a widget, or wire it onward.
 
 ## When it does not connect
 
-* **`rc=-2`, over and over**: the TLS handshake failed. Check the port (`8884`, not `1883`) and that the firewall lets outbound TCP 8884 through.
-* **`rc=5`**: the login was refused. Copy the username again, whole, including the `@acme.default`. Changing the password in the Integrations panel closes the device's connection at once.
-* **Connected, but the App hears nothing**: the topic does not start with the workspace's domain, or it has exactly five levels. The broker accepts the connection and refuses the publish.
+* **`rc=-2`, over and over**: the TLS handshake failed. Check the port (`8883`, not `1883`) and that the firewall lets outbound TCP 8883 through.
+* **`rc=5`**: the login was refused, and its line on [MQTT & UNS](../app-manager/mqtt-and-uns.md#how-a-login-is-doing) says *Refused at* with the reason. Copy the username again, whole, including the `@acme.default`. A new name or password under **Sign-in details** closes the device's connection at once.
+* **Connected, but the App hears nothing**: the App's topic is spelled otherwise than the device's, or the login's access does not allow publishing there (**Set access** on MQTT & UNS). The broker accepts the connection and refuses the publish.
 * **A reading arrives as a string**: `doc["value"] = randomValue` sends a number. A numeric-looking value the device sends as text stays text all the way into the database, where a numeric column refuses it.

@@ -19,7 +19,7 @@ The Functions explorer has a puzzle-piece button, **Install add-on**. It opens a
 
 <div align="left"><figure><img src="../../../.gitbook/assets/install-extension.png" alt="The Install add-on form: the add-on to install, its environment variables, and the Install and Remove buttons" width="328"><figcaption>The form behind the puzzle-piece button</figcaption></figure></div>
 
-What you install stays installed: the add-on comes back when the platform restarts, and one you removed stays away. Each add-on signs in to the workspace with a login of its own, listed with the other [integrations](../../../app-manager/integrations.md).
+What you install stays installed: the add-on comes back when the platform restarts, and one you removed stays away. Each add-on signs in to the workspace with a login of its own, listed with the workspace's other logins under [Access](../../../app-manager/access.md).
 
 {% hint style="warning" %}
 #### Your own image needs your own server

@@ -60,7 +60,7 @@ One of them is enough. With both, an owner of the account decides which the acco
 
 Then the App Manager has the **Assistant** page, the App Builder its assistant, and [Ask](../app-manager/ask.md) is there. A run reaches the provider (`inference.hetzner.com` or `api.anthropic.com`) over outbound HTTPS, and it costs what the provider charges on your key; **Plan & License** shows it. Without a key there is no assistant, and everything else is there.
 
-Your own AI client works either way: every workspace runs its own [MCP server](../assistant/mcp-server.md) with the same platform tools, reached at the workspace's MCP address or through a [local MCP server](../app-manager/integrations.md) on a member's computer. The model and its key are then yours, not the installation's.
+Your own AI client works either way: every workspace runs its own [MCP server](../assistant/mcp-server.md) with the same platform tools, reached at the workspace's MCP address, from a client in your network or, once the installation is published, from your AI vendor's cloud. The model and its key are then yours, not the installation's.
 
 ### What you take on
 
@@ -80,7 +80,7 @@ When you self-host, you are the platform operator. A wrong configuration can cos
 * **Docker**: Docker Engine with the Compose plugin. On Windows and macOS, Docker Desktop over WSL 2 works for a trial.
 * **Shell tools**: `bash` 4.4 or newer (the installer and the start script need it), `openssl` for the TLS certificate, `curl` only for [sending a backup](install.md#send-a-backup-to-heisenware) to Heisenware.
 * **Size**: 4 cores and 8 GB of memory carry the platform and its first workspace; plan about 1 GB of memory more per workspace. 50 GB of disk is a sensible floor: the package alone is about 3 GB, the images it loads take several more, and the images of the version before stay after an update.
-* **Ports**: the platform serves 80 and 443 (HTTP and HTTPS, where 80 redirects to 443) and 1883, 8883, 1884 and 8884 for MQTT.
+* **Ports**: the platform serves 80 and 443 (HTTP and HTTPS, where 80 redirects to 443) and 1883, 8883, 1884 and 8884 for MQTT. A device that speaks MQTT signs in on 8883 with TLS, or over WebSocket at `wss://<host>/mqtt` on 443; on the same network it may take plain MQTT on 1883 or 1884.
 
 ## Install it
 

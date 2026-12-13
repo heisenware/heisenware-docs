@@ -2,7 +2,7 @@
 
 The MQTT client connector connects to an MQTT broker over TCP, TLS or WebSockets, publishes messages and listens to topics. It handles keep-alive pings, the Quality of Service (QoS) flows and reconnection, and queues what you publish while the connection is down.
 
-Every workspace comes with a connected instance named `internal-mqtt`, which talks to the platform's own broker. Use it in your flows to publish and listen to the workspace's topics without any connection settings. To talk to a broker of your own, this connector requires [instance creation](README.md#instance-creation): create an instance and use the [connection management](mqtt-client.md#connection-management) functions below.
+Every workspace comes with a connected instance named `internal-mqtt`, already signed in to the workspace's own tree of topics. Use it in your flows to publish and listen to the workspace's topics without any connection settings, and never create a second client for the workspace's own broker. To talk to a broker of your own, this connector requires [instance creation](README.md#instance-creation): create an instance and use the [connection management](mqtt-client.md#connection-management) functions below.
 
 <p align="center"><br><img src="../../../.gitbook/assets/explorer-mqtt-client.png" alt="The Functions explorer with Connectors &gt; MQTT Client open, showing create, delete and the ready-made internal-mqtt instance" width="300"></p>
 
@@ -10,19 +10,23 @@ Every workspace comes with a connected instance named `internal-mqtt`, which tal
 
 Which setup you need depends on where the broker runs:
 
-* **Your devices or software act as MQTT clients** and exchange data with Heisenware. You need no broker of your own and no connector instance. Your clients connect to your account's Heisenware broker, and in the App Builder the built-in `internal-mqtt` instance handles the messages. See [Connecting an external client to Heisenware](mqtt-client.md#connecting-an-external-client-to-heisenware).
+* **Your devices or software act as MQTT clients** and exchange data with Heisenware. You need no broker of your own and no connector instance. Your clients sign in to the workspace's own broker, and in the App Builder the built-in `internal-mqtt` instance handles the messages. See [Connecting an external client to Heisenware](mqtt-client.md#connecting-an-external-client-to-heisenware).
 * **You run your own MQTT broker** (or use a third-party broker such as HiveMQ). Create a connector instance with [`create`](mqtt-client.md#create) and connect it to that broker with `connect`.
+
+A value that has a name in the plant, with its time and quality, belongs in the workspace's [UNS](../../../app-manager/mqtt-and-uns.md#topics-and-the-uns): a [variable](../../../concepts/variables-and-endpoints.md#a-place-in-the-uns) that reads it there holds it for every App, with no executor at all. The MQTT client is for everything else: events, a device's own topics and payloads, commands to a device.
 
 ## Connecting an external client to Heisenware
 
-External devices and scripts connect as MQTT clients of your account's broker. Data published this way arrives on the internal broker, where `internal-mqtt` can subscribe to it, and messages published through `internal-mqtt` reach the external client in turn.
+External devices and scripts sign in as MQTT clients of the workspace's broker. What they publish arrives in the workspace's tree of topics, where `internal-mqtt` can subscribe to it, and what `internal-mqtt` publishes reaches them in turn.
 
-To connect an external client, first generate credentials in the [Integrations panel](../../../app-manager/integrations.md) of the App Manager, then configure your client with these credentials and the following connection details:
+Each device gets a login of its own on the App Manager's [MQTT & UNS](../../../app-manager/mqtt-and-uns.md#devices-and-systems) page, under **Devices and systems**, and signs in with:
 
-* Hostname: `<account>.heisenware.cloud`
-* Port: `8884` (MQTTS, TLS encrypted)
-* Protocol version: MQTT 3.1.1 (the broker can refuse MQTT 5 connections)
-* Topic prefix: the workspace's domain, `<account>.<workspace>`. A client of the workspace `acme.default` publishes to a topic like `acme.default/line2/filler`.
+* Address: `mqtts://<account>.heisenware.cloud:8883` (MQTT over TLS), or over WebSocket `wss://<account>.heisenware.cloud/mqtt` (port 443)
+* Username: `<name>@<account>.<workspace>`, such as `gateway@acme.default`, and the login's password
+* Protocol version: MQTT 3.1.1 or MQTT 5
+* Topics: the workspace's own, with nothing in front: `zebra/reader1/events`, not `acme.default/zebra/reader1/events`. A topic that still begins with the domain works too: the domain is then simply its first level.
+
+A device reaches every topic until its access is set: then it subscribes and publishes only to the branches ticked under **Set access**, each with everything below it. Each topic of a subscription is decided alone: `#` from a limited device is refused, and it subscribes to its own branches by name. Setting the access is an owner's. A device that tries a login nobody made, naming the workspace, waits on the same page to be let in.
 
 {% hint style="info" %}
 #### Server certificate
@@ -233,7 +237,7 @@ Returns `true` once the executor is listening. The values arrive on the event ou
 
 ### `onJsonMessage`
 
-Listens to incoming messages and delivers their payload parsed from JSON. A message that is not valid JSON is skipped with a warning in the agent's log. A listener with a `topic` first receives the retained message of that topic, if the broker holds one.
+Listens to incoming messages and delivers their payload parsed from JSON, as an object with its topic as `__topic__`. A plain value, a number, a text, true or false, arrives as `value`: `72.4` on `line1/temperature` is `{ value: 72.4, __topic__: 'line1/temperature' }`. A list arrives by its positions: `{ 0: ..., 1: ..., __topic__ }`. A message that is not valid JSON is skipped with a warning in the agent's log. A listener with a `topic` first receives the retained message of that topic, if the broker holds one.
 
 #### Parameters
 
@@ -289,7 +293,15 @@ When bridging a local Mosquitto broker to Heisenware, add these options to the b
 
 ### Topic wildcards
 
-MQTT topic levels are separated by forward slashes (`/`). In `subscribe` and in a listener's `topic`, use `+` to match any value at a single level, or a trailing `#` to match all levels below that point.
+MQTT topic levels are separated by forward slashes (`/`). In `subscribe` and in a listener's `topic`, use `+` to match any value at a single level, or a trailing `#` to match all levels below that point. One `onJsonMessage` on `zebra/+/events` hears every reader, and `__topic__` says which one it was: it beats one listener per device.
+
+### Kept messages and events
+
+A message published with `retain: true` is kept by the broker as the topic's last value and handed to every new subscriber; without it, the message is an event and nothing of it is kept. A subscription brings each topic's kept message first, then what follows. The App Manager's [MQTT & UNS](../../../app-manager/mqtt-and-uns.md#the-tree) page shows kept topics with their value and events with a lightning sign.
+
+### A command to a device
+
+Publish to a topic the device subscribes to, with QoS 1 where it must arrive: `publishJson` on `internal-mqtt` with `devices/press7/cmd` and `{ action: stop }`. Under **Set access**, give the device **Subscribe** on `devices/press7` and nothing more.
 
 ### Publishing while the connection is down
 

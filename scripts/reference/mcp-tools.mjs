@@ -209,7 +209,9 @@ function markers (def, api) {
   const flags = []
   if (def.mutating) flags.push('`write`')
   if (def.destructive) flags.push('`go`')
-  if (def.localFiles && api.servedOn(def, 'shared') !== def) flags.push('`files`')
+  // no `files` mark since 2026-12-13: the local MCP server, which handed
+  // local paths, is no longer offered, and every connection by the MCP
+  // address works with the workspace's shared files
   if (api.servedTo(def, 'user') !== undefined) flags.push('`ask`')
   return flags.join(' ')
 }
@@ -229,8 +231,6 @@ function render (api) {
     '',
     '* `write`: changes something, so a read-only connection does not offer it.',
     "* `go`: needs your explicit go, as `confirm: true` from your own AI client or the approval card of the built-in assistant.",
-    '* `files`: hands paths on the machine the server runs on. The local MCP server does that; the ' +
-      "workspace's MCP address serves the same tool with the workspace's shared files instead.",
     '* `ask`: an App user gets this tool too, through [Ask](../app-manager/ask.md).',
     '',
     'A tool without `write` only reads.',

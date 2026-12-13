@@ -27,7 +27,7 @@ Your installation runs a **support agent**. Switched on, it opens one outbound T
 ## Before you start
 
 * Heisenware sends you a **ticket**: a name for your installation and a password.
-* You need a **VRPC integration** of the workspace Heisenware should work in: App Manager → Integrations → Add → VRPC client (see [Integrations](../app-manager/integrations.md)). The session has exactly this integration's access; deactivate or delete it and the session ends.
+* You need an **API key** of the workspace Heisenware should work in: App Manager → [Developers](../app-manager/developers.md) → **API keys** → **Add**. The session has exactly this key's access; switch it off or remove it under [Access](../app-manager/access.md) and the session ends.
 * Your firewall must allow outbound TCP 8883 to `support.heisenware.cloud`. Nothing inbound.
 
 ## Switch it on
@@ -42,8 +42,8 @@ Open `.env` in the installation's folder (`/opt/heisenware`, on a Mac `/Users/Sh
 HW_SUPPORT_AGENT=plant-a                          # from the ticket
 HW_SUPPORT_PASSWORD=...                           # from the ticket
 HW_SUPPORT_DOMAIN=acme.default                    # the workspace, <account>.<workspace>
-HW_SUPPORT_INTEGRATION=remote-support             # the VRPC integration of that workspace
-HW_SUPPORT_INTEGRATION_PASSWORD=...
+HW_SUPPORT_INTEGRATION=remote-support             # the API key of that workspace: its name
+HW_SUPPORT_INTEGRATION_PASSWORD=...               # and its password
 HW_SUPPORT_VISUAL_TOOLS=true                      # optional: Heisenware may open your Apps in a browser
 HW_SUPPORT_EXPIRES_AT=2026-10-01T18:00:00Z        # optional: the agent stops by itself (UTC)
 ```
@@ -80,7 +80,7 @@ docker compose logs -f supportAgent
 
 ## Switch it off
 
-Empty `HW_SUPPORT_AGENT` in `.env` (or remove the lines) and run `./start.sh`. For a pause, `docker compose stop supportAgent`. Deactivating or deleting the integration ends the session too.
+Empty `HW_SUPPORT_AGENT` in `.env` (or remove the lines) and run `./start.sh`. For a pause, `docker compose stop supportAgent`. Switching off or removing the API key ends the session too.
 
 {% hint style="info" %}
 #### One outbound port

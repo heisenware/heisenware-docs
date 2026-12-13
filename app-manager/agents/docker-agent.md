@@ -25,7 +25,7 @@ Every version is listed on [Docker Hub](https://hub.docker.com/r/heisenware/dock
 
 ## Credentials
 
-The agent logs in with the credentials of a **VRPC client** [integration](../integrations.md#integration-types) of the workspace. Create one in the App Manager, copy its username and password, and hand them to the container.
+The agent signs in with an **API key** of the workspace. Add one in the App Manager under [Developers](../developers.md), copy its username and password, and hand them to the container.
 
 ## Starting the container
 
@@ -45,13 +45,13 @@ heisenware/docker-agent:v93-slim
 
 <summary>Example</summary>
 
-For the account `my-company`, an integration named `agentRunner` in its `default` workspace and the password `secret`:
+For the account `my-company`, an API key `agent-runner` in its `default` workspace and the password `secret`:
 
 ```bash
 docker run -it \
 -e HW_DOMAIN=my-company.default \
 -e HW_BROKER=mqtts://my-company.heisenware.cloud:8883 \
--e HW_USERNAME=agentRunner@my-company.default \
+-e HW_USERNAME=agent-runner@my-company.default \
 -e HW_PASSWORD=secret \
 -e HW_AGENT_ID=my-agent-1 \
 heisenware/docker-agent:v93-slim

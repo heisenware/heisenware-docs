@@ -124,6 +124,8 @@ In the sign-up modes and the invite-only mode they are people: the **Email/Usern
 
 The trash icon removes a user, person or device alike: their record goes, their session ends, and their [Ask](ask.md) conversation goes with them. A person who holds nothing else in the account, neither another App nor a membership, is deleted altogether.
 
+An App that asks its users to sign in opens for a member's own AI client only as one of these users, where the member granted it: see [App sign-ins](ai-clients.md#app-sign-ins). Removing the user closes the App to that client too.
+
 {% hint style="info" %}
 #### Managing users from a flow
 

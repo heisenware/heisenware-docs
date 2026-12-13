@@ -1,25 +1,70 @@
 # Zebra RFID IoT
 
-The Zebra RFID IoT connector (`Zebra`) controls and receives data from Zebra fixed RFID readers (such as the FX7500, FX9600, or ATR7000). Instead of managing direct physical serial wires or proprietary connections, the connector exchanges structured events and commands asynchronously over the platform's internal MQTT broker by communicating with the Zebra IoT Connector (ZIOTC) service running locally on the reader.
+The Zebra RFID IoT connector (`Zebra`) controls Zebra's fixed RFID readers (the FX series, such as the FX7500 and FX9600, and their kin, such as the ATR7000) and receives what they read. Such a reader carries the **Zebra IoT Connector**: firmware that sends the tags it reads, its heartbeats and its errors over MQTT, and takes commands the same way. The reader publishes to the workspace's own broker with a login of its own; the connector listens there and answers.
 
-This connector requires [instance creation](README.md#instance-creation) before you can send commands and receive events.
+This connector requires [instance creation](README.md#instance-creation): one instance per reader, by the reader's base topic.
 
-## Architecture and setup
+## Set up a reader
 
-The communication line links the physical hardware reader directly to your App flows through an intermediary messaging loop:
+#### Endpoint and interfaces
 
-`Zebra RFID Reader` → `Zebra IoT Connector (On-Reader Service)` → `Platform MQTT Broker` → `Your App Flow`
+In Zebra's words, an **endpoint** is one broker connection of the reader (Endpoint Type MQTT). The reader's four **interfaces**, Management, Control, Management Events and Tag Data, each point at an endpoint and have topics of their own, free strings, the first level included.
 
-To establish communication, configure the ZIOTC service interface using the reader's local web administration console (located under communication > Zebra IoT Connector) to append uniform topic suffixes matching these paths:
+Choose one **base topic** per reader, such as `zebra/hall1-gate`. The connector expects the interfaces' topics below it, spelled exactly so:
 
-* Management Event Topic: `<Base Topic>/m-evt`
-* Data Event Topic: `<Base Topic>/d-evt`
-* Management Request Topic: `<Base Topic>/m-req`
-* Control Request Topic: `<Base Topic>/c-req`
+| Interface | Topic | What goes there |
+| --- | --- | --- |
+| Management, command | `<base>/m-req` | the connector's management requests |
+| Control, command | `<base>/c-req` | the connector's control requests: start, stop, mode |
+| Management and Control, response | `<base>/m-resp`, `<base>/c-resp` | the reader's answers, each with the `command_id` it answers |
+| Management Events | `<base>/m-evt` | heartbeats, GPI, errors, warnings |
+| Tag Data | `<base>/d-evt` | the tags read |
 
-If your reader firmware requires explicit response topic declarations, add these routes:
-* Management Response Topic: `<Base Topic>/m-res`
-* Control Response Topic: `<Base Topic>/c-res`
+Zebra's own examples begin topics with `/` (`/FX7500_x/cmds`). That would be another topic than `zebra/...`: no `/` in front unless the base topic has one, and no domain in front either.
+
+{% stepper %}
+{% step %}
+#### Give the reader a login
+
+On the App Manager's [MQTT & UNS](../../../app-manager/mqtt-and-uns.md#devices-and-systems) page, click **Add** under **Devices and systems**, name it after the reader and keep or choose a password. Then an owner of the workspace sets its access: **Subscribe** and **Publish** on its base topic only, `zebra/hall1-gate`, added by name if the reader has not published yet.
+{% endstep %}
+
+{% step %}
+#### Add the endpoint
+
+In the reader's web console: **Communication** > **Zebra IoT Connector** > **Configuration** > **Add Endpoint**, Endpoint Type MQTT:
+
+* Server: the platform's host, such as `acme.heisenware.cloud`; port 8883; protocol TLS. Or Secure Web Socket on port 443, path `/mqtt`.
+* A Client Id of your choice.
+* The username and password from step 1, such as `hall1-gate@acme.default`.
+* The topics of the table above. The reader speaks MQTT 3.1.1.
+{% endstep %}
+
+{% step %}
+#### Trust the broker's certificate
+
+For TLS the reader must trust the broker's certificate. In the Heisenware cloud it does. An installation under a certificate of its own has its root certificate imported into the reader: **Configure Reader** > **Certificates**.
+{% endstep %}
+
+{% step %}
+#### Point the interfaces at it
+
+Under **Interface Configuration**, choose the new endpoint for Management, Control, Management Events and Tag Data, press **Update**, and check the Connection Status. On the MQTT & UNS page the reader's dot turns green.
+{% endstep %}
+
+{% step %}
+#### Read in the App
+
+[Create](#create) a Zebra instance with the base topic, register [`onDataEvent`](#ondataevent) for the tags, [`setMode`](#setmode) if the reader is not in the mode you want yet, and [`start`](#start) to read.
+{% endstep %}
+{% endstepper %}
+
+#### When it does not work
+
+* **The reader never shows up.** Its line under **Devices and systems** says why: *Never signed in yet* means it has not reached the broker (host, port, TLS); *Refused at* names the reason; under **Waiting to be let in** it tried a login nobody made.
+* **It is online, commands time out.** Its answers must come under the base topic (`<base>/m-resp`, `<base>/c-resp`), and its access must allow publishing there. The topics in the reader's console are spelled exactly as the base topic.
+* **The endpoint does not connect over TLS.** The reader does not trust the broker's certificate: import the root certificate (step 3).
+* **No tags arrive.** Reading is off until `start`, and the Tag Data interface must point at the endpoint, its topic `<base>/d-evt`.
 
 ## Connection management
 
@@ -29,7 +74,7 @@ Creates a Zebra IoT connector instance for a specific reader, identified by its 
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>baseTopic</code></td><td>The root MQTT topic of the target reader, as configured in its ZIOTC interface settings.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>baseTopic</code></td><td>The base topic of the reader, as its interfaces are configured: the topics of the table above stand below it.</td><td>string</td></tr></tbody></table>
 
 #### Output
 
@@ -39,7 +84,7 @@ Returns the name of the created instance.
 
 ```yaml
 # baseTopic
-my-account/zebra/atr7000/12345
+zebra/hall1-gate
 ```
 
 ### `isConnected`
@@ -380,9 +425,16 @@ batch_reporter
 
 ## Tips and tricks
 
+### Gathering the data right
+
+* A reader sees a tag many times a second while it lies in the field: let the App act on the first sighting and ignore repeats for a while, rather than act on every event.
+* Heartbeats say the reader is alive: an App that shows readers shows the time of the last heartbeat.
+* One instance per reader: a hall of gates is one instance each, one base topic each (`zebra/hall1-gate1`, `zebra/hall1-gate2`).
+
 ### Tracking mode selection
 * `SIMPLE`: Sends a data event immediately for every tag read. Use this for real-time presence detection.
 * `INVENTORY`: Groups reads into periodic batch summaries with statistics. Use this for counting assets.
 * `PORTAL`: Links with physical sensors to track tag bursts. Use this for doorways and logistics checkpoints.
 * `CONVEYOR`: Optimizes for high-speed line sweeps where tags pass in fractions of a second.
+* `DIRECTIONALITY`: Reports zone changes, the way a tag moves through a gate.
 * `CUSTOM`: Allows fine-grained control over low-level radio parameters for advanced scenarios.

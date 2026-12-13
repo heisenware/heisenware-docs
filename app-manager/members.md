@@ -20,7 +20,7 @@ Every member owns the account, or holds one or more workspaces:
 | ---------------------- | ------------------------------------------------------------------------------------------------ |
 | **Owner of the account** | Every workspace, the plan and billing, all members, and adding and deleting workspaces. |
 | **Owner of a workspace** | Builds in that workspace and chooses who else does. |
-| **Editor** | Builds in that workspace, its integrations included. |
+| **Editor** | Builds in that workspace, its logins included. |
 
 **Plan & Billing** is shown to owners of the account only.
 

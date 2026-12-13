@@ -75,13 +75,13 @@ new VrpcAgent({
   agent: 'calculator-agent',
   broker: 'mqtts://acme.heisenware.cloud:8883',
   username: 'calculator@acme.default',
-  password: '<the integration password>'
+  password: '<the password of its API key>'
 })
   .serve()
   .then(() => console.log('serving'))
 ```
 
-The username and password come from a VRPC integration of the workspace: App Manager → [Integrations](../../app-manager/integrations.md) → **Add** → VRPC client.
+The username and password are an API key of the workspace: App Manager → [Developers](../../app-manager/developers.md) → **API keys** → **Add**. The page also gives the broker addresses and the domain.
 {% endstep %}
 
 {% step %}
@@ -93,7 +93,7 @@ const { VrpcClient } = require('vrpc')
 const client = new VrpcClient({
   domain: 'acme.default',
   broker: 'mqtts://acme.heisenware.cloud:8883',
-  username: '<integration>',
+  username: '<name>@acme.default',
   password: '<password>'
 })
 await client.connect()
@@ -183,4 +183,4 @@ class Calculator {
 }
 ```
 
-The class info then carries `"nosideeffects": true` for the function, and a connection that may only observe - a read-only local MCP server, for example - can call it. A function without the declaration counts as having side effects and stays out of such a connection's reach. Declare only what holds. For code whose source you cannot change, declare at registration: `VrpcAdapter.register(Vendor, { meta: { read: { nosideeffects: true } } });`.
+The class info then carries `"nosideeffects": true` for the function, and a connection that may only observe, such as an AI client allowed to *Only look*, can call it. A function without the declaration counts as having side effects and stays out of such a connection's reach. Declare only what holds. For code whose source you cannot change, declare at registration: `VrpcAdapter.register(Vendor, { meta: { read: { nosideeffects: true } } });`.

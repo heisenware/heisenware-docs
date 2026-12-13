@@ -16,7 +16,7 @@ These are the words Heisenware uses everywhere: in the App Manager, the App Buil
 
 **Account**: your organization on Heisenware, reached at its own address, e.g. `acme.heisenware.cloud`. It holds members, workspaces, plan and billing.
 
-**Workspace**: an isolated area inside an account with its own Apps, databases, files, agents and integrations. Every account starts with one: `default`.
+**Workspace**: an isolated area inside an account with its own Apps, databases, files, agents and logins. Every account starts with one: `default`.
 
 **Domain**: a workspace's technical name, `<account>.<workspace>`, e.g. `acme.default`. It appears in App URLs and client credentials.
 
@@ -46,7 +46,7 @@ These are the words Heisenware uses everywhere: in the App Manager, the App Buil
 **Assistant**: the AI built into Heisenware. In the Manager it plans Apps with you; in the Builder it builds with you. It follows the platform law.
 *Also called:* AI assistant.
 
-**MCP server**: a workspace's tools for your own AI client. Reached by the workspace's MCP address (AI clients), or as a local MCP server on your computer (Integrations).
+**MCP server**: a workspace's tools for your own AI client. Reached by the workspace's MCP address (MCP page).
 
 **Local MCP server**: a package a member installs on their own computer for an AI client there (Claude Code, Claude Desktop, Cursor): the same tools, with the member's local files.
 
@@ -172,6 +172,16 @@ Widget events run in the user's scope, while App start and polling run in the sh
 
 **Endpoint**: an executor published under a stable public name so that other Apps and external systems can run it. Endpoints are the actions; variables are the values.
 
+**Topic**: a name on the workspace's MQTT side, such as `zebra/reader1/events`. Everything that speaks MQTT publishes to topics and subscribes to them; they form one tree. The broker keeps a topic's last message (retained), or passes it on as an *event*.
+
+**UNS** (unified namespace): the topics of a workspace that follow the plant's naming, such as `hamburg/line1/press1/temperature`: a convention on the one tree of topics, not a second tree. The Apps of a workspace and the MQTT systems outside share their values by it. A variable publishes its value there, or reads what is published. An endpoint with a UNS name is run there by other systems.
+
+**Connection** (to another UNS): what joins the workspace's UNS to another one, a customer's broker or another installation's. Branches come in by it, or go out, as values with their time and quality.
+
+**UNS name**: where a variable stands in the UNS. A level in angle brackets is a *placeholder*, filled from each element's field of that name: `line1/<machine>`.
+
+**Branch**: a name in the UNS with everything below it. A list published under a name with a placeholder makes one branch per element.
+
 **Section**: a titled, colored frame around executors that form one stage of the logic. It is purely visual.
 *Also called:* section node.
 
@@ -262,7 +272,9 @@ Widget events run in the user's scope, while App start and polling run in the sh
 
 **Add-on**: an optional module that runs as its own container and brings new classes (Industrial Blockchain, your own code).
 
-**Integration**: a login for something outside that connects to a workspace: an MQTT client, a VRPC client, a local MCP server or a Microsoft 365 Copilot agent.
+**Login**: how something outside signs in to a workspace: a device or system that speaks MQTT, a program with an API key, a machine's native agent, an add-on. It is made where it is used - a device's on MQTT & UNS, an API key under Developers - and has a name and a password. A client that tries a login nobody made yet, naming the workspace, *waits to be let in*.
+
+**Access** (the page): every login of a workspace in one list, with whether it is online and where it was made, to switch off or remove what should no longer get in.
 
 **Access mode**: who can open an App:
 - anyone

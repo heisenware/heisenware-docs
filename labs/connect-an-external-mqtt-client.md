@@ -1,11 +1,11 @@
 ---
 description: >-
-  Credentials, topics and both directions between your own MQTT client and the workspace.
+  A login, topics, what the client may do, and both directions between your own MQTT client and the workspace.
 ---
 
 # Connect an external MQTT client
 
-A device or a program of yours can log into the workspace's own MQTT broker, publish what it measures and receive what your Apps publish. Nothing has to be opened in your firewall: the client dials out.
+A device or a program of yours can sign in to the workspace's own MQTT broker, publish what it measures and receive what your Apps publish. Nothing has to be opened in your firewall: the client dials out.
 
 This lab gets a sensor on acme's packaging line 2 to publish a filler reading, picks that reading up in an App, and sends a setpoint back.
 
@@ -13,14 +13,14 @@ This lab gets a sensor on acme's packaging line 2 to publish a filler reading, p
 
 {% stepper %}
 {% step %}
-#### Make the credentials
+#### Make the login
 
-In the App Manager, open [Integrations](../app-manager/integrations.md) and click **Add Integration** > **MQTT client**.
+In the App Manager, open [MQTT & UNS](../app-manager/mqtt-and-uns.md) and click **Add** on the card **Devices and systems**. Type the username `line2-filler`. Keep the password the dialog proposes, or type one you agreed on, and click **Add**.
 
-The row that appears carries the login. A username always ends in its workspace, `<name>@<account>.<workspace>`: rename it to something you recognize, for example `line2-filler@acme.default`, and copy the whole username and the password. An MQTT integration has full access to its workspace.
+The dialog then shows the sign-in details, each with a copy button. The username always ends in its workspace: `line2-filler@acme.default`. A new login may subscribe and publish everywhere until you limit it, which this lab does at the end.
 
 {% hint style="info" %}
-There is a second way, for a client you cannot configure by hand: switch **Start onboarding new agents** on in the Builder's [Functions explorer](../app-builder/explorers/functions.md), let the client try to log in with credentials of its own choosing, and confirm it. See [Agent onboarding](../app-manager/integrations.md#agent-onboarding).
+There is a second way, for a client that brings a login of its own: let it sign in with a username that names the workspace, such as `line2-filler@acme.default`, and a password of its choosing. It appears on the same card under **Waiting to be let in**; **Let in** makes the login with the password it tried. See [Waiting to be let in](../app-manager/mqtt-and-uns.md#waiting-to-be-let-in).
 {% endhint %}
 {% endstep %}
 
@@ -32,30 +32,31 @@ In the Heisenware cloud, the broker answers at your account's own address, over 
 | | |
 | --- | --- |
 | Host | `acme.heisenware.cloud` |
-| Port | `8884` |
-| Transport | MQTT over TLS |
+| Port | `8883` |
+| Transport | MQTT over TLS, version 3.1.1 or 5 |
 | Username | `line2-filler@acme.default` |
-| Password | the one from the row |
+| Password | the one from the dialog |
+| Client id | any you like |
 
-TLS is not optional in the cloud: the address is read from the TLS handshake, so a plain connection reaches nothing. A client that cannot verify the certificate from its own store may be told to skip verification; see [Connecting an external client to Heisenware](../reference/functions/connectors/mqtt-client.md#connecting-an-external-client-to-heisenware).
+A client that only gets out over HTTPS takes MQTT over WebSocket instead: `wss://acme.heisenware.cloud/mqtt`, on port 443.
 
-On a [self-hosted](../self-hosting/README.md) installation the same broker also listens on port `1884` without TLS, which is what a device on the same LAN usually takes.
+TLS is not optional in the cloud: the platform reads which account is meant from the TLS handshake, so a plain connection reaches nothing. A client that cannot verify the certificate from its own store may be told to skip verification; see [Connecting an external client to Heisenware](../reference/functions/connectors/mqtt-client.md#connecting-an-external-client-to-heisenware).
+
+On a [self-hosted](../self-hosting/README.md) installation the broker also takes plain MQTT on ports `1883` and `1884`, which is what a device on the same LAN usually takes.
 {% endstep %}
 
 {% step %}
 #### Choose a topic
 
-**Every topic begins with the workspace's domain.** A client of `acme.default` publishes and subscribes under `acme.default/...` and reaches nothing outside it. Beyond that first level the name is yours:
+The workspace has a tree of topics of its own, and the names in it are yours. Nothing goes in front: no domain, no workspace.
 
 ```
-acme.default/line2/filler
+line2/filler
 ```
 
-Three rules keep you clear of the platform's own traffic:
+A topic has at most 20 levels. `+` and `#` are wildcards for subscribing, never part of a published topic, and a topic that begins with `$` belongs to the broker. A topic of an older client that still begins with the domain, such as `acme.default/line2/filler`, works too: the domain is then its first level.
 
-* **Never exactly five levels.** `<domain>/<agent>/<class>/<instance>/<function>` is how the platform calls functions over the same broker.
-* **Never a level named `__something__`.** Those carry the platform's own announcements.
-* **At most ten levels** in all.
+Where a value has a place in your plant, give it the plant's name, such as `hamburg/line2/filler`: that is the workspace's [UNS](../app-manager/mqtt-and-uns.md#topics-and-the-uns), where your Apps share their values too.
 {% endstep %}
 
 {% step %}
@@ -66,6 +67,8 @@ Publish a JSON payload from your client, every few seconds, so there is live tra
 ```json
 { "fillLevel": 71.4, "temperature": 23.8 }
 ```
+
+Open [MQTT & UNS](../app-manager/mqtt-and-uns.md) and the topic `line2/filler` is in the tree, with the last payload beside it, and the login's dot on the card is green. Publish with `retain` set, and the broker keeps the last payload; without it, each message is an event, which the page shows with a lightning sign while it is open.
 {% endstep %}
 
 {% step %}
@@ -74,11 +77,11 @@ Publish a JSON payload from your client, every few seconds, so there is live tra
 Every workspace has an [MQTT client](../reference/functions/connectors/mqtt-client.md) instance called `internal-mqtt`, already connected to that same broker. It needs no connection settings of its own.
 
 1. In the Builder's [Functions explorer](../app-builder/explorers/functions.md), open **Connectors** > **MQTT Client** > **internal-mqtt** and drag [`onJsonMessage`](../reference/functions/connectors/mqtt-client.md#onjsonmessage) onto the Flowboard.
-2. Set its `topic` input to `acme.default/line2/filler`. A wildcard works too: `acme.default/line2/#`.
+2. Set its `topic` input to `line2/filler`. A wildcard works too: `line2/#`.
 3. Right-click its trigger and add **App Start** > **once on deploy**. Triggering an event executor declares the subscription; without a trigger of its own, a deployed App subscribes to nothing.
 4. Click **Test**. Messages appear on the executor's **event outputs**, not on its return: the return only says that the executor is listening.
 
-The first event output carries the payload as an object, with the concrete topic added as `__topic__`. The second carries that topic on its own. Wire or link from those outputs: they are the source of the data. See [Backend events](../concepts/backend-events.md).
+The first event output carries the payload as an object, with the concrete topic added as `__topic__`. A plain value, such as a bare number, arrives as `value`: `{ "value": 71.4, "__topic__": "line2/filler" }`. The second output carries the topic on its own. Wire or link from those outputs: they are the source of the data. See [Backend events](../concepts/backend-events.md).
 {% endstep %}
 
 {% step %}
@@ -102,7 +105,7 @@ Drag [`publishJson`](../reference/functions/connectors/mqtt-client.md#publishjso
 
 ```yaml
 # topic
-acme.default/line2/setpoint
+line2/setpoint
 # message
 target: 72
 ```
@@ -117,7 +120,15 @@ To try it without a real value, create a [Signal Simulator](../reference/functio
 {% step %}
 #### Subscribe with your client
 
-Subscribe your external client to `acme.default/line2/setpoint`. It receives every payload the App publishes there, under the same credentials and the same domain rule.
+Subscribe your external client to `line2/setpoint`. It receives every payload the App publishes there.
+{% endstep %}
+
+{% step %}
+#### Limit what it may do
+
+The filler publishes its readings and takes a setpoint; it needs nothing else. An owner of the workspace does this. On [MQTT & UNS](../app-manager/mqtt-and-uns.md#what-a-device-may-do), click **Set access** on `line2-filler`. Tick **Publish** on `line2/filler` and **Subscribe** on `line2/setpoint`. A topic nobody has published yet, such as the setpoint before the App first sends one, you add by name under **A branch not published yet**: it comes with both boxes ticked, so untick **Publish** there. Click **Save**: the client is signed in again at once, with only that.
+
+From now on, anything else it publishes or subscribes to is refused, `#` too. Its **Sign-in details** say what to tell whoever sets it up.
 {% endstep %}
 {% endstepper %}
 

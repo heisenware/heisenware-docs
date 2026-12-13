@@ -84,7 +84,7 @@ The App, its pages and flows, its data and its deployed backend go, and so do th
 
 Who may open the App and how they sign in, the master password where one is needed, and the **Ask** switch. See [App users and access](users-and-access.md) and [Ask](ask.md).
 
-An App built outside the App Manager, by the assistant or a local MCP server, may not be registered for access yet. The card then says so and offers **Register app**; until you press it, nobody can open the App.
+An App built outside the App Manager, by the assistant or your own AI client, may not be registered for access yet. The card then says so and offers **Register app**; until you press it, nobody can open the App.
 
 ### App users
 

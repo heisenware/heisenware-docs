@@ -69,7 +69,7 @@ The assistant is tuned on Claude. GLM 5.3 reads text only, so a second model des
 
 What you write, what the assistant answers, and everything it reads to get there travels to the [AI provider](#where-the-ai-runs) the conversation runs on. Tell your team what that means before you point the assistant at production data, and remember that a screenshot of a page carries the values on it.
 
-On **your own server** the package carries the assistant, and the key is yours: the assistant runs once `.env` holds a key of your own, from Anthropic (`HW_ANTHROPIC_API_KEY`), from Hetzner (`HW_HETZNER_API_KEY`), or both (see [Install](../self-hosting/install.md#the-env-file)). Its conversations then go from your installation to that provider over outbound HTTPS, under your own agreement with it, and nothing goes to Heisenware: a platform defect is copied for you to mail, never sent. Without a key there is no assistant in the App Manager or the Builder, and no conversation leaves your network. Such an installation is driven with [your own AI client](mcp-server.md), which spends your own AI subscription and leaves the choice of provider to you; a local MCP server needs no internet at all.
+On **your own server** the package carries the assistant, and the key is yours: the assistant runs once `.env` holds a key of your own, from Anthropic (`HW_ANTHROPIC_API_KEY`), from Hetzner (`HW_HETZNER_API_KEY`), or both (see [Install](../self-hosting/install.md#the-env-file)). Its conversations then go from your installation to that provider over outbound HTTPS, under your own agreement with it, and nothing goes to Heisenware: a platform defect is copied for you to mail, never sent. Without a key there is no assistant in the App Manager or the Builder, and no conversation leaves your network. Such an installation is driven with [your own AI client](mcp-server.md), which spends your own AI subscription and leaves the choice of provider to you.
 
 ## What it costs
 
@@ -79,10 +79,7 @@ On your own server the assistant counts no credits: a run costs what the provide
 
 ## Your own AI client instead
 
-The platform offers the same tools to the AI you already pay for: Claude, ChatGPT, Gemini, Claude Code, Microsoft's agents or any other client that speaks the Model Context Protocol. There are two ways in, and you can use both:
-
-* **The workspace's MCP address**, with nothing to install: see [AI clients](../app-manager/ai-clients.md).
-* **A local MCP server** on your own computer, for a client that should work with your local files: see [MCP server](mcp-server.md).
+The platform offers the same tools to the AI you already pay for: Claude, ChatGPT, Gemini, Claude Code, Microsoft's agents or any other client that speaks the Model Context Protocol. Each connects by **the workspace's MCP address**, with nothing to install: see [AI clients](../app-manager/ai-clients.md) and [MCP server](mcp-server.md).
 
 What those clients get is listed on [MCP tools](mcp-tools.md), and it is what the built-in assistant works with. They too build by the platform law: a tool that builds runs once the client has read the sections it builds on. And they too need your explicit go for what a rollback cannot undo, as a `confirm: true` on exactly that call.
 

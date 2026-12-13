@@ -159,7 +159,7 @@ Values you may want to set yourself:
 | Key | What it does |
 | --- | --- |
 | `HW_HETZNER_API_KEY`, `HW_ANTHROPIC_API_KEY` | your own key of an AI provider: Hetzner's Inference API, which runs the AI in the EU, or Anthropic. Either one, or both. With it the installation runs the [assistant](../assistant/README.md): **Assistant** in the App Manager, the assistant in the App Builder, and [Ask](../app-manager/ask.md). Without one there is no assistant. See [The assistant on your own key](README.md#the-assistant-on-your-own-key). |
-| `HW_ASSISTANT_ALLOW_VALUE_READS` | `false` keeps your data (values, rows, files, logs, screenshots) from every AI: the assistant, Ask, the workspaces' MCP servers, and each local MCP server built from then on. Unset means they may read it. |
+| `HW_ASSISTANT_ALLOW_VALUE_READS` | `false` keeps your data (values, rows, files, logs, screenshots) from every AI: the assistant, Ask and the workspaces' MCP servers. Unset means they may read it. |
 | `HW_ALLOW_SIGN_UP` | `false` refuses new accounts on this installation. Invited members still join. Unset means sign-up is allowed. |
 | `HW_EMAIL_USER`, `HW_EMAIL_HOST`, `HW_EMAIL_PORT`, `HW_EMAIL_PASSWORD` | the SMTP relay invitations and password resets go out through. An installation without one starts anyway, with a warning, and sends no email. |
 | `HW_FILES_MAX_MB` | the largest file a workspace's file store takes, in MB. Default 250. |

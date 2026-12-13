@@ -7,7 +7,7 @@ description: >-
 
 Every tool the platform serves to an AI, generated from the code. It is a map, not a manual: you never call these tools yourself. Read it to see what an AI can and cannot do in your workspace, and to name a tool when you tell your AI client what to allow and what to ask you about first.
 
-The [built-in assistant](README.md) works with the same tools. So does your own AI client, through the [MCP server](mcp-server.md), whether it connects by the [workspace's MCP address](../app-manager/ai-clients.md) or runs as a local MCP server. Three differences, all noted in the tables: a read-only connection is served the reading tools only, the tools that hand files over work with local paths on a local MCP server and with the workspace's shared files everywhere else, and the built-in assistant carries the platform law with it instead of reading it through `get_platform_law`.
+The [built-in assistant](README.md) works with the same tools. So does your own AI client, through the [MCP server](mcp-server.md) at the [workspace's MCP address](../app-manager/ai-clients.md). Two differences: a read-only connection is served the reading tools only, as the tables mark, and the built-in assistant carries the platform law with it instead of reading it through `get_platform_law`. The tools that hand files over work with the workspace's shared files.
 
 Each tool describes itself, and that description is what the AI reads: how the platform expects the tool to be used, what it refuses, what its answer holds. It is written for the AI, so this page leaves it out and gives each tool's name, its group and what it may do. When a name does not say enough, ask your AI client for the tool's description. What no single tool can carry, the rules for building a good App, is the [platform law](README.md#what-it-builds-by).
 
@@ -24,7 +24,6 @@ The marks:
 
 * `write`: changes something, so a read-only connection does not offer it.
 * `go`: needs your explicit go, as `confirm: true` from your own AI client or the approval card of the built-in assistant.
-* `files`: hands paths on the machine the server runs on. The local MCP server does that; the workspace's MCP address serves the same tool with the workspace's shared files instead.
 * `ask`: an App user gets this tool too, through [Ask](../app-manager/ask.md).
 
 A tool without `write` only reads.
@@ -74,8 +73,8 @@ An App as a whole: what it is, what it was, and what its users run.
 | `checkpoint` | `write` |
 | `list_checkpoints` |  |
 | `rollback` | `write` |
-| `export_app` | `write` `files` |
-| `import_app` | `write` `files` |
+| `export_app` | `write` |
+| `import_app` | `write` |
 | `list_app_texts` |  |
 | `translate_app` | `write` |
 | `deploy_app` | `write` `go` |
@@ -202,7 +201,7 @@ Every database and InfluxDB a flow connected, the files their rows point to, and
 | `query_database` | `ask` |
 | `query_timeseries` | `ask` |
 | `compute_table` | `ask` |
-| `open_file` | `files` `ask` |
+| `open_file` | `ask` |
 | `create_report` | `write` `ask` |
 | `show_charts` | `ask` |
 
@@ -215,8 +214,8 @@ The workspace's shared files.
 | `list_shared_files` |  |
 | `read_shared_file` |  |
 | `write_shared_file` | `write` |
-| `fetch_shared_file` | `files` |
-| `upload_shared_file` | `write` `files` |
+| `fetch_shared_file` |  |
+| `upload_shared_file` | `write` |
 | `move_shared_files` | `write` |
 
 ## Testing and looking

@@ -4,7 +4,7 @@ Heisenware is a set of Node.js services that talk to each other over one MQTT br
 
 This page is for developers and IT. If you build Apps, you need none of it.
 
-<figure><img src="../.gitbook/assets/architecture-bus.png" alt="The MQTT broker in the middle: the services of the installation and of the workspace dial out to it directly, while the frontends, App users, agents and integrations come through the ingress, and every call names domain, agent, class, instance and function" width="760"><figcaption><p>Every part connects out to the one broker, and addresses every other part the same way.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/architecture-bus.png" alt="The MQTT broker in the middle: the services of the installation and of the workspace dial out to it directly, while the frontends, App users, agents, devices and programs come through the ingress, and every call names domain, agent, class, instance and function" width="760"><figcaption><p>Every part connects out to the one broker, and addresses every other part the same way.</p></figcaption></figure>
 
 ## The services
 
@@ -14,9 +14,9 @@ Some services run once for the whole installation. The rest run once per workspa
 
 | Service | What it does |
 | --- | --- |
-| **ingress** | The one door. An Envoy proxy that terminates TLS and routes by host and path: `/manager`, `/builder`, `/app`, and each workspace's own services. It also carries the MQTT ports: 1883 and 8883 for the bus, 1884 and 8884 for plain IoT clients. |
+| **ingress** | The one door. An Envoy proxy that terminates TLS and routes by host and path: `/manager`, `/builder`, `/app`, and each workspace's own services. It also carries MQTT: on 1883 and 8883, on 1884 and 8884, and over WebSocket at `/mqtt` on 443. The login decides where a client lands, whatever the port: a program or an agent on the bus, a device that speaks MQTT in its workspace's own tree of topics. |
 | **broker** | The MQTT broker every VRPC message goes through. It asks the auth service about every connection, every publish and every subscription, so authorization is one answer in one place. |
-| **auth** | Identity and authorization: accounts, workspaces, members, App users, integrations, plans and licences. It answers the broker's questions, mints the credentials agents and integrations use, and keeps its records in FusionAuth and PostgreSQL. |
+| **auth** | Identity and authorization: accounts, workspaces, members, App users, logins, plans and licences. It answers the broker's questions, mints the credentials agents and other logins use, and keeps its records in FusionAuth and PostgreSQL. |
 | **docker** | Starts, stops and watches the containers a workspace needs. It is itself an agent on the bus, so the Manager asks it for a workspace's containers and their logs. |
 | **manager**, **builder-frontend**, **app-frontend** | The three frontends: the [App Manager](../app-manager/README.md), the [App Builder](../app-builder/README.md), the [App Player](../app-player/README.md). React, served as static builds, each a VRPC client in the browser. |
 | **theme-builder** | The theme editor's own UI, served into the Builder. The CSS it produces is compiled by the workspace's media server, so no design leaves the installation. |
@@ -58,11 +58,13 @@ On the bus there is one unit: the **domain**, `<account>.<workspace>`, for examp
 
 The auth service grants every connection a pattern over exactly that domain, in the same four parts:
 
-* `vrpc:agent:acme.default/*/*/*/*` lets a connection serve functions as an agent of the workspace. An agent, an integration and an add-on get this.
+* `vrpc:agent:acme.default/*/*/*/*` lets a connection serve functions as an agent of the workspace. An agent, a program with an API key and an add-on get this.
 * `vrpc:client:acme.default/*/*/*/*` lets a connection call them. A member in the Builder, a released App and an AI client with build access get this.
 * `vrpc:client:acme.default/*/*/*/@nosideeffects` lets a connection call only the functions that declare they change nothing. A read-only AI client gets this. See [Declare what changes nothing](vrpc/README.md#declare-what-changes-nothing).
 
 An App user's grant is narrower still: the one released App's agent, and the few platform functions that App needs. Because the domain is the first level, a credential of one workspace cannot reach another: it is not a filter the services apply, it is what the broker lets through.
+
+Devices that speak MQTT live beside the bus, each workspace in a tree of topics of its own: there the tree names the workspace and the topics are free. A device's login reaches the whole tree until a member limits it to branches of its own on [MQTT & UNS](../app-manager/mqtt-and-uns.md#what-a-device-may-do); the broker then decides each topic alone. The workspace's [UNS](../app-manager/mqtt-and-uns.md#topics-and-the-uns) is that tree, where the plant's names stand.
 
 ## Agents
 
@@ -78,5 +80,5 @@ An [agent](../concepts/agents-and-where-code-runs.md) is simply a program that o
 * **Measurements**: in the workspace's InfluxDB.
 * **Files**: in the shared volume. Uploads and project notes are yours to write; what the platform's own machinery writes (agent builds, compiled themes, reports, backups, the file store behind file fields) is listed and downloadable but not writable by hand.
 * **Variables**: a shared value lives in its App's record and survives restarts and deployments; a user's value lives as long as that user's scope. See [Scopes](../concepts/scopes.md).
-* **Identities**: accounts, members, App users, integrations, roles and plans in FusionAuth, on the platform's own PostgreSQL.
+* **Identities**: accounts, members, App users, logins, roles and plans in FusionAuth, on the platform's own PostgreSQL.
 * **Instances**: an instance you create on an agent is written down by that agent and restored when it restarts, which is why a connection you made once is there after a reboot.

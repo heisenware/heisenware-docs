@@ -37,7 +37,7 @@ Private and protected members stay off the bus. To offer even less of a class, r
 
 ## Running it inside the platform
 
-Build your Docker image, push it where the platform can pull it ([write to us](mailto:support@heisenware.com) for a private registry), and install it from the Functions explorer's **Install add-on** button: choose **Custom add-on** and give the full image name, with environment variables of your own if your code needs any. The platform starts a container of it, hands it the four values above, and mounts the workspace's shared files at `/shared`. Its login appears with the workspace's other [integrations](../app-manager/integrations.md).
+Build your Docker image, push it where the platform can pull it ([write to us](mailto:support@heisenware.com) for a private registry), and install it from the Functions explorer's **Install add-on** button: choose **Custom add-on** and give the full image name, with environment variables of your own if your code needs any. The platform starts a container of it, hands it the four values above, and mounts the workspace's shared files at `/shared`. Its login appears with the workspace's other logins under [Access](../app-manager/access.md).
 
 Your classes are in the Functions explorer as soon as the container is up. Installing the same image again replaces the running container, which is how you bring a new version in.
 
@@ -53,13 +53,13 @@ Instances your classes create persist only if your code writes them down. The pl
 
 Useful when your code has to reach a local network, when it needs hardware the platform has not got, or when you are on the cloud and the image is your own. You run it; the platform sees an agent like any other.
 
-Make a VRPC integration of the workspace for it: App Manager → [Integrations](../app-manager/integrations.md) → **Add** → VRPC client. It gives you a username and a password.
+Give it an API key of the workspace: App Manager → [Developers](../app-manager/developers.md) → **API keys** → **Add**. It gives you a username and a password.
 
 ```bash
 docker run -it \
   -e HW_DOMAIN=acme.default \
   -e HW_BROKER=mqtts://acme.heisenware.cloud \
-  -e HW_USERNAME=agentRunner@acme.default \
+  -e HW_USERNAME=agent-runner@acme.default \
   -e HW_PASSWORD=<the password> \
   myaccount/myimage:1.0.0
 ```

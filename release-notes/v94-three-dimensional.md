@@ -6,7 +6,7 @@ description: Unreleased
 
 <div align="left"><figure><img src="../.gitbook/assets/v94-three-dimensional.webp" alt="The Breaking Bad title as a 3D model on a floor, seen from above: two green tiles with Br and Ba, the remaining letters standing upright, a camper, two people in yellow and a tank under a sign that reads 99.1 % pure" width="563"><figcaption></figcaption></figure></div>
 
-v94 is about what your users see. Your plant appears in 3D, seven new widgets join the palette, dialogs open over a page, and the widgets you know do more. The assistant leads newcomers to their first App, and its AI can run in the EU. A few things look or behave differently: see [What to check in your Apps](v94-three-dimensional.md#what-to-check-in-your-apps).
+v94 is about what your users see. Your plant appears in 3D, seven new widgets join the palette, dialogs open over a page, and the widgets you know do more. Beneath it, the workspace gets a Unified Namespace: one tree of the plant's values that Apps, devices and systems share. The assistant leads newcomers to their first App, and its AI can run in the EU. A few things look or behave differently: see [What to check in your Apps](v94-three-dimensional.md#what-to-check-in-your-apps).
 
 ## Your plant in 3D
 
@@ -27,6 +27,23 @@ v94 is about what your users see. Your plant appears in 3D, seven new widgets jo
 * **[Heatmap](../reference/widgets/display/heatmap.md)**: a value over two categories as colored cells.
 * **[QR Code](../reference/widgets/display/qr-code.md)**: a value as a QR code or a barcode to scan.
 * **[Page View](../reference/widgets/layout/page-view.md)**: tabs, a step guide or a detail beside a list, inside one page.
+
+## The plant's names: a Unified Namespace
+
+* **MQTT & UNS**: a new page of the App Manager shows the workspace's topics as one tree: what Apps, devices and systems publish, under names of their own or the plant's UNS, such as `hamburg/line1/press1/temperature`. Each topic shows what it holds now, who published it, when it was written, and its quality. Events, the messages the broker does not keep, are marked as they pass. **Remove** takes out what was left behind. See [MQTT & UNS](../app-manager/mqtt-and-uns.md).
+* **A variable takes its place in the UNS**: in its dialog, a variable publishes its value under a UNS name, or reads what is published there. `line1/<machine>` over a list is one branch per element, so one variable carries every press of a line. Only the deployed App publishes, a name has one writer, and a value carries its time and quality: it turns Bad when its executor fails. See [A place in the UNS](../concepts/variables-and-endpoints.md#a-place-in-the-uns).
+* **Endpoints run over MQTT**: an endpoint with a UNS name is run by other systems, a machine or an MES, with a JSON object of its inputs, and answers where the call says. What the broker kept runs nothing, and a call that comes again is answered, not run again. See [Run by other systems over MQTT](../concepts/variables-and-endpoints.md#run-by-other-systems-over-mqtt).
+* **History per branch**: **Keep history** on a branch writes every Good value under it into the workspace's database, numbers for ever and ever coarser, anything else for a year. The page draws it, and `getHistory` of the new [Unified Namespace (UNS)](../reference/functions/storage/uns.md) class reads it in an App, for every machine at once.
+* **Connections to other UNSs**: join the UNS to a customer's broker or another installation. Branches come in under the names they have here, or go out, with their time and quality; Sparkplug comes in as names and values. See [Connections to other UNSs](../app-manager/mqtt-and-uns.md#connections-to-other-unss).
+* **A login for every device**: on the same page, anything that speaks MQTT gets a login of its own, with a username and a password you choose, so the details can go to whoever installs the device before it ever signs in. A dot says live whether it is online, offline or was refused, and why. **Set access** turns the tree into tick boxes, Subscribe and Publish per branch. See [Devices and systems](../app-manager/mqtt-and-uns.md#devices-and-systems).
+* **Free topics, more doors**: a device's topics need no domain in front any more, and it signs in on 8883, or over WebSocket on 443 where only HTTPS gets out. MQTT 5 works, and a topic takes 20 levels.
+
+## Ways in, where they are needed
+
+* **Access**: one table of everything that signs in to the workspace from outside: what it is, whether it is online, where it was made, with **Switch off** and **Remove**. See [Access](../app-manager/access.md).
+* **Developers**: last in the menu, API keys for programs of your own, the addresses they reach the workspace at, and a first call in Node. See [Developers](../app-manager/developers.md).
+* **Waiting to be let in**: a device or a program that tries a login nobody made, naming the workspace, waits where its kind belongs, and a member lets it in with the password it tried.
+* **MCP**: Microsoft 365 Copilot has its own tab, with its state, its agents and their setup, and each AI client that builds has **App sign-ins**: the users of login Apps it may open the released App as. Inside a company network, Claude Desktop connects through mcp-remote on your computer. See [AI clients](../app-manager/ai-clients.md).
 
 ## Pages and App actions
 
@@ -77,6 +94,9 @@ v94 is about what your users see. Your plant appears in 3D, seven new widgets jo
 
 ## Fixes
 
+* **MQTT 5**: a device that signed in with MQTT 5 was refused as if its password were wrong. It is let in now.
+* **Plain values over MQTT**: a message that is a bare number reached `onJsonMessage` without its value. A plain value arrives as `value` now: `{ value: 72.4, __topic__ }`.
+
 * **Secret inputs**: a credential typed into an input before choosing **Secret Input** was saved in plain text in the App's versions. It is now sealed, in the Apps you already have too. Versions saved before this one still hold it: change such credentials at their source.
 * **Data grid columns on large windows**: in a window larger than the page's design size, a [data grid](../reference/widgets/display/data-grid.md)'s columns came out wider than the grid, and the last ones hid behind a scrollbar. They fit now, so a grid in a deployed App can look different.
 * **Data grid filters**: a filter comes back as its user left it, and a filter the App presets is a start the user can change or clear. The line under the grid names every value of a filter; on a column with options it left some blank or named the wrong one.
@@ -105,6 +125,13 @@ The assistant finds these places for you: open an App in the App Builder and ask
 * **Limits**: `limit: 0` reads no row on any database.
 * **Text files** are read as they are: blanks, pipes and quotes stay. A file in an encoding other than UTF-8 or Windows-1252 is read by naming it.
 * **PDF templates** print empty lines and break long words. Check texts of several lines in the preview.
+
+**Logins and devices**
+
+* The **Integrations** page is gone. What it held moved: MQTT logins to [MQTT & UNS](../app-manager/mqtt-and-uns.md), VRPC clients to [Developers](../app-manager/developers.md), where they are API keys, and Microsoft 365 Copilot and App sign-ins to [MCP](../app-manager/ai-clients.md). [Access](../app-manager/access.md) lists them all. Every login keeps working.
+* **Agent onboarding** in the App Builder's Functions explorer is gone. A client that tries a login nobody made, naming the workspace, waits to be let in instead.
+* The **local MCP server** is no longer offered and will go. One made before works for now: move its AI client to the [MCP address](../assistant/mcp-server.md#a-local-mcp-server-made-before).
+* A device's topics need no domain in front any more, and one that still sends it keeps working: the domain is then its first level. Change a device's topics and the App that listens to them together.
 
 **Deployed Apps**
 

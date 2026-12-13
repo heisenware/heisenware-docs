@@ -77,7 +77,8 @@ const CLASSES = [
   ['SapDigitalManufacturing', 'connectors/src/sap/SapDigitalManufacturing.js', ['connectors/sap-digital-manufacturing.md']],
   ['Serial', 'connectors/src/serial/Serial.js', ['connectors/rs-232-485.md']],
   ['TrustStore', 'connectors/src/truststore/TrustStore.js', ['connectors/trusted-certificates.md']],
-  ['Zebra', 'connectors/src/zebra/Zebra.js', ['connectors/zebra-rfid-iot.md']],
+  ['Uns', 'connectors/src/uns/Uns.js', ['storage/uns.md']],
+  ['Zebra','connectors/src/zebra/Zebra.js', ['connectors/zebra-rfid-iot.md']],
   // Utility Functions
   ['Accumulator', 'utilityFunctions/src/accumulator/Accumulator.js', ['storage/accumulator.md']],
   ['Barcode', 'utilityFunctions/src/barcode/Barcode.js', ['utilities/barcode-generation.md']],
@@ -112,6 +113,7 @@ const INTERNAL = {
   'Database.getSource': 'platform helper: names the data source for the data tools',
   'Influx.getSource': 'platform helper: names the data source for the data tools',
   'Serial.getBinding': 'diagnostic: answers the serial library binding, unusable in a flow',
+  'Uns.create': 'the platform makes the one instance, uns; the explorer offers no create (needsCreate: false)',
   'PdfTemplate.create': 'the Template editor makes templates, not the Flowboard',
   'PdfTemplate.getData': 'the Template editor',
   'PdfTemplate.addPage': 'the Template editor',

@@ -12,6 +12,7 @@ The storage classes keep an App's data. Every workspace comes with a relational 
 | A bounded stream: the last 100 values, a window, a queue | a [buffer](buffer.md) |
 | A list of items the logic works on | a [data store](data-store.md) |
 | One record assembled from values that arrive separately | an [accumulator](accumulator.md) |
+| What a name of the plant's UNS held before | the [Unified Namespace (UNS)](uns.md) |
 
 ## Databases
 
@@ -24,6 +25,10 @@ To use a server of your own instead, open the Functions explorer, pick the class
 {% hint style="info" %}
 Whether you use the internal instance or your own server, the functions are the same.
 {% endhint %}
+
+## The UNS
+
+The workspace's [UNS](../../../app-manager/mqtt-and-uns.md) is where its Apps and the MQTT systems outside share their values, under the plant's names. A [variable](../../../concepts/variables-and-endpoints.md#a-place-in-the-uns) publishes and reads there by itself. The [Unified Namespace (UNS)](uns.md) class, with its one instance `uns`, reads what a name held before, from the branches that keep their history, and sets up what the App Manager's **MQTT & UNS** page sets up.
 
 ## The file store
 
