@@ -169,6 +169,8 @@ Values you may want to set yourself:
 
 After editing `.env`, run `./start.sh`: it recreates only the containers whose configuration changed. `docker compose restart` never re-reads `.env`.
 
+To give the platform's internal secrets fresh values, run `./start.sh rotate`. It writes them into `.env` and restarts the services that use them.
+
 ### Certificates
 
 The ingress serves exactly two files from the `certs` folder:
@@ -224,7 +226,7 @@ After an update that made the certificate anew, download it again and trust the 
 {% hint style="warning" %}
 #### Why `docker compose down` is not enough
 
-The platform starts a container at run time for each workspace (its backend, media server, MCP server and databases) so that workspaces stay separated. Those belong to the `heisenware` Compose project as one-off containers, which a plain `docker compose down` skips by Compose's own rules. `./stop.sh` takes the services and the workspace containers down together, including containers a platform before v93 spawned, which carry no project labels yet.
+The platform starts a container at run time for each workspace (its backend, media server, MCP server and databases) so that workspaces stay separated. Those belong to the `heisenware` Compose project as one-off containers, which a plain `docker compose down` skips by Compose's own rules. `./stop.sh` takes the services and the workspace containers down together.
 {% endhint %}
 
 {% hint style="info" %}
@@ -294,9 +296,7 @@ To update it where it is instead, name its folder, at this update and at every l
 ./install.sh --dir <its folder>
 ```
 
-Leave the platform running for such an update. Once its containers are gone, after `./stop.sh` or `docker compose down`, nothing on the machine says where the installation lives: the installer finds its data without its folder, changes nothing and names the ways on. Start the installation in its folder (`./start.sh`, before v93 `docker compose up -d`) and run the installer again, or name the folder with `--dir`.
-
-Coming from v92, the installer also moves your secrets out of the old `docker-compose.yml` into `.env`: see [Upgrading from v92](upgrading-from-v92.md).
+Leave the platform running for such an update. Once its containers are gone, after `./stop.sh` or `docker compose down`, nothing on the machine says where the installation lives: the installer finds its data without its folder, changes nothing and names the ways on. Start the installation in its folder (`./start.sh`) and run the installer again, or name the folder with `--dir`.
 
 ## Back up and restore
 
