@@ -80,4 +80,4 @@ git commit -q -m "Next follows the platform's master again" .cloud-ref
 echo
 echo "Done. Push with:"
 echo "  git push origin master live $TAG"
-echo "Then rename the Next variant in GitBook to the version that comes after $TAG."
+echo "GitBook imports both branches by itself."
