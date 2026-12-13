@@ -1,6 +1,6 @@
 # Heidenhain OPC UA
 
-The Heidenhain OPC UA connector interacts with Heidenhain CNC machine controls via OPC UA. It covers the entire workflow, from the initial secure certificate exchange to reading machine data and managing files on the control's `TNC:` file system.
+The Heidenhain OPC UA connector interacts with Heidenhain CNC machine controls via OPC UA. It covers the entire workflow, from the initial secure certificate exchange to reading machine data, working with the tool table and managing files on the control's `TNC:` file system.
 
 This connector wraps the generic [OPC UA Client](opc-ua-client.md) and pre-configures it for Heidenhain requirements, utilizing a `SignAndEncrypt` connection with `Basic256Sha256` and certificate-based user authentication.
 
@@ -193,7 +193,7 @@ Reads the current NC operating mode.
 
 #### Output
 
-Returns a string representing the mode (such as `Manual`, `Automatic`, or `Handwheel`).
+Returns the mode as a string: `Manual`, `MDI`, `RFP`, `SingleStep`, `Automatic`, `Handwheel` or `Other`.
 
 ### `getFeedOverride`
 
@@ -257,7 +257,7 @@ Provides information about machine and control operating times.
 
 #### Output
 
-Returns an object containing `controlUpTime`, `machineUpTime`, and `programExecutionTime`.
+Returns an object containing `controlUpTime`, `machineUpTime`, and `programExecutionTime`, in milliseconds.
 
 ### `getStateInfo`
 
@@ -274,6 +274,211 @@ Retrieves a detailed list of all currently active errors on the machine.
 #### Output
 
 Returns an object with one entry per active error, keyed by the error's browse name on the control. Each entry holds `action`, `cause`, `channel`, `class`, `group`, `internals`, `location`, `number`, `numberAsText` and `text`. An empty object means no error is active.
+
+## Tool table
+
+These functions read and change the tool table of the control (`TOOL.T`). They need NC software 17 or later, and they answer only while the NC is up: `getStateInfo` then shows `NCIsAvailable`.
+
+* **Number and index**: a tool has one or more records. The tool number names the tool, the index the record: `0` is the main tool, `1` to `9` are the further records of a stepped tool.
+* **Names**: data items, tool types and categories go by the names the control lists for OPC UA, such as `Length`, `MILL_TORUS` or `ToolLife`, not by the columns of the table (`L`, `R`, `TL`). `getToolData` shows the items of a tool.
+* **Units**: every value is metric, whatever the control displays.
+
+{% hint style="warning" %}
+Changing, creating and deleting a record acts on the machine. The user the certificate belongs to on the control needs the right `NC.EditToolTable`, and nobody may have the table open for editing at the control.
+{% endhint %}
+
+### `getAllToolNumbers`
+
+Lists the tools of the tool table. Needs NC software 17 SP01 or later.
+
+#### Parameters
+
+None.
+
+#### Output
+
+Returns the tool numbers as an array, each once however many records the tool has. An empty array means the table holds no tool.
+
+### `getAllToolNumbersAssignedToPockets`
+
+Lists the tools the magazines name. A pocket may name a tool it is only reserved for: the tool need not be in the machine.
+
+#### Parameters
+
+None.
+
+#### Output
+
+Returns the tool numbers as an array, each once and in no order. An empty array means no magazine names a tool.
+
+### `getAssignedPocketNumbers`
+
+Lists the magazine pockets that name a tool.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolNumber</code></td><td>The tool number.</td><td>integer</td></tr></tbody></table>
+
+#### Output
+
+Returns one `{ magazineNumber, pocketNumber }` per pocket. An empty array means no magazine names the tool.
+
+### `getToolIndices`
+
+Lists the records of a tool by their index.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolNumber</code></td><td>The tool number.</td><td>integer</td></tr></tbody></table>
+
+#### Output
+
+Returns the indices as an array of numbers.
+
+### `getToolNumber`
+
+Finds a tool by its database id, the id a central tool management system gives it (column `DB_ID`).
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolDatabaseId</code></td><td>The database id.</td><td>string</td></tr></tbody></table>
+
+#### Output
+
+Returns `{ toolNumber, toolIndices }`.
+
+### `findToolRecordIdentifiersByName`
+
+Finds the tool records with a given name (column `NAME`). Several tools may share a name.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolName</code></td><td>The name to look for.</td><td>string</td></tr></tbody></table>
+
+#### Output
+
+Returns one `{ toolNumber, toolIndex }` per record. An empty array means no record carries the name.
+
+### `getToolType`
+
+Tells the type of a tool record.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolNumber</code></td><td>The tool number.</td><td>integer</td></tr><tr><td><code>toolIndex</code></td><td>The index of the record. Default 0, the main tool.</td><td>integer</td></tr></tbody></table>
+
+#### Output
+
+Returns the tool type as a string, such as `MILL_TORUS` or `DRILL_DRILL`.
+
+### `getToolData`
+
+Reads every data item of a tool record that belongs to its tool type.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolNumber</code></td><td>The tool number.</td><td>integer</td></tr><tr><td><code>toolIndex</code></td><td>The index of the record. Default 0, the main tool.</td><td>integer</td></tr></tbody></table>
+
+#### Output
+
+Returns an object with one entry per item, such as `Name`, `Length`, `Radius`, `LockedStatus` and `CurrentLifetime`.
+
+### `getToolDataByCategory`
+
+Reads the data items of one category of a tool record.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>category</code></td><td><code>Identification</code>, <code>Geometry</code>, <code>Correction</code>, <code>ToolLife</code>, <code>ToolWear</code>, <code>Technology</code>, <code>Touchprobe</code>, <code>Manufacturer</code> or <code>ManufacturerExtension</code>, as far as the control has them.</td><td>string</td></tr><tr><td><code>toolNumber</code></td><td>The tool number.</td><td>integer</td></tr><tr><td><code>toolIndex</code></td><td>The index of the record. Default 0, the main tool.</td><td>integer</td></tr></tbody></table>
+
+#### Output
+
+Returns an object with one entry per item. An empty object means the tool's type has no item in the category.
+
+### `getToolDataItems`
+
+Reads chosen data items of a tool record, also items its tool type does not list.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>dataItems</code></td><td>The names of the items.</td><td>array</td></tr><tr><td><code>toolNumber</code></td><td>The tool number.</td><td>integer</td></tr><tr><td><code>toolIndex</code></td><td>The index of the record. Default 0, the main tool.</td><td>integer</td></tr></tbody></table>
+
+#### Example
+
+```yaml
+# dataItems
+[Length, Radius]
+# toolNumber
+5
+```
+
+#### Output
+
+Returns `{ toolData, status }`. `toolData` holds the values found, by item name. `status` holds the control's answer per item: `Good`, `GoodNoData` for an empty value, `BadNotFound` for an unknown item, `BadNoEntryExists` for an item of other tool types.
+
+### `updateToolDataItems`
+
+Changes data items of a tool record. The other items stay. The number, the index and the type of a tool cannot be changed.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolData</code></td><td>The new values, by item name.</td><td>object</td></tr><tr><td><code>toolNumber</code></td><td>The tool number.</td><td>integer</td></tr><tr><td><code>toolIndex</code></td><td>The index of the record. Default 0, the main tool.</td><td>integer</td></tr></tbody></table>
+
+#### Example
+
+```yaml
+# toolData
+Length: 120.5
+LockedStatus: false
+# toolNumber
+5
+```
+
+#### Output
+
+Returns `true` once the record is changed. A value the control refuses fails the call, naming each refused item, and the record stays as it was.
+
+### `createNewToolRecord`
+
+Creates a tool record of a tool type, its items at their defaults.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolType</code></td><td>The tool type, such as <code>MILL_TORUS</code>.</td><td>string</td></tr><tr><td><code>toolNumber</code></td><td>The number for the record. Default 0, which takes the next free one.</td><td>integer</td></tr><tr><td><code>toolIndex</code></td><td>The index of the record. Default 0. Any other needs the tool number.</td><td>integer</td></tr></tbody></table>
+
+#### Output
+
+Returns the new record as `{ toolNumber, toolIndex }`.
+
+### `createNewToolRecordWithId`
+
+Creates the main record (index 0) of a tool that a central tool management system knows by its database id.
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolType</code></td><td>The tool type, such as <code>DRILL_DRILL</code>.</td><td>string</td></tr><tr><td><code>toolDatabaseId</code></td><td>The database id (column <code>DB_ID</code>). No other tool of the machine may have it.</td><td>string</td></tr><tr><td><code>toolNumber</code></td><td>The number for the tool. Default 0, which takes the next free one.</td><td>integer</td></tr></tbody></table>
+
+#### Output
+
+Returns the new record as `{ toolNumber, toolIndex }`.
+
+### `deleteToolRecord`
+
+Deletes a tool record. The control refuses a main tool that a magazine names, and every record of a tool in use.
+
+{% hint style="danger" %}
+#### Irreversible action
+
+Deleting a record permanently removes it from the machine's tool table. This action cannot be undone.
+{% endhint %}
+
+#### Parameters
+
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>toolNumber</code></td><td>The tool number.</td><td>integer</td></tr><tr><td><code>toolIndex</code></td><td>The index of the record. Default 0, the main tool.</td><td>integer</td></tr></tbody></table>
+
+#### Output
+
+Returns `true` once the record is deleted.
 
 ## TNC file system
 
@@ -312,15 +517,15 @@ programs/main.h
 
 ### `writeTncFile`
 
-Writes a new file to the `TNC:` directory.
+Writes a file to the `TNC:` directory. A file of that name is replaced.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>newFileName</code></td><td>The name of the file to create, including its path (such as <code>setups/tool_list.txt</code>).</td><td>string</td></tr><tr><td><code>content</code></td><td>The data to write, either as a local file path or a base64 string.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>newFileName</code></td><td>The name of the file to write, including its path (such as <code>setups/tool_list.txt</code>).</td><td>string</td></tr><tr><td><code>content</code></td><td>The data to write, either as a local file path or a base64 string.</td><td>string</td></tr></tbody></table>
 
 #### Output
 
-Returns the `nodeId` of the newly created file.
+Returns the `nodeId` of the written file.
 
 ### `deleteTncFile`
 
@@ -390,7 +595,7 @@ Browses the objects below an address, one level deep. Use it to find the nodes o
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>path</code></td><td>The browse path to look below, such as <code>/0:Objects/1:HEIDENHAIN NC</code>. Omitted, browsing starts at the server's root.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>path</code></td><td>The browse path to look below, inside the Objects folder, such as <code>1:HEIDENHAIN NC/1:Machine</code>, or a <code>nodeId</code>. Omitted, the Objects folder itself.</td><td>string</td></tr></tbody></table>
 
 #### Output
 
@@ -398,15 +603,15 @@ Returns one entry per child: `{ browseName, nodeId, nodeClass }`.
 
 ### `callMethod`
 
-Calls a method the control's server offers. The connector reads the method's declared argument types from the server and converts the values you pass.
+Calls a method the control's server offers. The connector reads the method's declared argument types from the server and converts the values you pass. A structure is given as a plain object.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>methodAddress</code></td><td>The <code>nodeId</code> or browse path of the method.</td><td>string</td></tr><tr><td><code>inputValues</code></td><td>The input arguments, in the order the method declares them.</td><td>array</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>methodAddress</code></td><td>The <code>nodeId</code> or browse path of the method.</td><td>string</td></tr><tr><td><code>inputValues</code></td><td>The input arguments, in the order the method declares them. Give every one, optional ones included.</td><td>array</td></tr></tbody></table>
 
 #### Output
 
-Returns the method's output arguments.
+Returns the method's output arguments, each with its `value`. A call the control refuses fails with the status it answered, such as `BadInvalidState`.
 
 ### `readFile`
 
@@ -422,11 +627,11 @@ Returns the file content as a string in the requested encoding. The default is `
 
 ### `writeFile`
 
-Creates a file in a folder of the control's server and uploads content into it.
+Writes a file into a folder of the control's server. A file of that name is replaced.
 
 #### Parameters
 
-<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>folderAddress</code></td><td>The <code>nodeId</code> or browse path of the folder.</td><td>string</td></tr><tr><td><code>newFileName</code></td><td>The name of the file to create.</td><td>string</td></tr><tr><td><code>pathOrBase64</code></td><td>The content: a file path the agent can read, or a base64 encoded string.</td><td>string</td></tr></tbody></table>
+<table><thead><tr><th width="150">Input</th><th>Description</th><th width="100">Type</th></tr></thead><tbody><tr><td><code>folderAddress</code></td><td>The <code>nodeId</code> or browse path of the folder.</td><td>string</td></tr><tr><td><code>newFileName</code></td><td>The name of the file to write.</td><td>string</td></tr><tr><td><code>pathOrBase64</code></td><td>The content: a file path the agent can read, or a base64 encoded string.</td><td>string</td></tr></tbody></table>
 
 #### Output
 
