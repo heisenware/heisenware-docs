@@ -82,7 +82,7 @@ v94 is about what your users see. Your plant appears in 3D, seven new widgets jo
 ## Data and files
 
 * **Files stay with whom they concern**: what you hand the assistant, project notes and backups open to members only. A file an App uses also opens to whoever may open your Apps.
-* **Time series**: what was recorded is kept and read back right: daily values stand on their day, a text among the numbers no longer stops the downsampling, and large backups restore. See [Timeseries database](../reference/functions/storage/timeseries-database.md).
+* **Time series in your time zone**: downsampled data keeps its hours for ever, and a read cuts days, weeks from Monday and months from them in the time zone it is given, with `windowOffset` for shifts. `read` and `readRows` cut their windows the same way. A database moves to this by itself at its first start. A text among the numbers no longer stops the downsampling, a point InfluxDB cannot store fails its call instead of taking other points with it, and large backups restore. See [Timeseries database](../reference/functions/storage/timeseries-database.md#downsampling-pipeline).
 * **Files in their own encoding**: text, CSV, HTML, Markdown and XML files keep their umlauts, also those written by Excel on Windows. See [File I/O](../reference/functions/connectors/file-i-o.md).
 * **Copied tables**: a duplicated table takes rows and reads like its original at once. Of two copies made at the same moment under one name, the first one stays.
 * **An App takes its files along**: an exported App carries the folder of files it names while it runs, such as a picture per machine. They stayed behind before. See [Bundles](../app-builder/test-and-deploy.md#bundles).
@@ -122,7 +122,8 @@ The assistant finds these places for you: open an App in the App Builder and ask
 **Data and files**
 
 * **Reads over several tables** put a column whose name two tables share under its table, such as `row.orders.id`. Text that looks like JSON stays text.
-* **Limits**: `limit: 0` reads no row on any database.
+* **Limits**: `limit: 0` reads no row on any relational database.
+* **Time series**: `W+`, `M+` and `Y+` are gone, what they held is in `F+`: read it with `readDownsampled` or `readRows`. Windows are cut in `timeZone`, UTC without it, and a week begins on Monday instead of Thursday. `readDownsampled` refuses a `start` or `stop` it does not know, and a write refuses a tag named `time`, `_field` or `_measurement`.
 * **Text files** are read as they are: blanks, pipes and quotes stay. A file in an encoding other than UTF-8 or Windows-1252 is read by naming it.
 * **PDF templates** print empty lines and break long words. Check texts of several lines in the preview.
 

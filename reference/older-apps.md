@@ -129,6 +129,20 @@ What is new, rather than changed, is in the [release notes](../release-notes/v94
   **Now:** On SQL Server a `json`, `file` or `files` field is its value in every process, over one table and over several: `defineTable` marks its TEXT column with the extended property `hwFieldType`. A field whose column carries no mark - a table defined before v94-0, or made by SQL - is text, and refuses an object, until `defineTable` defines the table again. A flow that parsed the field's text takes its value.
   *The records cannot show this one: check it yourself.*
 
+## Time series
+
+* **Was:** Downsampling stored hours in `W+` for a week, days in `M+` for a month, weeks (from Thursday) in `Y+` for a year and months in `F+` for ever.
+  **Now:** Downsampling stores 5-minute windows in `D+` for a week and hours in `F+` for ever; `W+`, `M+` and `Y+` are gone, what they held is in `F+`, each day, week and month dated at its middle. A day, a week or a month is cut when read: `readDownsampled(name, { timeZone })`, or `readRows(name, { bucket: 'F+', every: '1d', func: 'sum', aggFunc: 'count', timeZone })`. `read('F+', ...)` with `every` joins mean, min, max and count into one value: read `F+` through these two.
+
+* **Was:** `every` cut its windows in UTC whatever `timeZone` said: a day ended at 00:00 UTC, a window of `1w` began on Thursday.
+  **Now:** `every` of `read` and `readRows`, and the days, weeks and months of `readDownsampled`, are cut in `timeZone`, UTC without it: a day ends at the zone's midnight, `1w` begins on Monday. `readDownsampled` cuts them from the hours of `F+` when it reads.
+
+* **Was:** `readDownsampled` took `start` and `stop` as it could: a text it did not know answered no rows, `'-1'` was the year 2001, a number meant milliseconds, and a duration of `start` counted back from `stop`.
+  **Now:** `readDownsampled` takes `start` and `stop` as `read` and `readRows` do: a duration back from now (`'-12h'`), an RFC 3339 time, epoch seconds or `'now()'`. Any other text fails the call, and so does a `start` that is not before `stop`.
+
+* **Was:** A point with a tag named `time`, `_field` or `_measurement`, a name or tag value ending in a backslash or holding a line break, or a measurement beginning with `#` was answered `true`: the database refused it together with every point written beside it, or took it for a comment and stored nothing.
+  **Now:** Such a point fails its call with the reason; the points written beside it are stored. Rename the tag or the measurement.
+
 ## Files
 
 * **Was:** An upload widget took a picture whatever file categories were ticked (`restrictions.accept`).
