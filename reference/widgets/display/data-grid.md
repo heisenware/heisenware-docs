@@ -162,7 +162,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Minimum**: Lowest value the editor accepts; empty sets no limit. Only when Editor widget is Number.
   * **Maximum**: Highest value the editor accepts; empty sets no limit. Only when Editor widget is Number.
   * **Default value**: Value a new row starts with in this column. Only when Editor widget is Number.
-  * **Precision**: Decimal places shown in the cell and its editor. Only when Editor widget is Number.
+  * **Precision**: Decimal places shown in the cell and its editor, exactly: 2 shows 4.50 and 4.00, 0 whole numbers. Only when Editor widget is Number.
   * **Currency**: Three-letter ISO 4217 code, e.g. EUR, that formats the value as money; empty shows a plain number. Only when Editor widget is Number.
   * **Handle large numbers**: Abbreviates large numbers in the cell (12K, 3M); the editor keeps the full number. Only when Editor widget is Number.
   * **Date type**: Kind of value in the column: a date, a time of day or both; sets the picker and the column type. Choices: Date only, Time only, Date & time. Only when Editor widget is Date/Time.

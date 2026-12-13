@@ -209,8 +209,8 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
     * **Maximum**: Highest value the editor accepts; empty sets no limit. Only when Editor type is Number box.
     * **Step**: Amount the arrow keys, the mouse wheel and the spin buttons add or take away; empty steps by 1. Only when Editor type is Number box.
     * **Show spin buttons**: Adds up and down buttons that step the value. Only when Editor type is Number box.
-    * **Prefix**: Text placed before the number, shown as written, such as a currency sign; empty adds none. Only when Editor type is Number box.
-    * **Suffix**: Text placed after the number, shown as written, such as a unit or % (the value is not multiplied); empty adds none. Only when Editor type is Number box.
+    * **Prefix**: Text placed before the number, shown as written, such as a currency sign; empty adds none. No comma or dot: DevExtreme then shows or takes the number wrong. Only when Editor type is Number box.
+    * **Suffix**: Text placed after the number, shown as written, such as a unit or % (the value is not multiplied); empty adds none. No comma: DevExtreme then shows the number wrong. Only when Editor type is Number box.
     * **Show separator**: Groups thousands with a separator (1,234,567). Only when Editor type is Number box.
     * **Precision**: Decimal places shown, exactly: 2 shows 4.50 and 4.00, 0 whole numbers. Empty shows whole numbers when a prefix, suffix or separator is set, else the number as typed. Only when Editor type is Number box.
     * **Text**: Text shown beside the box; empty shows none. Only when Editor type is Check box.

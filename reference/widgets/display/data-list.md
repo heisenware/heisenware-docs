@@ -129,7 +129,7 @@ Double-click the widget in the Page editor to open its settings, grouped in thes
   * **Editor widget**: How the field is shown and edited. Choices: Text, Text area, Number, Slider, Date/Time, Date range, Calendar, Dropdown, Tags, Checkbox, Switch, Color, Media.
   * **Minimum**: Lowest value the editor accepts; empty sets no limit. Only when Editor widget is Number.
   * **Maximum**: Highest value the editor accepts; empty sets no limit. Only when Editor widget is Number.
-  * **Precision**: Decimal places shown for the value. Only when Editor widget is Number.
+  * **Precision**: Decimal places shown for the value, exactly: 2 shows 4.50 and 4.00, 0 whole numbers. Only when Editor widget is Number.
   * **Currency**: Three-letter ISO 4217 code, e.g. EUR, that formats the value as money; empty shows a plain number. Only when Editor widget is Number.
   * **Handle large numbers**: Abbreviates large numbers (12K, 3M). Only when Editor widget is Number.
   * **Date type**: Kind of value the picker edits: a date, a time of day or both. Choices: Date only, Time only, Date & time. Only when Editor widget is Date/Time.
