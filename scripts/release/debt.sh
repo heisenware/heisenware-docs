@@ -20,7 +20,9 @@ DOCS=$(cd "$(dirname "$0")/../.." && pwd)
 CLOUD_REPO=$(cd "${HEISENWARE_CLOUD:-$DOCS/../heisenware-cloud}" && pwd)
 
 REF=$(sed -n '1p' "$DOCS/.cloud-ref")
-SINCE=$(git -C "$DOCS" log --format='%(trailers:key=Cloud,valueonly)' | grep -m1 . || true)
+# the branch's own line: on master, the Cloud: lines live brings in by a
+# merge name the release, not how far master has followed
+SINCE=$(git -C "$DOCS" log --first-parent --format='%(trailers:key=Cloud,valueonly)' | grep -m1 . || true)
 while [ $# -gt 0 ]; do
   case $1 in
     --ref) REF=$2; shift ;;
